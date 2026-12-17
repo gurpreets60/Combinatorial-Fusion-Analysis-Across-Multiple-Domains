@@ -1,0 +1,671 @@
+{
+ "task": "binary",
+ "metric": "accuracy",
+ "names": [
+  "lr",
+  "knn",
+  "svm",
+  "xgb",
+  "mlp"
+ ],
+ "six": [
+  "lr",
+  "knn"
+ ],
+ "letters": {
+  "lr": "A",
+  "knn": "B"
+ },
+ "chance_choose": 0.7105263157894737,
+ "chance_test": 0.5882352941176471,
+ "selection": {
+  "six": [
+   "lr",
+   "knn"
+  ],
+  "candidates": [
+   "lr",
+   "knn"
+  ],
+  "knee_rank": 1,
+  "n_pairs": 10,
+  "pairs": [
+   [
+    "lr",
+    "knn"
+   ],
+   [
+    "lr",
+    "svm"
+   ],
+   [
+    "knn",
+    "mlp"
+   ],
+   [
+    "svm",
+    "mlp"
+   ],
+   [
+    "knn",
+    "xgb"
+   ],
+   [
+    "svm",
+    "xgb"
+   ],
+   [
+    "lr",
+    "mlp"
+   ],
+   [
+    "xgb",
+    "mlp"
+   ],
+   [
+    "lr",
+    "xgb"
+   ],
+   [
+    "knn",
+    "svm"
+   ]
+  ],
+  "curve": [
+   0.26942361079946625,
+   0.2606228485935479,
+   0.23212088757457566,
+   0.20761470609959598,
+   0.2030595965818688,
+   0.20157013046764632,
+   0.1857699437288639,
+   0.12429103843863973,
+   0.12287965198984864,
+   0.07014315997163222
+  ],
+  "how": "the candidates (knee only, no performance cut)",
+  "eligible": [
+   "lr",
+   "knn",
+   "svm",
+   "xgb",
+   "mlp"
+  ]
+ },
+ "performance": {
+  "lr": 1.0,
+  "knn": 0.9210526315789473,
+  "svm": 0.9473684210526315,
+  "xgb": 0.9473684210526315,
+  "mlp": 0.9210526315789473
+ },
+ "diversity_strength": {
+  "lr": 0.26942361079946625,
+  "knn": 0.26942361079946625
+ },
+ "cd": [
+  [
+   0.0,
+   0.26942361079946625,
+   0.2606228485935479,
+   0.12287965198984864,
+   0.1857699437288639
+  ],
+  [
+   0.26942361079946625,
+   0.0,
+   0.07014315997163222,
+   0.2030595965818688,
+   0.23212088757457566
+  ],
+  [
+   0.2606228485935479,
+   0.07014315997163222,
+   0.0,
+   0.20157013046764632,
+   0.20761470609959598
+  ],
+  [
+   0.12287965198984864,
+   0.2030595965818688,
+   0.20157013046764632,
+   0.0,
+   0.12429103843863973
+  ],
+  [
+   0.1857699437288639,
+   0.23212088757457566,
+   0.20761470609959598,
+   0.12429103843863973,
+   0.0
+  ]
+ ],
+ "models": [
+  {
+   "model": "lr",
+   "choose_score": 1.0,
+   "choose_rank": 1.0,
+   "test_score": 0.8823529411764706,
+   "test_rank": 0.9117647058823529,
+   "selected": true,
+   "eligible": true,
+   "performance": 1.0
+  },
+  {
+   "model": "knn",
+   "choose_score": 0.9210526315789473,
+   "choose_rank": 0.9210526315789473,
+   "test_score": 0.7647058823529411,
+   "test_rank": 0.7647058823529411,
+   "selected": true,
+   "eligible": true,
+   "performance": 0.9210526315789473
+  },
+  {
+   "model": "svm",
+   "choose_score": 0.9473684210526315,
+   "choose_rank": 0.9473684210526315,
+   "test_score": 0.7941176470588235,
+   "test_rank": 0.7058823529411765,
+   "selected": false,
+   "eligible": true,
+   "performance": 0.9473684210526315
+  },
+  {
+   "model": "xgb",
+   "choose_score": 0.9473684210526315,
+   "choose_rank": 0.9473684210526315,
+   "test_score": 0.9411764705882353,
+   "test_rank": 0.9117647058823529,
+   "selected": false,
+   "eligible": true,
+   "performance": 0.9473684210526315
+  },
+  {
+   "model": "mlp",
+   "choose_score": 0.9210526315789473,
+   "choose_rank": 0.9210526315789473,
+   "test_score": 0.7352941176470589,
+   "test_rank": 0.7352941176470589,
+   "selected": false,
+   "eligible": true,
+   "performance": 0.9210526315789473
+  }
+ ],
+ "picks": {
+  "best_single": {
+   "group": [
+    "lr"
+   ],
+   "letters": "A",
+   "k": 1,
+   "type": "ASC",
+   "family": "score",
+   "choose": 1.0,
+   "test": 0.8823529411764706
+  },
+  "cfa": {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.7941176470588235
+  },
+  "type:ASC": {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.7941176470588235
+  },
+  "type:ARC": {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "ARC",
+   "family": "rank",
+   "choose": 0.9473684210526315,
+   "test": 0.7647058823529411
+  },
+  "type:WSCDS": {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WSCDS",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.7941176470588235
+  },
+  "type:WRCDS": {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WRCDS",
+   "family": "rank",
+   "choose": 0.9473684210526315,
+   "test": 0.7647058823529411
+  },
+  "type:WSCP": {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WSCP",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.7941176470588235
+  },
+  "type:WRCP": {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WRCP",
+   "family": "rank",
+   "choose": 0.9473684210526315,
+   "test": 0.7647058823529411
+  },
+  "k2": {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.7941176470588235
+  }
+ },
+ "combos": [
+  {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.7941176470588235,
+   "beats_best_single": false,
+   "gain_over_best_single": -0.08823529411764708,
+   "beats_each_member": false
+  },
+  {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "ARC",
+   "family": "rank",
+   "choose": 0.9473684210526315,
+   "test": 0.7647058823529411,
+   "beats_best_single": false,
+   "gain_over_best_single": -0.11764705882352944,
+   "beats_each_member": false
+  },
+  {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WSCDS",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.7941176470588235,
+   "beats_best_single": false,
+   "gain_over_best_single": -0.08823529411764708,
+   "beats_each_member": false
+  },
+  {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WRCDS",
+   "family": "rank",
+   "choose": 0.9473684210526315,
+   "test": 0.7647058823529411,
+   "beats_best_single": false,
+   "gain_over_best_single": -0.11764705882352944,
+   "beats_each_member": false
+  },
+  {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WSCP",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.7941176470588235,
+   "beats_best_single": false,
+   "gain_over_best_single": -0.08823529411764708,
+   "beats_each_member": false
+  },
+  {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WRCP",
+   "family": "rank",
+   "choose": 0.9473684210526315,
+   "test": 0.7647058823529411,
+   "beats_best_single": false,
+   "gain_over_best_single": -0.11764705882352944,
+   "beats_each_member": false
+  }
+ ],
+ "pairs": [
+  {
+   "pair": "AB",
+   "models": [
+    "lr",
+    "knn"
+   ],
+   "cd": 0.26942361079946625,
+   "type": "ASC",
+   "gain_over_better_member": -0.08823529411764708
+  }
+ ],
+ "optimistic": {
+  "best_single": {
+   "group": [
+    "xgb"
+   ],
+   "letters": "?",
+   "k": 1,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.9411764705882353
+  },
+  "best_combination": {
+   "group": [
+    "lr",
+    "knn"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.9473684210526315,
+   "test": 0.7941176470588235
+  }
+ },
+ "bootstrap": {
+  "best_single": {
+   "ci": [
+    0.7647058823529411,
+    0.9705882352941176
+   ],
+   "diff_vs_best_single": null,
+   "verdict": null,
+   "left_out": 0
+  },
+  "cfa": {
+   "ci": [
+    0.6470588235294118,
+    0.9117647058823529
+   ],
+   "diff_vs_best_single": [
+    -0.2058823529411764,
+    0.02941176470588236
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  },
+  "type:ASC": {
+   "ci": [
+    0.6470588235294118,
+    0.9117647058823529
+   ],
+   "diff_vs_best_single": [
+    -0.2058823529411764,
+    0.02941176470588236
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  },
+  "type:ARC": {
+   "ci": [
+    0.6176470588235294,
+    0.8823529411764706
+   ],
+   "diff_vs_best_single": [
+    -0.2647058823529411,
+    0.0
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  },
+  "type:WSCDS": {
+   "ci": [
+    0.6470588235294118,
+    0.9117647058823529
+   ],
+   "diff_vs_best_single": [
+    -0.2058823529411764,
+    0.02941176470588236
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  },
+  "type:WRCDS": {
+   "ci": [
+    0.6176470588235294,
+    0.8823529411764706
+   ],
+   "diff_vs_best_single": [
+    -0.2647058823529411,
+    0.0
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  },
+  "type:WSCP": {
+   "ci": [
+    0.6470588235294118,
+    0.9117647058823529
+   ],
+   "diff_vs_best_single": [
+    -0.2058823529411764,
+    0.02941176470588236
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  },
+  "type:WRCP": {
+   "ci": [
+    0.6176470588235294,
+    0.8823529411764706
+   ],
+   "diff_vs_best_single": [
+    -0.2647058823529411,
+    0.0
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  },
+  "k2": {
+   "ci": [
+    0.6470588235294118,
+    0.9117647058823529
+   ],
+   "diff_vs_best_single": [
+    -0.2058823529411764,
+    0.02941176470588236
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  }
+ },
+ "all_models": {
+  "six": [
+   "lr",
+   "knn",
+   "svm",
+   "xgb",
+   "mlp"
+  ],
+  "cfa": {
+   "group": [
+    "lr",
+    "xgb"
+   ],
+   "letters": "AD",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 1.0,
+   "test": 0.9117647058823529
+  },
+  "n_combos": 156,
+  "diff_vs_best_single": [
+   -0.05882352941176472,
+   0.11764705882352944
+  ],
+  "verdict": "no gain shown",
+  "combos_better": 37
+ },
+ "extra": {
+  "auc": {
+   "best_single": {
+    "group": [
+     "lr"
+    ],
+    "letters": "A",
+    "k": 1,
+    "type": "ASC",
+    "family": "score",
+    "choose": 1.0,
+    "test": 0.9785714285714285
+   },
+   "cfa": {
+    "group": [
+     "lr",
+     "knn"
+    ],
+    "letters": "AB",
+    "k": 2,
+    "type": "WSCP",
+    "family": "score",
+    "choose": 0.9831649831649831,
+    "test": 0.925
+   },
+   "six": [
+    "lr",
+    "knn"
+   ],
+   "diff_vs_best_single": [
+    -0.13579365079365074,
+    0.0
+   ],
+   "verdict": "no gain shown",
+   "optimistic": {
+    "best_single": {
+     "group": [
+      "xgb"
+     ],
+     "letters": "?",
+     "k": 1,
+     "type": "ASC",
+     "family": "score",
+     "choose": 0.9730639730639731,
+     "test": 0.9892857142857143
+    },
+    "best_combination": {
+     "group": [
+      "lr",
+      "knn"
+     ],
+     "letters": "AB",
+     "k": 2,
+     "type": "ARC",
+     "family": "rank",
+     "choose": 0.9663299663299664,
+     "test": 0.9482142857142857
+    }
+   }
+  }
+ },
+ "id": "BIO-06",
+ "title": "Leukaemia type (ALL vs AML)",
+ "phase": 2,
+ "n_rows": 72,
+ "n_train": 38,
+ "n_test": 34,
+ "n_inputs": 7129,
+ "k": 2,
+ "seconds": {
+  "lr": 1.4287071228027344,
+  "knn": 0.474820613861084,
+  "svm": 0.03597664833068848,
+  "xgb": 86.25960731506348,
+  "mlp": 1.8509869575500488
+ },
+ "class_names": null,
+ "paper": "Golub T.R., Slonim D.K., Tamayo P., Huard C., Gaasenbeek M., Mesirov J.P., et al. (1999). Molecular classification of cancer: class discovery and class prediction by gene expression monitoring. Science 286(5439), 531-537",
+ "published": {
+  "Golub et al. 1999: weighted vote of 50 genes on the 34 test samples: 29 called, all 29 right, 5 left uncertain": "29 of 34 called, 0 errors"
+ },
+ "reproduced": {},
+ "notes": [
+  "With 7,129 inputs and 38 training samples, every model sees far more inputs than samples.",
+  "One test sample is 2.9 points of accuracy.",
+  "Official split, so no extra splits."
+ ],
+ "protocol": {
+  "official_split": true,
+  "split_label": "The paper's split: 38 training samples, 34 independent test samples",
+  "extra_splits": 0,
+  "small_rule": "at most 5,000 rows, or at most 500 items in the rarest class",
+  "selection": "knee only",
+  "models": [
+   "lr",
+   "knn",
+   "svm",
+   "xgb",
+   "mlp"
+  ]
+ },
+ "run_at": "2026-12-13 07:36",
+ "minutes": 1.64
+}

@@ -1,0 +1,455 @@
+# Education, Social Science, Language & Text, Computer Vision, Sports, Telecommunications, Software Engineering.
+# Field meanings: see 01_finance.toml.
+
+[[p]]
+id = "EDU-01"
+name = "Secondary-school final grade (Portugal)"
+sub = "Student performance"
+task = "regression (and pass/fail)"
+y = "Final mathematics grade G3 (0-20)"
+data = "uci:320"
+paper = []
+ref = "Cortez P., Silva A. (2008). Using data mining to predict secondary school student performance. FUBUTEC 2008, 5-12."
+metric = "RMSE (regression), PCC (pass/fail and five-level)"
+about = "Two schools, demographic, social and school features; with and without the earlier grades G1 and G2."
+tier = 1
+
+[[p]]
+id = "EDU-02"
+name = "University dropout and academic success"
+sub = "Dropout and retention"
+task = "multiclass (3)"
+y = "Dropout, still enrolled or graduate at the end of the normal course length"
+data = "uci:697"
+paper = ["martins21"]
+metric = "F1, accuracy"
+about = "4,424 students of a Portuguese polytechnic with enrolment and first-year results."
+tier = 1
+
+[[p]]
+id = "EDU-03"
+name = "Online course outcome (OULAD)"
+sub = "Online learning"
+task = "binary"
+y = "Pass vs fail or withdraw in an Open University module"
+data = "Open University Learning Analytics Dataset"
+url = "https://analyse.kmi.open.ac.uk/open_dataset"
+size = "32,593 students, 10 million clickstream rows"
+paper = ["kuzilek17"]
+metric = "AUC, accuracy"
+about = "Demographics, assessments and virtual-learning clicks are joined into features first."
+tier = 2
+
+[[p]]
+id = "EDU-04"
+name = "Student performance level (xAPI-Edu)"
+sub = "Student performance"
+task = "multiclass (3)"
+y = "Low, middle or high performance from behaviour in a learning platform"
+data = "xAPI-Edu-Data (Kaggle)"
+url = "https://www.kaggle.com/datasets/aljarah/xAPI-Edu-Data"
+size = "480 x 16"
+access = "login"
+paper = ["amrieh16"]
+metric = "Accuracy"
+about = "Raised hands, resources visited, discussions and absences; the paper uses ensembles."
+tier = 1
+
+[[p]]
+id = "EDU-05"
+name = "Next answer correctness (ASSISTments 2009)"
+sub = "Knowledge tracing"
+task = "binary"
+y = "Whether a student answers the next problem correctly"
+data = "ASSISTments 2009-2010 skill builder"
+url = "https://sites.google.com/site/assistmentsdata/home/2009-2010-assistment-data"
+size = "about 340,000 answers of 4,200 students"
+paper = ["feng09"]
+metric = "AUC"
+about = "Sequences of answers per skill; models range from logistic (PFA-style) to recurrent nets."
+tier = 2
+
+[[p]]
+id = "SOC-01"
+name = "Income above $50K (Adult census)"
+sub = "Income and census"
+task = "binary"
+y = "Whether a person earns more than $50,000 a year"
+data = "uci:2"
+paper = []
+ref = "Kohavi R. (1996). Scaling up the accuracy of naive-Bayes classifiers: a decision-tree hybrid. Proc. KDD-96, 202-207."
+metric = "Accuracy (official train/test files)"
+about = "48,842 people from the 1994 US census."
+tier = 1
+
+[[p]]
+id = "SOC-02"
+name = "Violent crime rate of US communities"
+sub = "Crime and justice"
+task = "regression"
+y = "Violent crimes per population of a community"
+data = "uci:183"
+paper = ["redmond02"]
+metric = "RMSE, MAE"
+about = "1,994 communities with 122 socio-economic and policing features (normalised)."
+tier = 1
+
+[[p]]
+id = "SOC-03"
+name = "Two-year recidivism (COMPAS)"
+sub = "Crime and justice"
+task = "binary"
+y = "Re-arrest within two years of a defendant in Broward County"
+data = "ProPublica COMPAS analysis data"
+url = "https://github.com/propublica/compas-analysis"
+size = "7,214 defendants"
+paper = ["dressel18"]
+metric = "Accuracy, AUC, false-positive rates by race"
+about = "Dressel and Farid compare COMPAS with untrained people and a two-feature logistic model."
+tier = 1
+
+[[p]]
+id = "SOC-04"
+name = "Speed-dating decisions"
+sub = "Social behaviour"
+task = "binary"
+y = "Whether a speed-dating pair matches"
+data = "openml:40536"
+paper = ["fisman06"]
+metric = "AUC, accuracy"
+about = "Columbia University experiment, 2002-2004, with ratings of attributes and preferences."
+tier = 1
+
+[[p]]
+id = "SOC-05"
+name = "Online news popularity (Mashable)"
+sub = "Media popularity"
+task = "binary"
+y = "Whether an article gets at least 1,400 shares"
+data = "uci:332"
+paper = ["fernandes15news"]
+metric = "Accuracy, AUC"
+about = "39,644 articles with keyword, topic, sentiment and timing features."
+tier = 1
+
+[[p]]
+id = "SOC-06"
+name = "Income from the American Community Survey (Folktables)"
+sub = "Income and census"
+task = "binary"
+y = "Whether income exceeds $50,000 (ACSIncome, California 2018)"
+data = "Folktables ACSIncome"
+url = "https://github.com/socialfoundations/folktables"
+size = "195,665 people (California)"
+paper = ["ding21"]
+metric = "Accuracy"
+about = "The modern replacement for Adult, built from census microdata; useful to see whether a CFA gain on Adult carries over."
+tier = 2
+
+[[p]]
+id = "TXT-01"
+name = "Movie-review sentiment (IMDb)"
+sub = "Sentiment"
+task = "binary"
+y = "Positive vs negative movie review"
+data = "Large Movie Review Dataset"
+url = "https://ai.stanford.edu/~amaas/data/sentiment/"
+size = "25,000 train + 25,000 test reviews"
+paper = ["lab_sent25"]
+ref = "Maas A.L., Daly R.E., Pham P.T., Huang D., Ng A.Y., Potts C. (2011). Learning word vectors for sentiment analysis. ACL-HLT 2011, 142-150."
+metric = "Accuracy (official test set)"
+reported = "Lab CFA paper: \"achieving state-of-the-art accuracy on the IMDB sentiment analysis dataset of 97.072%\""
+prior = ["lab_sent25"]
+about = "The lab's Patten et al. paper (figure style used in our plots) fused diverse models here."
+tier = 2
+
+[[p]]
+id = "TXT-02"
+name = "Tweet sentiment (Sentiment140)"
+sub = "Sentiment"
+task = "binary"
+y = "Positive vs negative tweet (labels from emoticons)"
+data = "Sentiment140"
+url = "http://help.sentiment140.com/for-students"
+size = "1.6 million tweets + 498 hand-labelled test tweets"
+paper = ["lab_tweets19"]
+ref = "Go A., Bhayani R., Huang L. (2009). Twitter sentiment classification using distant supervision. CS224N project report, Stanford University."
+metric = "Accuracy"
+prior = ["lab_tweets19"]
+about = "The lab's 2019 paper fused logistic regression, naive Bayes, perceptron, random forest and SVM on tweets (data set to confirm)."
+tier = 2
+
+[[p]]
+id = "TXT-03"
+name = "News topic (AG News)"
+sub = "Topic classification"
+task = "multiclass (4)"
+y = "World, sports, business or science/technology"
+data = "AG News"
+url = "https://huggingface.co/datasets/fancyzhx/ag_news"
+size = "120,000 train + 7,600 test"
+paper = ["zhang15"]
+metric = "Test error"
+reported = """Zhang et al. 2015 Table 4, test error on AG News: word n-grams with TF-IDF 7.64% (their best), n-grams 7.96%, best character network (large, lookup table) 8.55%, large word2vec convolutional 9.92%, bag of words with TF-IDF 10.36%, large character convolutional 12.82%, LSTM 13.94%"""
+about = "Classical (TF-IDF) and neural text models give very different scorers."
+tier = 2
+
+[[p]]
+id = "TXT-04"
+name = "Truthfulness of political statements (LIAR)"
+sub = "Misinformation and hate speech"
+task = "multiclass (6)"
+y = "PolitiFact label from pants-on-fire to true"
+data = "LIAR"
+url = "https://www.cs.ucsb.edu/~william/data/liar_dataset.zip"
+size = "12,836 statements (official splits)"
+paper = ["wang17liar"]
+metric = "Accuracy"
+about = "A hard task (published accuracies near 27%), so there is room for fusion to help."
+tier = 2
+
+[[p]]
+id = "TXT-05"
+name = "Drug-review sentiment"
+sub = "Sentiment"
+task = "multiclass (3)"
+y = "Negative, neutral or positive rating of a patient's drug review"
+data = "uci:461"
+paper = ["grasser18"]
+metric = "Accuracy, Cohen's kappa"
+about = "4,143 Druglib.com reviews; the paper's larger Drugs.com set (215,063 reviews, UCI 462) is no longer served by UCI."
+tier = 2
+
+[[p]]
+id = "TXT-06"
+name = "Sustainable Development Goal of a text (OSDG)"
+sub = "Sustainable Development Goals text"
+task = "multiclass (16)"
+y = "Which SDG a paragraph is about"
+data = "OSDG Community Dataset"
+url = "https://doi.org/10.5281/zenodo.5550238"
+size = "about 40,000 paragraphs"
+paper = ["osdg", "lab_sdg25", "lab_sdg22"]
+metric = "Accuracy"
+reported = "Lab CFA paper: \"The CFA technique achieves 96.73% performance, outperforming the best individual model.\""
+prior = ["lab_sdg25", "lab_sdg22"]
+about = "Volunteer-validated SDG labels; the lab's SDG papers fused topic models and classifiers."
+tier = 2
+
+[[p]]
+id = "TXT-07"
+name = "Hate speech vs offensive language"
+sub = "Misinformation and hate speech"
+task = "multiclass (3)"
+y = "Hate speech, offensive only, or neither"
+data = "Davidson et al. tweets"
+url = "https://github.com/t-davidson/hate-speech-and-offensive-language"
+size = "24,783 tweets"
+paper = ["davidson17"]
+metric = "Precision, recall, F1"
+reported = """Davidson et al. 2017: overall precision 0.91, recall 0.90, F1 0.90 (5-fold cross-validation); for the hate class alone precision 0.44, recall 0.61"""
+about = "Crowd-labelled tweets; the hate class is small and easily confused with offensive."
+tier = 2
+
+[[p]]
+id = "TXT-08"
+name = "Emotion in tweets (CARER)"
+sub = "Emotion"
+task = "multiclass (6)"
+y = "Sadness, joy, love, anger, fear or surprise"
+data = "dair-ai emotion"
+url = "https://huggingface.co/datasets/dair-ai/emotion"
+size = "20,000 tweets (official splits)"
+paper = ["saravia18"]
+metric = "Accuracy, macro F1"
+reported = """Saravia et al. 2018 Table 5 (Ekman's six emotions, their own 2M-tweet collection, NOT this 20,000-tweet public split): CARER 0.81, word-vector CNN 0.69, BiGRNN 0.68, DeepMoji and character CNN 0.63, EmoNet 0.58, RNN on word2vec 0.53"""
+about = "Hashtag-labelled English tweets."
+tier = 2
+
+[[p]]
+id = "TXT-09"
+name = "Newsgroup topic (20 Newsgroups)"
+sub = "Topic classification"
+task = "multiclass (20)"
+y = "Which of 20 Usenet groups a post comes from"
+data = "20 Newsgroups (by date)"
+url = "http://qwone.com/~jason/20Newsgroups/"
+size = "18,846 posts (official date split)"
+paper = ["lang95"]
+metric = "Accuracy"
+reported = """Lang 1995 measures a different task (filtering one reader's interesting articles, reported as precision in the top 10%), not 20-way topic accuracy"""
+about = "Headers, footers and quotes removed to avoid easy clues."
+tier = 2
+
+[[p]]
+id = "VIS-01"
+name = "Letter recognition"
+sub = "Handwriting and characters"
+task = "multiclass (26)"
+y = "Capital letter from 16 statistical features of a distorted glyph"
+data = "uci:59"
+paper = ["frey91"]
+metric = "Accuracy (first 16,000 train, last 4,000 test, as in the paper)"
+about = "20,000 letters from 20 fonts; tabular features, fast to run."
+tier = 1
+
+[[p]]
+id = "VIS-02"
+name = "Handwritten digits (MNIST)"
+sub = "Handwriting and characters"
+task = "multiclass (10)"
+y = "Digit 0-9 of a 28x28 image"
+data = "MNIST"
+url = "https://huggingface.co/datasets/ylecun/mnist"
+size = "60,000 train + 10,000 test"
+paper = ["lecun98"]
+metric = "Test error"
+about = "Classic baselines (linear, kNN, SVM, CNNs) are in the paper itself."
+tier = 2
+
+[[p]]
+id = "VIS-03"
+name = "Clothing images (Fashion-MNIST)"
+sub = "Object recognition"
+task = "multiclass (10)"
+y = "Clothing class of a 28x28 image"
+data = "Fashion-MNIST"
+url = "https://github.com/zalandoresearch/fashion-mnist"
+size = "60,000 train + 10,000 test"
+paper = ["xiao17"]
+metric = "Accuracy"
+about = "A harder drop-in for MNIST, with many classical baselines in the paper."
+tier = 2
+
+[[p]]
+id = "VIS-04"
+name = "Small object images (CIFAR-10)"
+sub = "Object recognition"
+task = "multiclass (10)"
+y = "Object class of a 32x32 colour image"
+data = "CIFAR-10"
+url = "https://www.cs.toronto.edu/~kriz/cifar.html"
+size = "50,000 train + 10,000 test"
+paper = []
+ref = "Krizhevsky A. (2009). Learning multiple layers of features from tiny images. Technical report, University of Toronto."
+metric = "Accuracy"
+about = "CNN families of different design are the scoring systems."
+tier = 3
+
+[[p]]
+id = "SPT-01"
+name = "NCAA tournament games"
+sub = "Tournament forecasting"
+task = "binary"
+y = "Winner of an NCAA men's tournament game"
+data = "March Machine Learning Mania (Kaggle)"
+url = "https://www.kaggle.com/competitions/march-machine-learning-mania-2025"
+size = "tournament games since 1985 with season statistics"
+access = "login"
+paper = ["lab_ncaa26", "lab_ncaa24"]
+metric = "Accuracy, Brier score"
+reported = "Lab CFA paper: \"rank combination with respect to team ranking has an accuracy rate of 74.60%, which is higher than the best of the ten popular public ranking systems (73.02%)\""
+prior = ["lab_ncaa26", "lab_ncaa24"]
+about = "The lab fused ranking systems and neural nets; the data comes from Kaggle's yearly competition."
+tier = 2
+
+[[p]]
+id = "SPT-02"
+name = "Football match results (Open International Soccer Database)"
+sub = "Match outcome prediction"
+task = "multiclass (3)"
+y = "Home win, draw or away win"
+data = "Open International Soccer Database"
+url = "https://osf.io/kqcye/"
+size = "216,743 matches in 52 leagues"
+access = "check"
+paper = ["dubitzky19"]
+metric = "Ranked probability score (2017 Soccer Prediction Challenge test set)"
+about = "Only goals and dates, so features are ratings built from past results."
+tier = 2
+
+[[p]]
+id = "SPT-03"
+name = "Tennis match winner (ATP)"
+sub = "Match outcome prediction"
+task = "binary"
+y = "Winner of a men's professional tennis match"
+data = "tennis-data.co.uk ATP results and odds"
+url = "http://www.tennis-data.co.uk/alldata.php"
+size = "about 2,600 matches per season since 2000"
+access = "check"
+paper = ["kovalchik16"]
+metric = "Accuracy, log loss, calibration (2014 season as test, as in the paper)"
+reported = "\"The FiveThirtyEight model predictions had an accuracy of 75% for matches of the most highly-ranked players, which was competitive with the bookmakers.\""
+about = "Kovalchik compares 11 published forecasting models: ranking-based, Elo-based and point-based."
+tier = 1
+
+[[p]]
+id = "TEL-01"
+name = "Telco customer churn (IBM)"
+sub = "Customer churn"
+task = "binary"
+y = "Whether a customer leaves in the last month"
+data = "IBM Telco Customer Churn"
+url = "https://github.com/IBM/telco-customer-churn-on-icp4d"
+size = "7,043 x 20"
+paper = ["lalwani22"]
+metric = "AUC, accuracy"
+about = "Services, contract, billing and demographics of a fictional telecom company."
+tier = 1
+
+[[p]]
+id = "TEL-02"
+name = "Room from Wi-Fi signal strength"
+sub = "Wireless localization"
+task = "multiclass (4)"
+y = "Which room a phone is in, from seven Wi-Fi signal strengths"
+data = "uci:422"
+paper = ["rohra17"]
+metric = "Accuracy"
+about = "2,000 readings in an office; near the ceiling."
+tier = 1
+
+[[p]]
+id = "TEL-03"
+name = "Encrypted and VPN traffic classes (ISCX VPN-nonVPN)"
+sub = "Traffic classification"
+task = "multiclass"
+y = "Application type (browsing, chat, streaming, VoIP, ...) of a flow, with or without VPN"
+data = "ISCX VPN-nonVPN 2016"
+url = "https://www.unb.ca/cic/datasets/vpn.html"
+size = "flows from 28 GB of captures"
+paper = ["drapergil16"]
+metric = "Precision, recall"
+about = "Time-related flow features only (no payload)."
+tier = 2
+
+[[p]]
+id = "SWE-01"
+name = "Defective software modules (NASA MDP)"
+sub = "Defect prediction"
+task = "binary"
+y = "Whether a module has at least one defect, from static code metrics"
+data = "NASA MDP (cleaned, PROMISE)"
+url = "https://figshare.com/articles/dataset/MDP_data_sets_D_and_D_/6071675"
+size = "12 projects, 125 to 17,186 modules"
+access = "check"
+paper = ["shepperd13"]
+metric = "AUC, MCC"
+about = "Shepperd et al. show the original files contain duplicates and errors and give cleaned versions."
+tier = 1
+
+[[p]]
+id = "SWE-02"
+name = "Defect-inducing commits (just-in-time)"
+sub = "Defect prediction"
+task = "binary"
+y = "Whether a commit introduces a defect, from 14 change metrics"
+data = "Kamei et al. just-in-time data (six projects)"
+url = "https://doi.org/10.1109/TSE.2012.70"
+size = "227,417 changes"
+access = "check"
+paper = ["kamei13"]
+metric = "AUC, recall at 20% effort"
+about = "Change size, diffusion, history and experience metrics of open-source and commercial projects."
+tier = 1

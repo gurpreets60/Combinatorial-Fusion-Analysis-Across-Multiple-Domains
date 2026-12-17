@@ -1,0 +1,124 @@
+{
+ "id": "MS-23",
+ "title": "Supply chain: late-delivery risk, then shipping days (DataCo)",
+ "steps": [
+  {
+   "step": 1,
+   "name": "1_late",
+   "title": "late or not",
+   "rows": 180519,
+   "train": 144415,
+   "test": 36104,
+   "metric": "f1",
+   "inputs": [],
+   "best_single": 0.7220477790631484,
+   "best_single_pick": "XGBoost (ASC)",
+   "cfa": 0.723159696747371,
+   "cfa_pick": "ASC of lr+svm+xgb",
+   "ci": [
+    -0.0014678279413014971,
+    0.0037963715777306673
+   ],
+   "verdict": "no gain shown",
+   "splits": null
+  },
+  {
+   "step": 2,
+   "name": "2_days",
+   "title": "real shipping days",
+   "rows": 180519,
+   "train": 144415,
+   "test": 36104,
+   "metric": "mae",
+   "inputs": [
+    "1_late score (CFA)"
+   ],
+   "best_single": 0.9789082402040206,
+   "best_single_pick": "ridge regression (ASC)",
+   "cfa": 0.9783194990026062,
+   "cfa_pick": "WSCDS of ridge+xgb",
+   "ci": [
+    -5.891799490947974e-06,
+    0.0011732552938219232
+   ],
+   "verdict": "no gain shown",
+   "splits": null
+  }
+ ],
+ "end_to_end": [
+  {
+   "n": 1,
+   "one": {
+    "seed": 0,
+    "cfa_chain": 0.723159696747371,
+    "cfa_chain_pick": "ASC of lr+svm+xgb",
+    "single_chain": 0.7220477790631484,
+    "single_chain_pick": "XGBoost (ASC)",
+    "diff": 0.0011119176842225853,
+    "ci": [
+     -0.0014678279413014971,
+     0.0037963715777306673
+    ],
+    "verdict": "no gain shown"
+   },
+   "cfa_ahead": 1,
+   "ties": 0,
+   "cfa_behind": 0,
+   "mean_diff": 0.0011119176842225853,
+   "rows": [
+    {
+     "seed": 0,
+     "cfa_chain": 0.723159696747371,
+     "cfa_chain_pick": "ASC of lr+svm+xgb",
+     "single_chain": 0.7220477790631484,
+     "single_chain_pick": "XGBoost (ASC)",
+     "diff": 0.0011119176842225853,
+     "ci": [
+      -0.0014678279413014971,
+      0.0037963715777306673
+     ],
+     "verdict": "no gain shown"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "one": {
+    "seed": 0,
+    "cfa_chain": 0.9783194990026062,
+    "cfa_chain_pick": "WSCDS of ridge+xgb",
+    "single_chain": 0.9778685701151972,
+    "single_chain_pick": "ridge regression (ASC)",
+    "diff": -0.0004509288874089412,
+    "ci": [
+     -0.0010101566650631444,
+     6.674974438353174e-05
+    ],
+    "verdict": "no gain shown"
+   },
+   "cfa_ahead": 0,
+   "ties": 0,
+   "cfa_behind": 1,
+   "mean_diff": -0.0004509288874089412,
+   "rows": [
+    {
+     "seed": 0,
+     "cfa_chain": 0.9783194990026062,
+     "cfa_chain_pick": "WSCDS of ridge+xgb",
+     "single_chain": 0.9778685701151972,
+     "single_chain_pick": "ridge regression (ASC)",
+     "diff": -0.0004509288874089412,
+     "ci": [
+      -0.0010101566650631444,
+      6.674974438353174e-05
+     ],
+     "verdict": "no gain shown"
+    }
+   ]
+  }
+ ],
+ "split": "The chain's split: one random split (seed 0), made once (stratified by step 1's answer), whole groups on one side; the same items are test items in every step",
+ "extra_splits": 0,
+ "minutes": 10.75,
+ "more": null
+}

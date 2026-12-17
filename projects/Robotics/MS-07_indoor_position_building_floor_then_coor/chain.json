@@ -1,0 +1,284 @@
+{
+ "id": "MS-07",
+ "title": "Indoor position: building, floor, then coordinates (UJIIndoorLoc)",
+ "steps": [
+  {
+   "step": 1,
+   "name": "1_building",
+   "title": "building",
+   "rows": 21048,
+   "train": 19937,
+   "test": 1111,
+   "metric": "accuracy",
+   "inputs": [],
+   "best_single": 0.9990999099909991,
+   "best_single_pick": "neural network (MLP) (ASC)",
+   "cfa": 0.9990999099909991,
+   "cfa_pick": "ASC of svm+mlp",
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "verdict": "no gain shown",
+   "splits": null
+  },
+  {
+   "step": 2,
+   "name": "2_floor",
+   "title": "floor",
+   "rows": 21048,
+   "train": 19937,
+   "test": 1111,
+   "metric": "accuracy",
+   "inputs": [
+    "1_building score (CFA): building 0",
+    "1_building score (CFA): building 1",
+    "1_building score (CFA): building 2"
+   ],
+   "best_single": 0.9072907290729073,
+   "best_single_pick": "XGBoost (ASC)",
+   "cfa": 0.8847884788478848,
+   "cfa_pick": "WSCP of knn+xgb",
+   "ci": [
+    -0.03420342034203416,
+    -0.011678667866786662
+   ],
+   "verdict": "worse than the best single model",
+   "splits": null
+  },
+  {
+   "step": 3,
+   "name": "3_longitude",
+   "title": "longitude (m)",
+   "rows": 21048,
+   "train": 19937,
+   "test": 1111,
+   "metric": "mae",
+   "inputs": [
+    "1_building score (CFA): building 0",
+    "1_building score (CFA): building 1",
+    "1_building score (CFA): building 2",
+    "2_floor score (CFA): floor 0",
+    "2_floor score (CFA): floor 1",
+    "2_floor score (CFA): floor 2",
+    "2_floor score (CFA): floor 3",
+    "2_floor score (CFA): floor 4"
+   ],
+   "best_single": 7.923663098713682,
+   "best_single_pick": "nearest neighbours (ASC)",
+   "cfa": 8.808631635022936,
+   "cfa_pick": "WSCP of knn+xgb",
+   "ci": [
+    -1.3954260961629652,
+    -0.38155937865239853
+   ],
+   "verdict": "worse than the best single model",
+   "splits": null
+  },
+  {
+   "step": 4,
+   "name": "4_latitude",
+   "title": "latitude (m)",
+   "rows": 21048,
+   "train": 19937,
+   "test": 1111,
+   "metric": "mae",
+   "inputs": [
+    "1_building score (CFA): building 0",
+    "1_building score (CFA): building 1",
+    "1_building score (CFA): building 2",
+    "2_floor score (CFA): floor 0",
+    "2_floor score (CFA): floor 1",
+    "2_floor score (CFA): floor 2",
+    "2_floor score (CFA): floor 3",
+    "2_floor score (CFA): floor 4"
+   ],
+   "best_single": 7.203835587938501,
+   "best_single_pick": "nearest neighbours (ASC)",
+   "cfa": 8.141366135912447,
+   "cfa_pick": "WSCP of knn+mlp",
+   "ci": [
+    -1.321471566232853,
+    -0.5485980771985375
+   ],
+   "verdict": "worse than the best single model",
+   "splits": null
+  }
+ ],
+ "end_to_end": [
+  {
+   "n": 1,
+   "one": {
+    "seed": 0,
+    "cfa_chain": 0.9990999099909991,
+    "cfa_chain_pick": "ASC of svm+mlp",
+    "single_chain": 0.9990999099909991,
+    "single_chain_pick": "neural network (MLP) (ASC)",
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "verdict": "no gain shown"
+   },
+   "cfa_ahead": 0,
+   "ties": 1,
+   "cfa_behind": 0,
+   "mean_diff": 0.0,
+   "rows": [
+    {
+     "seed": 0,
+     "cfa_chain": 0.9990999099909991,
+     "cfa_chain_pick": "ASC of svm+mlp",
+     "single_chain": 0.9990999099909991,
+     "single_chain_pick": "neural network (MLP) (ASC)",
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "verdict": "no gain shown"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "one": {
+    "seed": 0,
+    "cfa_chain": 0.8847884788478848,
+    "cfa_chain_pick": "WSCP of knn+xgb",
+    "single_chain": 0.9027902790279028,
+    "single_chain_pick": "XGBoost (ASC)",
+    "diff": -0.018001800180017957,
+    "ci": [
+     -0.03060306030603066,
+     -0.004500450045004545
+    ],
+    "verdict": "worse than the best single model"
+   },
+   "cfa_ahead": 0,
+   "ties": 0,
+   "cfa_behind": 1,
+   "mean_diff": -0.018001800180017957,
+   "rows": [
+    {
+     "seed": 0,
+     "cfa_chain": 0.8847884788478848,
+     "cfa_chain_pick": "WSCP of knn+xgb",
+     "single_chain": 0.9027902790279028,
+     "single_chain_pick": "XGBoost (ASC)",
+     "diff": -0.018001800180017957,
+     "ci": [
+      -0.03060306030603066,
+      -0.004500450045004545
+     ],
+     "verdict": "worse than the best single model"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "one": {
+    "seed": 0,
+    "cfa_chain": 8.808631635022936,
+    "cfa_chain_pick": "WSCP of knn+xgb",
+    "single_chain": 7.892582988157371,
+    "single_chain_pick": "nearest neighbours (ASC)",
+    "diff": -0.9160486468655646,
+    "ci": [
+     -1.4268926978208505,
+     -0.3796594264982866
+    ],
+    "verdict": "worse than the best single model"
+   },
+   "cfa_ahead": 0,
+   "ties": 0,
+   "cfa_behind": 1,
+   "mean_diff": -0.9160486468655646,
+   "rows": [
+    {
+     "seed": 0,
+     "cfa_chain": 8.808631635022936,
+     "cfa_chain_pick": "WSCP of knn+xgb",
+     "single_chain": 7.892582988157371,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.9160486468655646,
+     "ci": [
+      -1.4268926978208505,
+      -0.3796594264982866
+     ],
+     "verdict": "worse than the best single model"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "one": {
+    "seed": 0,
+    "cfa_chain": 8.141366135912447,
+    "cfa_chain_pick": "WSCP of knn+mlp",
+    "single_chain": 7.150276599083059,
+    "single_chain_pick": "nearest neighbours (ASC)",
+    "diff": -0.9910895368293886,
+    "ci": [
+     -1.3832408609976712,
+     -0.5996240705044221
+    ],
+    "verdict": "worse than the best single model"
+   },
+   "cfa_ahead": 0,
+   "ties": 0,
+   "cfa_behind": 1,
+   "mean_diff": -0.9910895368293886,
+   "rows": [
+    {
+     "seed": 0,
+     "cfa_chain": 8.141366135912447,
+     "cfa_chain_pick": "WSCP of knn+mlp",
+     "single_chain": 7.150276599083059,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.9910895368293886,
+     "ci": [
+      -1.3832408609976712,
+      -0.5996240705044221
+     ],
+     "verdict": "worse than the best single model"
+    }
+   ]
+  }
+ ],
+ "split": "The data set's official split (19,937 training fingerprints; 1,111 validation fingerprints, taken four months later by other users, as the test part); the same test part in every step",
+ "extra_splits": 0,
+ "minutes": 17.17,
+ "more": {
+  "title": "End to end: position error in metres",
+  "data": {
+   "cfa": {
+    "building": 0.9990999099909991,
+    "floor": 0.8847884788478848,
+    "both": 0.8847884788478848,
+    "mean_m": 13.2651260286484,
+    "median_m": 9.194356559061902
+   },
+   "best_single": {
+    "building": 0.9990999099909991,
+    "floor": 0.9027902790279028,
+    "both": 0.9027902790279028,
+    "mean_m": 11.673749386935347,
+    "median_m": 7.195856751053763
+   },
+   "nearest_neighbour": {
+    "building": 0.9963996399639964,
+    "floor": 0.8856885688568857,
+    "both": 0.8856885688568857,
+    "mean_m": 10.079104869847361,
+    "median_m": 6.3662013007034695
+   },
+   "diff_mean_m_ci": [
+    -2.17571070596863,
+    -0.9928396312360015
+   ],
+   "verdict": "the CFA chain farther"
+  }
+ }
+}

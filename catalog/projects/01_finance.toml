@@ -1,0 +1,252 @@
+# Finance. Fields: id, name, sub (subdomain), task, y (what is predicted), data ("uci:N", "openml:N" or a name with url/size),
+# access (open | login | request | check), paper (keys in ../papers.json), ref (citation without a DOI), metric (the paper's
+# measure first, then ours if different), reported (a result quoted from the paper's abstract), prior (published CFA work),
+# about (one sentence), tier (1 fast tabular, 2 larger or needs feature work, 3 deep learning or access work).
+
+[[p]]
+id = "FIN-01"
+name = "Credit-card default (Taiwan)"
+sub = "Credit risk and lending"
+task = "binary"
+y = "Whether a card holder defaults on next month's payment"
+data = "uci:350"
+paper = ["yeh09"]
+metric = "Paper: error rate and lift-chart area ratio; ours: AUC, accuracy"
+about = "Six months of bills, payments and repayment status of 30,000 Taiwanese card holders; the paper compares six data-mining methods."
+tier = 1
+
+[[p]]
+id = "FIN-02"
+name = "German credit scoring"
+sub = "Credit risk and lending"
+task = "binary"
+y = "Good or bad credit risk of a loan applicant"
+data = "uci:144"
+paper = ["lessmann15"]
+metric = "AUC (the benchmark also uses H-measure, Brier score, KS)"
+about = "The classic 1,000-applicant credit file; Lessmann et al. benchmark 41 classifiers (and ensembles) on it and seven other credit sets."
+tier = 1
+
+[[p]]
+id = "FIN-03"
+name = "Credit-card approval (Australian / Quinlan)"
+sub = "Credit risk and lending"
+task = "binary"
+y = "Whether a credit-card application is approved"
+data = "uci:27"
+paper = ["lab_credit25", "lessmann15"]
+metric = "Accuracy (lab paper), AUC (Lessmann et al., on the Statlog version)"
+reported = "Lab CFA paper: \"The CFA results show an accuracy of 89.13% which is better than conventional machine learning and ensemble methods.\""
+prior = ["lab_credit25"]
+about = "690 applications with anonymised attributes; UCI 143 (Statlog Australian) is the same data cleaned, so it is not listed again."
+tier = 1
+
+[[p]]
+id = "FIN-04"
+name = "Give Me Some Credit (financial distress)"
+sub = "Credit risk and lending"
+task = "binary"
+y = "Serious delinquency within two years"
+data = "Give Me Some Credit (Kaggle 2011)"
+url = "https://www.kaggle.com/c/GiveMeSomeCredit"
+size = "150,000 x 10"
+access = "login"
+paper = ["lessmann15"]
+metric = "AUC"
+about = "A large consumer-credit set used as one of the eight benchmark sets in Lessmann et al."
+tier = 2
+
+[[p]]
+id = "FIN-05"
+name = "Polish company bankruptcy"
+sub = "Bankruptcy prediction"
+task = "binary"
+y = "Bankruptcy within one to five years from 64 financial ratios"
+data = "uci:365"
+paper = ["zieba16"]
+metric = "AUC"
+about = "Five forecasting horizons of Polish manufacturing firms; the paper proposes boosted trees with synthetic features."
+tier = 1
+
+[[p]]
+id = "FIN-06"
+name = "Taiwanese company bankruptcy"
+sub = "Bankruptcy prediction"
+task = "binary"
+y = "Bankruptcy from financial ratios and corporate-governance indicators"
+data = "uci:572"
+paper = ["liang16"]
+metric = "Paper: accuracy, Type I and II errors; ours: AUC"
+about = "6,819 firms from the Taiwan Economic Journal, 1999-2009; very imbalanced (about 3% bankrupt)."
+tier = 1
+
+[[p]]
+id = "FIN-07"
+name = "Bank telemarketing success"
+sub = "Banking and marketing"
+task = "binary"
+y = "Whether a client subscribes to a term deposit after a call"
+data = "uci:222"
+paper = ["moro14"]
+metric = "AUC and ALIFT (area of the cumulative lift curve)"
+about = "Portuguese bank campaigns 2008-2013; the paper compares logistic regression, trees, neural nets and SVM."
+tier = 1
+
+[[p]]
+id = "FIN-08"
+name = "Credit-card fraud (European cardholders)"
+sub = "Fraud detection"
+task = "binary"
+y = "Whether a transaction is fraudulent"
+data = "openml:1597"
+paper = ["dalpozzolo15"]
+metric = "AUPRC (area under precision-recall), AUC"
+about = "284,807 transactions over two days with 492 frauds; PCA-transformed features."
+tier = 2
+
+[[p]]
+id = "FIN-09"
+name = "IEEE-CIS card-not-present fraud"
+sub = "Fraud detection"
+task = "binary"
+y = "Whether an online transaction is fraudulent"
+data = "IEEE-CIS Fraud Detection (Kaggle 2019)"
+url = "https://www.kaggle.com/c/ieee-fraud-detection"
+size = "590,540 x 433"
+access = "login"
+paper = ["lab_fraud26"]
+metric = "AUC, AUPRC, F1"
+reported = "Lab CFA paper: \"diversity-weighted score fusion of Random Forest, XGBoost, and LightGBM ... AUC-ROC = 0.9405, AUPRC = 0.6699, and F1 = 0.6373.\""
+prior = ["lab_fraud26"]
+about = "Vesta e-commerce transactions with identity tables; the lab used a 60/20/20 split and 480 fusion configurations."
+tier = 2
+
+[[p]]
+id = "FIN-10"
+name = "Caravan insurance buyers (CoIL 2000)"
+sub = "Insurance"
+task = "binary"
+y = "Whether a customer owns a caravan insurance policy"
+data = "uci:125"
+paper = ["vdputten04"]
+metric = "Policy owners found among the 800 top-scored of 4,000 test customers (challenge measure)"
+about = "A data-mining competition with an official train/test split; the paper analyses why entries differed (bias and variance)."
+tier = 1
+
+[[p]]
+id = "FIN-11"
+name = "Motor insurance claim frequency (France)"
+sub = "Insurance"
+task = "regression (counts)"
+y = "Number of claims per policy-year (Poisson, with exposure)"
+data = "openml:41214"
+paper = ["noll20"]
+metric = "Poisson deviance (out of sample)"
+about = "678,013 French motor third-party liability policies (freMTPL2freq); the case study compares GLM, boosting and neural nets."
+tier = 2
+
+[[p]]
+id = "FIN-12"
+name = "Real-estate valuation (Taipei)"
+sub = "Real estate"
+task = "regression"
+y = "House price per unit area"
+data = "uci:477"
+paper = ["yeh18"]
+metric = "RMSE, MAPE"
+about = "414 sales in Sindian District with age, distance to MRT, nearby stores and coordinates."
+tier = 1
+
+[[p]]
+id = "FIN-13"
+name = "California housing values"
+sub = "Real estate"
+task = "regression"
+y = "Median house value of a census block group"
+data = "openml:537"
+size = "20,640 x 8"
+paper = ["pace97"]
+metric = "RMSE (of log value in the paper's spatial model)"
+about = "1990 census block groups; the dataset behind many regression benchmarks."
+tier = 1
+
+[[p]]
+id = "FIN-14"
+name = "Ames house prices"
+sub = "Real estate"
+task = "regression"
+y = "Sale price of a house (log scale)"
+data = "Ames Housing (De Cock)"
+url = "https://jse.amstat.org/v19n3/decock/AmesHousing.txt"
+size = "2,930 x 80"
+paper = ["decock11"]
+metric = "RMSE of log price"
+about = "Residential sales in Ames, Iowa 2006-2010, designed as a modern replacement for the Boston housing data."
+tier = 1
+
+[[p]]
+id = "FIN-15"
+name = "Istanbul Stock Exchange daily returns"
+sub = "Stock price prediction"
+task = "regression"
+y = "Next ISE-100 daily return from other world indices"
+data = "uci:247"
+paper = ["akbilgic14"]
+metric = "RMSE, MAE"
+about = "536 trading days (2009-2011) of ISE and seven international indices; the paper proposes a hybrid RBF network."
+tier = 1
+
+[[p]]
+id = "FIN-16"
+name = "Weekly Dow Jones stock returns"
+sub = "Stock price prediction"
+task = "regression then ranking"
+y = "Next week's percent change of each of 30 Dow Jones stocks"
+data = "uci:312"
+paper = ["brown13"]
+metric = "Return of the stock picked each week; RMSE"
+about = "Weekly prices for 2011; the paper picks the stock with the largest expected return with a genetic algorithm."
+tier = 1
+
+[[p]]
+id = "FIN-17"
+name = "Stock and index direction (India)"
+sub = "Stock price prediction"
+task = "binary"
+y = "Whether the price goes up the next day (Nifty, Sensex, Reliance, Infosys)"
+data = "Daily prices 2003-2012 (Yahoo Finance / NSE)"
+url = "https://finance.yahoo.com/"
+size = "about 2,500 days x 10 indicators, 4 series"
+paper = ["patel15"]
+metric = "Accuracy, F-measure"
+about = "Ten technical indicators, with and without trend-deterministic preparation; ANN, SVM, random forest and naive Bayes compared."
+tier = 2
+
+[[p]]
+id = "FIN-18"
+name = "Bitcoin next-day price"
+sub = "Stock price prediction"
+task = "regression"
+y = "Next-day closing price of Bitcoin"
+data = "BTC-USD daily prices (Yahoo Finance)"
+url = "https://finance.yahoo.com/quote/BTC-USD/history"
+size = "about 3,000 days"
+paper = ["lab_btc25"]
+metric = "MAPE, RMSE"
+prior = ["lab_btc25"]
+about = "The lab's CFA paper fused several forecasters on Bitcoin prices."
+tier = 1
+
+[[p]]
+id = "FIN-19"
+name = "Financial news sentiment (Financial PhraseBank)"
+sub = "Financial text"
+task = "multiclass (3)"
+y = "Positive, neutral or negative tone of a financial news sentence"
+data = "Financial PhraseBank"
+url = "https://huggingface.co/datasets/takala/financial_phrasebank"
+size = "4,846 sentences"
+paper = ["malo14"]
+metric = "Accuracy, F1"
+about = "Sentences annotated by 16 finance experts, with subsets by level of agreement."
+tier = 2

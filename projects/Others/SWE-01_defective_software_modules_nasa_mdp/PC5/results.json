@@ -1,0 +1,1313 @@
+{
+ "task": "binary",
+ "metric": "auc",
+ "names": [
+  "lr",
+  "knn",
+  "svm",
+  "xgb",
+  "mlp"
+ ],
+ "six": [
+  "knn",
+  "svm",
+  "xgb"
+ ],
+ "letters": {
+  "knn": "A",
+  "svm": "B",
+  "xgb": "C"
+ },
+ "chance_choose": 0.5,
+ "chance_test": 0.5,
+ "selection": {
+  "six": [
+   "knn",
+   "svm",
+   "xgb"
+  ],
+  "candidates": [
+   "knn",
+   "svm",
+   "xgb"
+  ],
+  "knee_rank": 2,
+  "n_pairs": 10,
+  "pairs": [
+   [
+    "svm",
+    "xgb"
+   ],
+   [
+    "knn",
+    "svm"
+   ],
+   [
+    "xgb",
+    "mlp"
+   ],
+   [
+    "lr",
+    "xgb"
+   ],
+   [
+    "knn",
+    "xgb"
+   ],
+   [
+    "lr",
+    "svm"
+   ],
+   [
+    "svm",
+    "mlp"
+   ],
+   [
+    "knn",
+    "mlp"
+   ],
+   [
+    "lr",
+    "knn"
+   ],
+   [
+    "lr",
+    "mlp"
+   ]
+  ],
+  "curve": [
+   0.20551260022370707,
+   0.16616670301733036,
+   0.1543017270564673,
+   0.1478656446292768,
+   0.12029508783723729,
+   0.11034942156430429,
+   0.09687870558484316,
+   0.07492965550393954,
+   0.06457830737492953,
+   0.018634365292765152
+  ],
+  "how": "the candidates (knee only, no performance cut)",
+  "eligible": [
+   "lr",
+   "knn",
+   "svm",
+   "xgb",
+   "mlp"
+  ]
+ },
+ "performance": {
+  "lr": 0.7326040464980581,
+  "knn": 0.7672045759313931,
+  "svm": 0.6966678889849495,
+  "xgb": 0.7709558439750861,
+  "mlp": 0.7306983006207057
+ },
+ "diversity_strength": {
+  "knn": 0.14323089542728382,
+  "svm": 0.18583965162051871,
+  "xgb": 0.16290384403047217
+ },
+ "cd": [
+  [
+   0.0,
+   0.06457830737492953,
+   0.11034942156430429,
+   0.1478656446292768,
+   0.018634365292765152
+  ],
+  [
+   0.06457830737492953,
+   0.0,
+   0.16616670301733036,
+   0.12029508783723729,
+   0.07492965550393954
+  ],
+  [
+   0.11034942156430429,
+   0.16616670301733036,
+   0.0,
+   0.20551260022370707,
+   0.09687870558484316
+  ],
+  [
+   0.1478656446292768,
+   0.12029508783723729,
+   0.20551260022370707,
+   0.0,
+   0.1543017270564673
+  ],
+  [
+   0.018634365292765152,
+   0.07492965550393954,
+   0.09687870558484316,
+   0.1543017270564673,
+   0.0
+  ]
+ ],
+ "models": [
+  {
+   "model": "lr",
+   "choose_score": 0.7326040464980581,
+   "choose_rank": 0.7326040464980581,
+   "test_score": 0.7516021532940271,
+   "test_rank": 0.7516448773818679,
+   "selected": false,
+   "eligible": true,
+   "performance": 0.7326040464980581
+  },
+  {
+   "model": "knn",
+   "choose_score": 0.7672045759313931,
+   "choose_rank": 0.7672045759313931,
+   "test_score": 0.7928736221481671,
+   "test_rank": 0.7926600017089636,
+   "selected": true,
+   "eligible": true,
+   "performance": 0.7672045759313931
+  },
+  {
+   "model": "svm",
+   "choose_score": 0.6966678889849495,
+   "choose_rank": 0.6966678889849495,
+   "test_score": 0.7583525591728617,
+   "test_rank": 0.7584166453046227,
+   "selected": true,
+   "eligible": true,
+   "performance": 0.6966678889849495
+  },
+  {
+   "model": "xgb",
+   "choose_score": 0.7709558439750861,
+   "choose_rank": 0.7709558439750861,
+   "test_score": 0.7828334615055969,
+   "test_rank": 0.782961633769119,
+   "selected": true,
+   "eligible": true,
+   "performance": 0.7709558439750861
+  },
+  {
+   "model": "mlp",
+   "choose_score": 0.7306983006207057,
+   "choose_rank": 0.7306983006207057,
+   "test_score": 0.7567290438349141,
+   "test_rank": 0.7568572160984363,
+   "selected": false,
+   "eligible": true,
+   "performance": 0.7306983006207057
+  }
+ ],
+ "picks": {
+  "best_single": {
+   "group": [
+    "xgb"
+   ],
+   "letters": "C",
+   "k": 1,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.7709558439750861,
+   "test": 0.7828334615055969
+  },
+  "cfa": {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "WSCP",
+   "family": "score",
+   "choose": 0.784366995265078,
+   "test": 0.8030419550542596
+  },
+  "type:ASC": {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.7842679607180808,
+   "test": 0.8034264718448261
+  },
+  "type:ARC": {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "ARC",
+   "family": "rank",
+   "choose": 0.7827837808178112,
+   "test": 0.8052208835341366
+  },
+  "type:WSCDS": {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "WSCDS",
+   "family": "score",
+   "choose": 0.7839922699521155,
+   "test": 0.803597368196189
+  },
+  "type:WRCDS": {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "WRCDS",
+   "family": "rank",
+   "choose": 0.7826031096847758,
+   "test": 0.8047081944800478
+  },
+  "type:WSCP": {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "WSCP",
+   "family": "score",
+   "choose": 0.784366995265078,
+   "test": 0.8030419550542596
+  },
+  "type:WRCP": {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "WRCP",
+   "family": "rank",
+   "choose": 0.782790472341257,
+   "test": 0.8050927112706143
+  },
+  "k2": {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.7835399229671821,
+   "test": 0.7997949243783645
+  },
+  "k3": {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "WSCP",
+   "family": "score",
+   "choose": 0.784366995265078,
+   "test": 0.8030419550542596
+  }
+ },
+ "combos": [
+  {
+   "group": [
+    "knn",
+    "svm"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.7703870644821965,
+   "test": 0.803597368196189,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.020763906690592138,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "ARC",
+   "family": "rank",
+   "choose": 0.7524577965616276,
+   "test": 0.8017175083311971,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.018884046825600298,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WSCDS",
+   "family": "score",
+   "choose": 0.7699588069816679,
+   "test": 0.8047936426557293,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.02196018115013243,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WRCDS",
+   "family": "rank",
+   "choose": 0.7573733896848828,
+   "test": 0.8050499871827737,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.0222165256771768,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WSCP",
+   "family": "score",
+   "choose": 0.770646695591892,
+   "test": 0.8032982995813039,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.020464838075707092,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm"
+   ],
+   "letters": "AB",
+   "k": 2,
+   "type": "WRCP",
+   "family": "rank",
+   "choose": 0.7504864737545067,
+   "test": 0.8009057506622234,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.01807228915662651,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.7835399229671821,
+   "test": 0.7997949243783645,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.016961462872767674,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "ARC",
+   "family": "rank",
+   "choose": 0.7827837808178112,
+   "test": 0.8052208835341366,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.022387422028539716,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "WSCDS",
+   "family": "score",
+   "choose": 0.7834944206077509,
+   "test": 0.7994531316756387,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.016619670170041845,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "WRCDS",
+   "family": "rank",
+   "choose": 0.7826031096847758,
+   "test": 0.8047081944800478,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.021874732974450972,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "WSCP",
+   "family": "score",
+   "choose": 0.7835345697484255,
+   "test": 0.7998376484662052,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.017004186960608347,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "xgb"
+   ],
+   "letters": "AC",
+   "k": 2,
+   "type": "WRCP",
+   "family": "rank",
+   "choose": 0.782790472341257,
+   "test": 0.8050927112706143,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.022259249765017475,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "svm",
+    "xgb"
+   ],
+   "letters": "BC",
+   "k": 2,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.7712703455770369,
+   "test": 0.7896693155601128,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.006835854054515922,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "svm",
+    "xgb"
+   ],
+   "letters": "BC",
+   "k": 2,
+   "type": "ARC",
+   "family": "rank",
+   "choose": 0.7560484680426224,
+   "test": 0.7961206528240622,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.013287191318465341,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "svm",
+    "xgb"
+   ],
+   "letters": "BC",
+   "k": 2,
+   "type": "WSCDS",
+   "family": "score",
+   "choose": 0.770708257607593,
+   "test": 0.7902247287020422,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.007391267196445339,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "svm",
+    "xgb"
+   ],
+   "letters": "BC",
+   "k": 2,
+   "type": "WRCDS",
+   "family": "rank",
+   "choose": 0.7588749675461113,
+   "test": 0.7960352046483807,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.013201743142783884,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "svm",
+    "xgb"
+   ],
+   "letters": "BC",
+   "k": 2,
+   "type": "WSCP",
+   "family": "score",
+   "choose": 0.771527300077354,
+   "test": 0.7896265914722721,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.006793129966675249,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "svm",
+    "xgb"
+   ],
+   "letters": "BC",
+   "k": 2,
+   "type": "WRCP",
+   "family": "rank",
+   "choose": 0.753650226039662,
+   "test": 0.7949671024523627,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.012133640946765833,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.7842679607180808,
+   "test": 0.8034264718448261,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.020593010339229223,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "ARC",
+   "family": "rank",
+   "choose": 0.772971330836949,
+   "test": 0.8114799624028027,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.028646500897205884,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "WSCDS",
+   "family": "score",
+   "choose": 0.7839922699521155,
+   "test": 0.803597368196189,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.020763906690592138,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "WRCDS",
+   "family": "rank",
+   "choose": 0.7753602047070852,
+   "test": 0.8115867726224045,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.028753311116807678,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "WSCP",
+   "family": "score",
+   "choose": 0.784366995265078,
+   "test": 0.8030419550542596,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.02020849354866272,
+   "beats_each_member": true
+  },
+  {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "WRCP",
+   "family": "rank",
+   "choose": 0.7714416485772483,
+   "test": 0.8108604631291122,
+   "beats_best_single": true,
+   "gain_over_best_single": 0.028027001623515346,
+   "beats_each_member": true
+  }
+ ],
+ "pairs": [
+  {
+   "pair": "AB",
+   "models": [
+    "knn",
+    "svm"
+   ],
+   "cd": 0.16616670301733036,
+   "type": "WSCP",
+   "gain_over_better_member": 0.010424677433136798
+  },
+  {
+   "pair": "AC",
+   "models": [
+    "knn",
+    "xgb"
+   ],
+   "cd": 0.12029508783723729,
+   "type": "ASC",
+   "gain_over_better_member": 0.006921302230197379
+  },
+  {
+   "pair": "BC",
+   "models": [
+    "svm",
+    "xgb"
+   ],
+   "cd": 0.20551260022370707,
+   "type": "WSCP",
+   "gain_over_better_member": 0.006793129966675249
+  }
+ ],
+ "optimistic": {
+  "best_single": {
+   "group": [
+    "knn"
+   ],
+   "letters": "A",
+   "k": 1,
+   "type": "ASC",
+   "family": "score",
+   "choose": 0.7672045759313931,
+   "test": 0.7928736221481671
+  },
+  "best_combination": {
+   "group": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "letters": "ABC",
+   "k": 3,
+   "type": "WRCDS",
+   "family": "rank",
+   "choose": 0.7753602047070852,
+   "test": 0.8115867726224045
+  }
+ },
+ "bootstrap": {
+  "best_single": {
+   "ci": [
+    0.7269625588036869,
+    0.8354955155632865
+   ],
+   "diff_vs_best_single": null,
+   "verdict": null,
+   "left_out": 0
+  },
+  "cfa": {
+   "ci": [
+    0.7497717151424743,
+    0.852616319740676
+   ],
+   "diff_vs_best_single": [
+    0.0005262698521417173,
+    0.04311047872735258
+   ],
+   "verdict": "beat the best single model",
+   "left_out": 0
+  },
+  "type:ASC": {
+   "ci": [
+    0.7500388003847583,
+    0.8530806574294294
+   ],
+   "diff_vs_best_single": [
+    0.0002431098242584974,
+    0.04378001227704075
+   ],
+   "verdict": "beat the best single model",
+   "left_out": 0
+  },
+  "type:ARC": {
+   "ci": [
+    0.7529781043139865,
+    0.8532945614775712
+   ],
+   "diff_vs_best_single": [
+    0.0005257863145475232,
+    0.04554435632819813
+   ],
+   "verdict": "beat the best single model",
+   "left_out": 0
+  },
+  "type:WSCDS": {
+   "ci": [
+    0.7507733498804927,
+    0.8533085774976573
+   ],
+   "diff_vs_best_single": [
+    0.0015211021297549846,
+    0.04349361020708252
+   ],
+   "verdict": "beat the best single model",
+   "left_out": 0
+  },
+  "type:WRCDS": {
+   "ci": [
+    0.7521153269354393,
+    0.8532871011407285
+   ],
+   "diff_vs_best_single": [
+    -0.0015982661359759422,
+    0.046479426065370665
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  },
+  "type:WSCP": {
+   "ci": [
+    0.7497717151424743,
+    0.852616319740676
+   ],
+   "diff_vs_best_single": [
+    0.0005262698521417173,
+    0.04311047872735258
+   ],
+   "verdict": "beat the best single model",
+   "left_out": 0
+  },
+  "type:WRCP": {
+   "ci": [
+    0.7524942886142549,
+    0.8531075649298152
+   ],
+   "diff_vs_best_single": [
+    0.00038086447748037925,
+    0.045618848473797234
+   ],
+   "verdict": "beat the best single model",
+   "left_out": 0
+  },
+  "k2": {
+   "ci": [
+    0.7457151446369933,
+    0.849461158937975
+   ],
+   "diff_vs_best_single": [
+    -0.002566666666666656,
+    0.03880412467338554
+   ],
+   "verdict": "no gain shown",
+   "left_out": 0
+  },
+  "k3": {
+   "ci": [
+    0.7497717151424743,
+    0.852616319740676
+   ],
+   "diff_vs_best_single": [
+    0.0005262698521417173,
+    0.04311047872735258
+   ],
+   "verdict": "beat the best single model",
+   "left_out": 0
+  }
+ },
+ "all_models": {
+  "six": [
+   "lr",
+   "knn",
+   "svm",
+   "xgb",
+   "mlp"
+  ],
+  "cfa": {
+   "group": [
+    "knn",
+    "svm",
+    "xgb",
+    "mlp"
+   ],
+   "letters": "BCDE",
+   "k": 4,
+   "type": "WSCDS",
+   "family": "score",
+   "choose": 0.7852235102661352,
+   "test": 0.8008203024865419
+  },
+  "n_combos": 156,
+  "diff_vs_best_single": [
+   -0.0015609407153525045,
+   0.039906655834417444
+  ],
+  "verdict": "no gain shown",
+  "combos_better": 117
+ },
+ "extra": {
+  "mcc": {
+   "best_single": {
+    "group": [
+     "xgb"
+    ],
+    "letters": "C",
+    "k": 1,
+    "type": "ASC",
+    "family": "score",
+    "choose": 0.3799048208301163,
+    "test": 0.37285996577923536
+   },
+   "cfa": {
+    "group": [
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "letters": "ABC",
+    "k": 3,
+    "type": "WSCDS",
+    "family": "score",
+    "choose": 0.38864939782417857,
+    "test": 0.4172839180992431
+   },
+   "six": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "diff_vs_best_single": [
+    -0.03259263754093299,
+    0.12104276493918628
+   ],
+   "verdict": "no gain shown",
+   "optimistic": {
+    "best_single": {
+     "group": [
+      "xgb"
+     ],
+     "letters": "C",
+     "k": 1,
+     "type": "ARC",
+     "family": "rank",
+     "choose": 0.3799048208301163,
+     "test": 0.3765213204521562
+    },
+    "best_combination": {
+     "group": [
+      "knn",
+      "svm",
+      "xgb"
+     ],
+     "letters": "ABC",
+     "k": 3,
+     "type": "WRCDS",
+     "family": "rank",
+     "choose": 0.3787442723527625,
+     "test": 0.45123758939378367
+    }
+   }
+  }
+ },
+ "one_vs_many": {
+  "n": 11,
+  "one": {
+   "seed": 0,
+   "best_single": 0.7828334615055969,
+   "best_single_model": "xgb (ASC)",
+   "cfa": 0.8030419550542596,
+   "cfa_choice": "WSCP of knn+svm+xgb",
+   "diff": 0.02020849354866272,
+   "ci": [
+    0.0005262698521417173,
+    0.04311047872735258
+   ],
+   "verdict": "beat the best single model",
+   "six": [
+    "knn",
+    "svm",
+    "xgb"
+   ],
+   "knee_rank": 2,
+   "n_pairs": 10,
+   "share_of_combos_better": 1.0,
+   "best_in_selection": true
+  },
+  "cfa_ahead": 9,
+  "ties": 0,
+  "cfa_behind": 2,
+  "mean_diff": 0.011852050367815559,
+  "sd_diff": 0.01901960992349011,
+  "diff_range": [
+   -0.024224557805690883,
+   0.03204306588054351
+  ],
+  "best_single_range": [
+   0.7434845766042895,
+   0.8185080748526019
+  ],
+  "cfa_range": [
+   0.739212167820217,
+   0.8294454413398274
+  ],
+  "best_single_mean": 0.7798330653367823,
+  "cfa_mean": 0.791685115704598,
+  "verdicts": {
+   "beat the best single model": 5,
+   "no gain shown": 6,
+   "worse than the best single model": 0
+  },
+  "mean_ci_width": 0.04928836562489245,
+  "best_in_selection": 9,
+  "across": {
+   "t": 1.0661233913109955,
+   "p": 0.3114309844943858,
+   "verdict": "no gain shown"
+  },
+  "rows": [
+   {
+    "seed": 0,
+    "best_single": 0.7828334615055969,
+    "best_single_model": "xgb (ASC)",
+    "cfa": 0.8030419550542596,
+    "cfa_choice": "WSCP of knn+svm+xgb",
+    "diff": 0.02020849354866272,
+    "ci": [
+     0.0005262698521417173,
+     0.04311047872735258
+    ],
+    "verdict": "beat the best single model",
+    "six": [
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "knee_rank": 2,
+    "n_pairs": 10,
+    "share_of_combos_better": 1.0,
+    "best_in_selection": true
+   },
+   {
+    "seed": 1,
+    "best_single": 0.7434845766042895,
+    "best_single_model": "knn (ASC)",
+    "cfa": 0.7505554131419294,
+    "cfa_choice": "WRCDS of knn+xgb",
+    "diff": 0.007070836537639957,
+    "ci": [
+     -0.010546739220930617,
+     0.025052996397225982
+    ],
+    "verdict": "no gain shown",
+    "six": [
+     "lr",
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "knee_rank": 3,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.8181818181818182,
+    "best_in_selection": true
+   },
+   {
+    "seed": 2,
+    "best_single": 0.8185080748526019,
+    "best_single_model": "knn (ASC)",
+    "cfa": 0.7996240280270016,
+    "cfa_choice": "ASC of svm+xgb",
+    "diff": -0.018884046825600298,
+    "ci": [
+     -0.0595890936621562,
+     0.020575420988607578
+    ],
+    "verdict": "no gain shown",
+    "six": [
+     "svm",
+     "xgb",
+     "mlp"
+    ],
+    "knee_rank": 2,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.125,
+    "best_in_selection": false
+   },
+   {
+    "seed": 3,
+    "best_single": 0.7715756643595659,
+    "best_single_model": "knn (ASC)",
+    "cfa": 0.7921045885670341,
+    "cfa_choice": "WRCDS of knn+xgb",
+    "diff": 0.020528924207468213,
+    "ci": [
+     0.000586948217317554,
+     0.04060951164954166
+    ],
+    "verdict": "beat the best single model",
+    "six": [
+     "lr",
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "knee_rank": 3,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.803030303030303,
+    "best_in_selection": true
+   },
+   {
+    "seed": 4,
+    "best_single": 0.7634367256259079,
+    "best_single_model": "knn (ASC)",
+    "cfa": 0.739212167820217,
+    "cfa_choice": "WSCDS of svm+xgb+mlp",
+    "diff": -0.024224557805690883,
+    "ci": [
+     -0.0595705997394974,
+     0.013142407436341418
+    ],
+    "verdict": "no gain shown",
+    "six": [
+     "svm",
+     "xgb",
+     "mlp"
+    ],
+    "knee_rank": 2,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.0,
+    "best_in_selection": false
+   },
+   {
+    "seed": 5,
+    "best_single": 0.817867213534991,
+    "best_single_model": "knn (ASC)",
+    "cfa": 0.8294454413398274,
+    "cfa_choice": "ASC of knn+svm+xgb",
+    "diff": 0.011578227804836416,
+    "ci": [
+     -0.00929832667798777,
+     0.034416452729354965
+    ],
+    "verdict": "no gain shown",
+    "six": [
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "knee_rank": 2,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.75,
+    "best_in_selection": true
+   },
+   {
+    "seed": 6,
+    "best_single": 0.7801845680594719,
+    "best_single_model": "knn (ASC)",
+    "cfa": 0.8122276339400154,
+    "cfa_choice": "WRCDS of knn+xgb",
+    "diff": 0.03204306588054351,
+    "ci": [
+     0.01425640603832628,
+     0.053445405725746756
+    ],
+    "verdict": "beat the best single model",
+    "six": [
+     "lr",
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "knee_rank": 3,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.696969696969697,
+    "best_in_selection": true
+   },
+   {
+    "seed": 7,
+    "best_single": 0.7947107579253183,
+    "best_single_model": "xgb (ASC)",
+    "cfa": 0.7974450995471246,
+    "cfa_choice": "WSCDS of knn+svm+xgb",
+    "diff": 0.002734341621806302,
+    "ci": [
+     -0.01972005114102378,
+     0.030619721119961998
+    ],
+    "verdict": "no gain shown",
+    "six": [
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "knee_rank": 2,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.5,
+    "best_in_selection": true
+   },
+   {
+    "seed": 8,
+    "best_single": 0.7856959753909254,
+    "best_single_model": "knn (ASC)",
+    "cfa": 0.8054345039733402,
+    "cfa_choice": "ASC of knn+svm+xgb",
+    "diff": 0.01973852858241476,
+    "ci": [
+     -0.003908133766327076,
+     0.04252894170127481
+    ],
+    "verdict": "no gain shown",
+    "six": [
+     "lr",
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "knee_rank": 3,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.6060606060606061,
+    "best_in_selection": true
+   },
+   {
+    "seed": 9,
+    "best_single": 0.7651456891395368,
+    "best_single_model": "xgb (ASC)",
+    "cfa": 0.7967615141416731,
+    "cfa_choice": "WSCP of knn+svm+xgb",
+    "diff": 0.03161582500213622,
+    "ci": [
+     0.011995296925913296,
+     0.0526122751635921
+    ],
+    "verdict": "beat the best single model",
+    "six": [
+     "lr",
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "knee_rank": 3,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.9696969696969697,
+    "best_in_selection": true
+   },
+   {
+    "seed": 10,
+    "best_single": 0.7547210117064,
+    "best_single_model": "xgb (ASC)",
+    "cfa": 0.7826839271981543,
+    "cfa_choice": "ARC of lr+knn+xgb",
+    "diff": 0.027962915491754226,
+    "ci": [
+     0.003031959886305982,
+     0.0538223469468991
+    ],
+    "verdict": "beat the best single model",
+    "six": [
+     "lr",
+     "knn",
+     "svm",
+     "xgb"
+    ],
+    "knee_rank": 3,
+    "n_pairs": 10,
+    "share_of_combos_better": 0.8636363636363636,
+    "best_in_selection": true
+   }
+  ],
+  "skipped_seeds": []
+ },
+ "id": "SWE-01",
+ "title": "Defective software modules (NASA PC5)",
+ "phase": 2,
+ "n_rows": 1711,
+ "n_train": 1368,
+ "n_test": 343,
+ "n_inputs": 38,
+ "k": 2,
+ "seconds": {
+  "lr": 0.06023073196411133,
+  "knn": 0.002838134765625,
+  "svm": 0.22274351119995117,
+  "xgb": 52.88018178939819,
+  "mlp": 1.0525498390197754
+ },
+ "class_names": null,
+ "paper": "Shepperd M., Song Q., Sun Z., Mair C. (2013). Data quality: some comments on the NASA software defect datasets. IEEE Transactions on Software Engineering 39(9), 1208-1215",
+ "published": {
+  "Shepperd et al. 2013 clean the data and show that earlier results are not comparable; no score of their own": "not comparable"
+ },
+ "reproduced": {},
+ "notes": [
+  "1,711 modules, 471 defective; small data sets get 10 extra splits, as everywhere.",
+  "With so few defective modules in some projects, the test part holds only a handful of them: wide intervals."
+ ],
+ "protocol": {
+  "official_split": false,
+  "split_label": null,
+  "extra_splits": 10,
+  "small_rule": "at most 5,000 rows, or at most 500 items in the rarest class",
+  "selection": "knee only",
+  "models": [
+   "lr",
+   "knn",
+   "svm",
+   "xgb",
+   "mlp"
+  ]
+ },
+ "run_at": "2026-12-13 07:47",
+ "minutes": 1.34
+}

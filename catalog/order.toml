@@ -1,0 +1,44 @@
+# The order of work. The first projects are small, open, tabular problems already solved with basic machine learning,
+# in different domains, so the CFA engine is tested on every task type (binary, multiclass, regression) early.
+# Phase 1: about 10 models, Xu et al.'s selection keeps 6, all 342 combinations.
+# Phase 2: 4-5 very different models, the cognitive-diversity (knee) step only, to see whether the knee comes early.
+
+[[first]]
+id = "MED-03"
+why = "270 patients; Xu et al. (the selection method we copy) report AUC on it, so it checks our engine against the lab's numbers."
+
+[[first]]
+id = "MED-04"
+why = "Pima diabetes, the second Xu et al. benchmark (accuracy); missing values coded as zeros test the preprocessing."
+
+[[first]]
+id = "MED-01"
+why = "Heart-failure survival: 299 patients and many published classifiers (MCC, AUC)."
+
+[[first]]
+id = "FIN-01"
+why = "Credit-card default: 30,000 clients, six published methods; first medium-size binary task."
+
+[[first]]
+id = "CHM-01"
+why = "Concrete strength: the first regression (the least-squares line from fused score to MPa)."
+
+[[first]]
+id = "AGR-01"
+why = "Dry beans: the first multiclass task (7 varieties, 13,611 grains)."
+
+[[first]]
+id = "CYB-07"
+why = "Phishing websites: binary with coded features, 11,055 sites."
+
+[[first]]
+id = "ENR-01"
+why = "Power-plant output: a second regression with few, strong inputs (a likely early knee)."
+
+[[first]]
+id = "MFG-01"
+why = "Machine failure: rare positives (3.4%), so accuracy and F1 differ from AUC."
+
+[[first]]
+id = "EDU-02"
+why = "Student dropout: three classes with a published F1, from a different domain."

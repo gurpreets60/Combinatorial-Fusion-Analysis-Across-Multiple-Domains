@@ -1,0 +1,498 @@
+# Multi-step projects: more than one prediction, more than one data set, or one model's output fed into another
+# (like the thesis: Stage 1 scores fed into a Cox model, judged by Harrell's C).
+# Extra fields: home = "CODE: subdomain" (where the project also belongs), stages = the steps in the order they run.
+# Other field meanings: see 01_finance.toml.
+
+[[p]]
+id = "MS-01"
+name = "Critical-illness survival: classifier scores into a Cox model (SUPPORT2)"
+home = "MED: Prognosis and survival"
+stages = ["Stage 1: models (and CFA) predict hospital death from day-3 physiology", "Stage 2: Cox model of survival time with the Stage 1 score plus age, sex and disease group", "Judge: Harrell's C for survival, as in the thesis"]
+task = "binary then survival"
+y = "Survival time of seriously ill hospitalised adults"
+data = "uci:880"
+paper = ["knaus95"]
+metric = "Harrell's C (the SUPPORT model is the published reference)"
+reported = "\"The area under the receiver-operating characteristics (ROC) curve for prediction of surviving 180 days was 0.79 in phase I, 0.78 in the phase II independent validation\""
+about = "9,105 patients in five US hospitals; the closest copy of the thesis design on public data."
+tier = 1
+
+[[p]]
+id = "MS-02"
+name = "Heart disease across four hospitals"
+home = "MED: Diagnosis from clinical data"
+stages = ["Train and make every CFA choice on Cleveland", "Score Budapest, Zurich/Basel and Long Beach VA once each", "Judge: AUC per hospital (how far a CFA gain travels)"]
+task = "binary, train on one data set and test on others"
+y = "Angiographic heart disease (>50% narrowing)"
+data = "uci:45"
+paper = ["detrano89"]
+metric = "AUC per site"
+about = "Detrano et al. built the model in Cleveland and tested it in the other centres; we do the same with CFA."
+tier = 1
+
+[[p]]
+id = "MS-03"
+name = "Paediatric appendicitis: diagnosis, then management, then severity"
+home = "MED: Diagnosis from clinical data"
+stages = ["Step 1: appendicitis or not", "Step 2: surgical vs conservative management, with the Step 1 score as an input", "Step 3: complicated vs uncomplicated, with both earlier scores"]
+task = "three linked binary predictions"
+y = "Diagnosis, management and severity"
+data = "uci:938"
+paper = ["marcinkevics24"]
+metric = "AUROC and AUPR per step"
+about = "The paper predicts all three targets; feeding earlier answers forward is the multi-step part."
+tier = 1
+
+[[p]]
+id = "MS-04"
+name = "Myocardial-infarction complications over the first three days"
+home = "MED: Prognosis and survival"
+stages = ["At admission: predict each complication", "At 24, 48, 72 hours: update with new information and the earlier scores", "Judge: AUC per complication and time point"]
+task = "several binary outcomes at several times"
+y = "Atrial fibrillation, heart failure, relapse, death and other complications"
+data = "uci:579"
+paper = ["golovenkin20"]
+metric = "AUC"
+about = "1,700 patients from Krasnoyarsk with 111 inputs recorded at fixed times."
+tier = 1
+
+[[p]]
+id = "MS-05"
+name = "Hydraulic rig: four components and stability"
+home = "MFG: Predictive maintenance"
+stages = ["Predict cooler, valve, pump-leak and accumulator states", "Feed the component scores into a model of the stable flag", "Judge: accuracy per component and for stability"]
+task = "four multiclass outputs and one binary"
+y = "Condition of each component and whether the cycle is stable"
+data = "uci:447"
+paper = ["helwig15"]
+metric = "Accuracy"
+about = "The same sensors answer five questions; the components interact."
+tier = 2
+
+[[p]]
+id = "MS-06"
+name = "Turbofan health state, then remaining life"
+home = "MFG: Remaining useful life"
+stages = ["Stage 1: classify near-failure vs healthy windows (CFA)", "Stage 2: regress remaining cycles with the Stage 1 health score as an input"]
+task = "binary then regression"
+y = "Remaining useful life of a jet engine"
+data = "NASA C-MAPSS turbofan degradation"
+url = "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
+size = "four sub-sets, 100-260 engines each"
+paper = ["saxena08"]
+metric = "RMSE and PHM08 score"
+about = "A health index from Stage 1 often helps the RUL model; compares with MFG-02 (single step)."
+tier = 2
+
+[[p]]
+id = "MS-07"
+name = "Indoor position: building, floor, then coordinates"
+home = "ROB: Indoor localization"
+stages = ["Predict the building", "Predict the floor given the building score", "Regress latitude and longitude given both"]
+task = "two classifications then regression"
+y = "Building, floor and position in metres"
+data = "uci:310"
+paper = ["torres14"]
+metric = "Building hit rate, floor hit rate, mean position error in metres"
+about = "The hierarchy follows the paper's evaluation; position error is what a robot or phone needs."
+tier = 1
+
+[[p]]
+id = "MS-08"
+name = "Algorithm selection for SAT solvers (ASlib)"
+home = "MAT: Algorithm selection"
+stages = ["Predict the runtime of every solver on an instance", "Pick the solver with the best predicted (or fused) runtime", "Judge: PAR10 against the single best solver and the oracle"]
+task = "several regressions then a choice"
+y = "Which solver to run on a SAT instance"
+data = "ASlib scenarios (e.g. SAT11-HAND, SAT12-ALL)"
+url = "https://github.com/coseal/aslib_data"
+size = "hundreds to thousands of instances per scenario"
+paper = ["bischl16"]
+metric = "PAR10, share of the gap closed between single best and oracle"
+about = "Selection by prediction, then a decision: CFA can fuse the runtime predictors per solver."
+tier = 2
+
+[[p]]
+id = "MS-09"
+name = "Telecom churn, appetency and up-selling (Orange KDD Cup 2009)"
+home = "TEL: Customer churn"
+stages = ["Predict churn, appetency and up-selling separately", "Feed each task's fused score into the other two", "Judge: AUC per task (the cup used the mean AUC)"]
+task = "three binary outputs"
+y = "Churn, buying new products, buying upgrades"
+data = "KDD Cup 2009 (small version)"
+url = "https://kdd.org/kdd-cup/view/kdd-cup-2009/Data"
+size = "50,000 customers x 230 anonymised features"
+access = "check"
+paper = []
+ref = "Guyon I., Lemaire V., Boulle M., Dror G., Vogel D. (2009). Analysis of the KDD Cup 2009: fast scoring on a large Orange customer database. JMLR Workshop and Conference Proceedings 7, 1-22."
+metric = "AUC per task"
+about = "A real telecom database; the winning entries were ensembles."
+tier = 2
+
+[[p]]
+id = "MS-10"
+name = "Hierarchical retail sales forecasting (M5)"
+home = "RET: Demand forecasting"
+stages = ["Forecast daily unit sales of each item in each store for 28 days", "Aggregate or reconcile across the 12 levels (item, department, store, state, total)", "Judge: WRMSSE"]
+task = "forecasting then reconciliation"
+y = "Daily unit sales of 3,049 Walmart products in 10 stores"
+data = "M5 Forecasting - Accuracy (Kaggle)"
+url = "https://www.kaggle.com/competitions/m5-forecasting-accuracy"
+size = "30,490 series x 1,941 days"
+access = "login"
+paper = ["makridakis22"]
+metric = "WRMSSE (weighted root mean squared scaled error)"
+about = "The winners combined many LightGBM models; CFA offers a principled combination."
+tier = 3
+
+[[p]]
+id = "MS-11"
+name = "Electricity load: forecasts fed back as inputs"
+home = "ENR: Electricity markets and load"
+stages = ["One-hour-ahead models", "Recursive forecasts: each hour's prediction becomes an input for the next", "Judge: error over a 24-hour and 7-day horizon"]
+task = "recursive multi-horizon forecasting"
+y = "Hourly electricity use of 370 Portuguese clients"
+data = "uci:321"
+paper = ["salinas20"]
+metric = "ND and NRMSE (as in DeepAR), MAE"
+about = "Errors compound when outputs become inputs: a test of whether CFA's gains survive."
+tier = 3
+
+[[p]]
+id = "MS-12"
+name = "Industry rotation portfolio"
+home = "FIN: Portfolio Management"
+stages = ["Stage 1: forecast next-month returns of 30 industry portfolios from lagged industry returns (CFA)", "Stage 2: go long the top and short the bottom industries", "Judge: out-of-sample R2, then Sharpe ratio and alpha of the portfolio"]
+task = "regression then portfolio"
+y = "Monthly industry returns and the portfolio built from them"
+data = "Kenneth French data library (30 industry portfolios)"
+url = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+size = "monthly since 1926"
+paper = ["rapach19"]
+metric = "Out-of-sample R2; Sharpe ratio; alpha"
+about = "Rapach et al. use the lasso with lagged returns of all industries; CFA adds other models and fuses."
+tier = 2
+
+[[p]]
+id = "MS-13"
+name = "Market timing with equity-premium forecasts"
+home = "FIN: Portfolio Management"
+stages = ["Stage 1: forecast next-month equity premium from valuation and macro predictors (CFA)", "Stage 2: mean-variance investor splits money between stocks and T-bills", "Judge: out-of-sample R2 against the historical mean, then certainty-equivalent return"]
+task = "regression then portfolio"
+y = "Monthly excess return of the S&P 500 and the investor's utility"
+data = "Welch-Goyal predictor data"
+url = "https://sites.google.com/view/agoyal145"
+size = "monthly 1871-2023, about 15 predictors"
+paper = ["welch08"]
+metric = "Out-of-sample R2, certainty-equivalent return gain"
+about = "Welch and Goyal show single predictors fail out of sample; forecast combination is a known remedy."
+tier = 2
+
+[[p]]
+id = "MS-14"
+name = "Stock movement from tweets and prices (StockNet)"
+home = "FIN: Stock price prediction"
+stages = ["Stage 1: score each day's tweets about a stock with sentiment models", "Stage 2: predict up or down from the fused sentiment and recent prices", "Judge: accuracy and MCC on the official test period"]
+task = "text scores then binary"
+y = "Whether a stock rises or falls over the next trading day"
+data = "StockNet dataset"
+url = "https://github.com/yumoxu/stocknet-dataset"
+size = "88 stocks, 2014-2016"
+paper = ["xucohen18"]
+metric = "Accuracy, MCC"
+about = "Two data sources and two kinds of model."
+tier = 2
+
+[[p]]
+id = "MS-15"
+name = "Customer value: will they buy, then how much"
+home = "RET: Customer value"
+stages = ["Stage 1: probability each customer buys next quarter (CFA)", "Stage 2: spend given a purchase", "Combine: expected spend = probability x spend; judge with AUC, RMSE and top-decile capture"]
+task = "binary times regression"
+y = "Next-quarter spend of an online-retail customer"
+data = "uci:502"
+paper = ["chen12retail"]
+metric = "AUC (stage 1), RMSE (stage 2 and combined), lift"
+about = "Recency-frequency-monetary features from transactions; a two-part (hurdle) model."
+tier = 1
+
+[[p]]
+id = "MS-16"
+name = "Motor insurance pure premium: frequency x severity"
+home = "FIN: Insurance"
+stages = ["Stage 1: claim frequency (Poisson, with exposure)", "Stage 2: claim size given a claim (gamma)", "Combine: pure premium = frequency x severity; judge with deviance and the Gini index of the premium"]
+task = "count model times severity model"
+y = "Expected claim cost per policy-year"
+data = "freMTPL2freq + freMTPL2sev (OpenML 41214, 41215)"
+url = "https://www.openml.org/d/41214"
+size = "678,013 policies, 26,639 claims"
+paper = ["noll20"]
+metric = "Poisson and gamma deviance; Gini index"
+about = "The actuarial standard two-model design."
+tier = 2
+
+[[p]]
+id = "MS-17"
+name = "Peer-to-peer lending: default, then profit"
+home = "FIN: Credit risk and lending"
+stages = ["Stage 1: probability of default", "Stage 2: internal rate of return of a loan, with the default score as an input", "Judge: AUC, then the return of a portfolio of the top-scored loans"]
+task = "binary then regression then choice"
+y = "Which loans to fund"
+data = "Lending Club loans (Kaggle mirror)"
+url = "https://www.kaggle.com/datasets/wordsforthewise/lending-club"
+size = "about 2 million loans"
+access = "login"
+paper = ["serrano16"]
+metric = "AUC, IRR of the selected portfolio"
+about = "Serrano-Cinca and Gutierrez-Nieto argue profit scoring beats credit scoring."
+tier = 2
+
+[[p]]
+id = "MS-18"
+name = "Fraud alerts under an investigation budget"
+home = "FIN: Fraud detection"
+stages = ["Score every transaction (CFA)", "Alert the top k per day (k = investigators' capacity)", "Judge: precision of the alerts and card precision per day"]
+task = "binary then ranked alerts"
+y = "Which transactions to send to investigators"
+data = "openml:1597"
+paper = ["dalpozzolo18"]
+metric = "Alert precision (Pk), card precision"
+about = "Dal Pozzolo et al. define these realistic measures; only the top of the ranking matters."
+tier = 2
+
+[[p]]
+id = "MS-19"
+name = "Insider threat from logs (CERT r4.2)"
+home = "CYB: Insider threat"
+stages = ["Build user-day features from logon, device, file, e-mail and web logs", "Score each user-day with several anomaly detectors and fuse", "Rank users; judge with detection rate at a fixed number of investigations"]
+task = "feature building, anomaly scores, ranking"
+y = "Which users are malicious insiders"
+data = "CERT Insider Threat Test Dataset"
+url = "https://kilthub.cmu.edu/articles/dataset/Insider_Threat_Test_Dataset/12841247"
+size = "1,000 users over 17 months"
+paper = ["glasser13"]
+metric = "Recall at k investigated users, AUC"
+about = "Synthetic but rich; scoring systems are unsupervised detectors."
+tier = 3
+
+[[p]]
+id = "MS-20"
+name = "Two-stage intrusion detection (UNSW-NB15)"
+home = "CYB: Network intrusion detection"
+stages = ["Stage 1: attack vs normal (CFA)", "Stage 2: attack family for flows flagged in Stage 1", "Judge: overall accuracy and per-family F1"]
+task = "binary then multiclass"
+y = "Normal or which attack family"
+data = "UNSW-NB15"
+url = "https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+size = "175,341 train + 82,332 test"
+paper = ["moustafa15"]
+metric = "Accuracy, macro F1, false-alarm rate"
+about = "Hierarchical detection, compared with the flat 10-class version in CYB-02."
+tier = 2
+
+[[p]]
+id = "MS-21"
+name = "Battery life: early warning, then cycle count"
+home = "ENR: Batteries"
+stages = ["Stage 1: short vs long life from the first 5 cycles", "Stage 2: cycle life from 100 cycles with the Stage 1 score", "Judge: accuracy, then RMSE and percent error"]
+task = "binary then regression"
+y = "Cycle life of a lithium-ion cell"
+data = "Toyota Research Institute battery data"
+url = "https://data.matr.io/1/"
+size = "124 cells"
+paper = ["severson19"]
+metric = "Accuracy (stage 1), RMSE and percent error (stage 2)"
+about = "The paper reports both tasks; here the first feeds the second."
+tier = 2
+
+[[p]]
+id = "MS-22"
+name = "Hotel cancellations, then overbooking"
+home = "RET: Hospitality and bookings"
+stages = ["Stage 1: cancellation probability of every booking (CFA)", "Stage 2: expected cancellations per arrival date set the overbooking level", "Judge: AUC, then revenue lost to empty rooms and walked guests"]
+task = "binary then decision"
+y = "How many rooms to overbook"
+data = "Hotel booking demand (Data in Brief)"
+url = "https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-02-11"
+size = "119,390 bookings"
+paper = ["antonio17"]
+metric = "AUC; revenue simulation"
+about = "Antonio et al. motivate prediction by overbooking decisions."
+tier = 2
+
+[[p]]
+id = "MS-23"
+name = "Supply chain: late-delivery risk, then shipping days"
+home = "MFG: Logistics and delivery"
+stages = ["Stage 1: probability an order is late", "Stage 2: actual shipping days, with the Stage 1 score", "Judge: F1, then MAE in days"]
+task = "binary then regression"
+y = "Lateness and shipping time of an order"
+data = "DataCo Smart Supply Chain (Mendeley Data)"
+url = "https://doi.org/10.17632/8gx2fvg2k6.5"
+size = "180,519 orders"
+paper = ["dwivedi25"]
+metric = "F1, MAE"
+about = "Two linked predictions on the same orders."
+tier = 1
+
+[[p]]
+id = "MS-24"
+name = "Toxicity assays as a chain (Tox21)"
+home = "BIO: Drug discovery (ADMET, molecules)"
+stages = ["Predict each of the 12 assays from fingerprints", "Feed the fused scores of related assays into each assay's model (classifier chain)", "Judge: mean AUC over assays"]
+task = "12 linked binary outputs"
+y = "Activity in nuclear-receptor and stress-response assays"
+data = "Tox21 Data Challenge"
+url = "https://tripod.nih.gov/tox21/challenge/data.jsp"
+size = "about 8,000 compounds x 12 assays"
+paper = ["mayr16"]
+metric = "Mean AUC (official test set)"
+about = "DeepTox won with multi-task deep nets; tree and linear models on fingerprints are diverse partners."
+tier = 2
+
+[[p]]
+id = "MS-25"
+name = "Consensus scoring in virtual screening (DUD-E)"
+home = "BIO: Drug discovery (ADMET, molecules)"
+stages = ["Dock or score every ligand and decoy with several scoring functions", "Fuse the scores and ranks with CFA (the lab's consensus-scoring idea)", "Judge: enrichment factor at 1% and AUC per target"]
+task = "several scorers then fusion"
+y = "Which compounds are true binders of a protein target"
+data = "DUD-E"
+url = "https://dude.docking.org/"
+size = "102 targets, 22,886 actives, 50 decoys each"
+paper = ["mysinger12", "yang05"]
+metric = "EF1%, AUC, BEDROC"
+prior = ["yang05"]
+about = "Yang et al. 2005 (with Hsu) is the lab's consensus-scoring paper: CFA on docking scores."
+tier = 3
+
+[[p]]
+id = "MS-26"
+name = "Rank fusion of passage retrievers (MS MARCO)"
+home = "TXT: Topic classification"
+stages = ["Retrieve with BM25 and with dense and sparse neural retrievers", "Fuse ranked lists with CFA (rank vs score, Hsu and Taksa 2005)", "Judge: MRR@10 on the development queries"]
+task = "several rankers then fusion"
+y = "Ranking of passages for a search query"
+data = "MS MARCO passage ranking"
+url = "https://microsoft.github.io/msmarco/"
+size = "8.8 million passages, 6,980 dev queries"
+paper = ["nguyen16msmarco", "hsu05"]
+metric = "MRR@10, recall@1000"
+prior = ["hsu05"]
+about = "Information retrieval is where CFA's rank-versus-score question started."
+tier = 3
+
+[[p]]
+id = "MS-27"
+name = "Machine failure, then failure mode (AI4I 2020)"
+home = "MFG: Predictive maintenance"
+stages = ["Stage 1: failure vs no failure (CFA)", "Stage 2: which mode (tool wear, heat, power, overstrain, random) for predicted failures"]
+task = "binary then multiclass"
+y = "Failure and its cause"
+data = "uci:601"
+paper = ["matzka20"]
+metric = "F1 for failure; accuracy of the mode"
+about = "Matzka designed the data with five known failure mechanisms."
+tier = 1
+
+[[p]]
+id = "MS-28"
+name = "Frogs: family, then genus, then species"
+home = "BIO: Ecology and bioacoustics"
+stages = ["Predict family", "Predict genus given the family score", "Predict species given both", "Judge: accuracy at each level and hierarchical F1"]
+task = "three linked multiclass predictions"
+y = "Taxonomy of an anuran from its call"
+data = "uci:406"
+paper = ["anuran16"]
+metric = "Accuracy, hierarchical F1"
+about = "Exactly the hierarchy studied by Colonna et al.; compares with the flat BIO-08."
+tier = 1
+
+[[p]]
+id = "MS-29"
+name = "HIV treatment effect (ACTG 175)"
+home = "MED: Prognosis and survival"
+stages = ["Fit outcome models in each treatment arm (CFA per arm)", "Subtract predictions to estimate each patient's treatment effect", "Judge: value of the treatment rule these effects imply, by inverse-probability weighting"]
+task = "two regressions then a treatment rule"
+y = "Which treatment helps a patient most (CD4 count at 20 weeks)"
+data = "uci:890"
+paper = ["hammer96"]
+metric = "Policy value; observed CD4 gain"
+about = "A randomised trial, so effects can be checked fairly; a T-learner design."
+tier = 1
+
+[[p]]
+id = "MS-30"
+name = "Weekly early warning in online courses (OULAD)"
+home = "EDU: Online learning"
+stages = ["Week 1 to week k models: predict final failure from data so far", "Each week's model also receives last week's fused score", "Judge: AUC by week (how early a warning is reliable)"]
+task = "a chain of weekly binary predictions"
+y = "Whether a student will fail or withdraw"
+data = "Open University Learning Analytics Dataset"
+url = "https://analyse.kmi.open.ac.uk/open_dataset"
+size = "32,593 students"
+paper = ["kuzilek17"]
+metric = "AUC per week"
+about = "The data set was released for exactly this early-warning use."
+tier = 2
+
+[[p]]
+id = "MS-31"
+name = "Traffic speed at three horizons (METR-LA)"
+home = "TRN: Traffic signs and traffic flow"
+stages = ["Forecast 15, 30 and 60 minutes ahead at 207 sensors", "Feed shorter-horizon forecasts into longer-horizon models", "Judge: MAE, RMSE, MAPE per horizon"]
+task = "multi-horizon forecasting"
+y = "Average speed on Los Angeles highways"
+data = "METR-LA"
+url = "https://github.com/liyaguang/DCRNN"
+size = "207 sensors, 4 months, 5-minute steps"
+paper = ["li18dcrnn"]
+metric = "MAE, RMSE, MAPE"
+reported = "\"observe consistent improvement of 12% - 15% over state-of-the-art baselines\" (DCRNN)"
+about = "Graph neural nets and simple models give very different scorers."
+tier = 3
+
+[[p]]
+id = "MS-32"
+name = "Sleep staging: epochs, then the night"
+home = "MED: Physiological signals (ECG, EEG, heart sounds)"
+stages = ["Stage 1: stage probabilities for each 30-s epoch (CFA)", "Stage 2: a sequence model (hidden Markov smoothing) over the night", "Judge: accuracy and macro F1"]
+task = "per-epoch scores then sequence model"
+y = "Sleep stage of every epoch"
+data = "Sleep-EDF Expanded (PhysioNet)"
+url = "https://physionet.org/content/sleep-edfx/1.0.0/"
+size = "197 nights"
+paper = ["supratak17"]
+metric = "Accuracy, macro F1"
+about = "DeepSleepNet itself is a two-part model; the transition rules of sleep add information."
+tier = 3
+
+[[p]]
+id = "MS-33"
+name = "Microbiome disease models across studies"
+home = "BIO: Microbiome"
+stages = ["Make every CFA choice in one study", "Test on other studies of the same disease (leave-one-study-out)", "Judge: AUC per held-out study"]
+task = "binary, several data sets"
+y = "Disease status (e.g. colorectal cancer) from species abundances"
+data = "MetAML / curatedMetagenomicData"
+url = "https://github.com/SegataLab/metaml"
+size = "several cohorts of 100-500 people"
+paper = ["pasolli16"]
+metric = "AUC"
+about = "Whether a CFA gain survives a change of cohort."
+tier = 2
+
+[[p]]
+id = "MS-34"
+name = "Wafer maps: defect or not, then which pattern"
+home = "MFG: Quality control and defects"
+stages = ["Stage 1: any defect pattern vs none", "Stage 2: which of eight patterns"]
+task = "binary then multiclass"
+y = "Defect pattern of a wafer"
+data = "WM-811K"
+url = "http://mirlab.org/dataSet/public/"
+size = "172,950 labelled maps"
+paper = ["wu15wafer"]
+metric = "Accuracy, macro F1"
+about = "Most wafers have no pattern; a first stage removes them."
+tier = 3

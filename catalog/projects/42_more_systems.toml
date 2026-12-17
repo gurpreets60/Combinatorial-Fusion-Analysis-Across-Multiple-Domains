@@ -1,0 +1,114 @@
+# Benchmarks whose per-item predictions of many published systems are downloadable.
+# Researched 2026-12-15 and 2026-12-16; every link was requested once and `access` says what came back.
+
+[[p]]
+id = "CHM-10"
+name = "Crystal stability from many machine-learned energy models (Matbench Discovery)"
+sub = "Materials discovery"
+task = "regression"
+y = "Formation energy per atom (eV/atom) of a WBM candidate crystal, and whether it is on the convex hull"
+data = "Matbench Discovery: every submitted model's predicted formation energy for each of the WBM test materials, with the DFT ground truth"
+url = "https://figshare.com/articles/dataset/Matbench_Discovery_-_Model_Predictions_for_Discovery/28187990"
+size = "248,466 materials x 82 model variants (20 million predictions), 129 MB gzipped; ground truth 13 MB"
+access = "open"
+paper = ["riebesell25"]
+metric = "The benchmark's own: F1 of the stability decision (predicted energy above the hull below zero) and MAE of the formation energy in eV/atom; ours: MAE, with the stability F1 and the discovery acceleration factor beside it"
+systems = "82 published model variants, retrained and submitted by their own authors: universal interatomic potentials relaxed to a structure (MACE, CHGNet, M3GNet, SevenNet, GRACE, MatterSim, eSEN, EquiformerV2, Orb, DPA-3, ALIGNN-FF and more), graph networks on the unrelaxed structure (CGCNN, MEGNet, ALIGNN), a Bayesian optimiser (BOWSR), a random forest on Voronoi fingerprints, and a composition-only transformer (Wrenformer). Each submitted one predicted energy per material."
+about = "The largest set of ready-made scoring systems in the catalogue after ProteinGym: 82 systems, all predicting the same physical quantity in the same units, with a live leaderboard to compare against. The models differ in kind, not only in training data, so cognitive diversity should be real. Three models have diverged relaxations (19 predictions beyond 100 eV/atom out of 20 million), which is itself a test of whether the selection drops a broken system."
+tier = 1
+
+[[p]]
+id = "BIO-21"
+name = "Protein model accuracy from the CASP16 accuracy estimators"
+sub = "Proteins and cells"
+task = "regression"
+y = "Observed accuracy of each predicted 3D model of a CASP16 target"
+data = "CASP16 accuracy-estimation (EMA) predictions and the official result tables"
+url = "https://predictioncenter.org/download_area/CASP16/"
+size = "118 QA prediction archives (one or two per target); result tables in the same area"
+access = "open"
+paper = ["fadini25"]
+metric = "Per target: correlation of predicted and observed accuracy, and the loss from picking the top-scored model, as in the assessment"
+systems = "The CASP16 accuracy estimators: single-model scorers, deep networks, the predictors' own pLDDT, and consensus methods that compare a target's models with each other. CASP16 brought back the global and local accuracy modes (QMODE1 and QMODE2) that CASP15 had narrowed to complexes, and added QMODE3 (pick the best five of thousands)."
+about = "A second round for the design BIO-17 used on CASP14, with more targets and newer methods, and the chance to see whether a fusion built on one round's choices carries to the next. The same code reads it: one archive per target, scores per model, and the official tables for the observed accuracy."
+tier = 2
+
+[[p]]
+id = "MLB-02"
+name = "Per-fold predictions of nine AutoML frameworks (AMLB)"
+sub = "Stored predictions of many models"
+task = "classification"
+y = "Each task's own target, on 104 OpenML tasks"
+data = "The AutoML Benchmark's stored per-fold prediction files, one per framework, task and fold"
+url = "https://openml.github.io/automlbenchmark/docs/using/result_analysis"
+size = "9 frameworks x 104 tasks x 10 folds, if the prediction files are published"
+access = "check"
+paper = ["gijsbers24"]
+metric = "Each task's own measure (AUC, log loss or RMSE), as the benchmark reports"
+systems = "AutoGluon, auto-sklearn, FLAML, GAMA, H2O AutoML, LightAutoML, MLJAR, TPOT and TunedRandomForest: nine pipelines built on different search strategies, each producing a prediction per item."
+about = "The documentation describes a predictions folder holding {framework}_{task}_{fold}.csv, but the published results pages expose only the scores table; the repository's reports folder holds nothing but an 'old' directory. Checked 2026-12-16: where the per-fold prediction files are hosted is not stated. TabArena (MLB-01) has the same shape and the same problem."
+tier = 2
+
+[[p]]
+id = "BIO-22"
+name = "Protein function from the CAFA predictors"
+sub = "Proteins and cells"
+task = "classification"
+y = "Whether a protein has a given Gene Ontology term"
+data = "The predictions submitted to the Critical Assessment of Function Annotation (CAFA2, CAFA3)"
+url = "https://www.biofunctionprediction.org/"
+size = "126 methods from 56 groups in CAFA2; a score per protein and GO term"
+access = "check"
+paper = ["zhou19cafa"]
+metric = "Fmax and the semantic distance Smin over the ontology, as the challenge reports"
+systems = "Each participating group's method scores every protein-term pair it chooses to predict: sequence similarity, machine learning on features, network propagation and text mining, all on the same proteins."
+about = "The natural successor to BIO-13 and BIO-14 in the same domain, and the challenge papers report per-method numbers to compare against. Checked 2026-12-16: the assessment papers are open, but no bulk download of the participants' submitted prediction files was found; the community site is the place to ask. Unlike ProteinGym, the predictions are sparse (each method predicts the pairs it wants), so every system scoring every item would have to be arranged first."
+tier = 3
+
+[[p]]
+id = "BIO-23"
+name = "Single-cell tasks from many published methods (Open Problems)"
+sub = "Genomics and gene expression"
+task = "regression"
+y = "Each task's own target (batch integration, label projection, denoising, perturbation response)"
+data = "Open Problems in Single-Cell Analysis: the stored output of every method on every data set"
+url = "https://openproblems.bio/"
+size = "Around 170 methods over 12 tasks and 81 data sets"
+access = "check"
+paper = ["luecken24"]
+metric = "Each task's own metrics, as the platform reports them"
+systems = "Every published method entered for a task, run by the platform on the same data sets, so each produces a comparable output per cell or per gene."
+about = "Checked 2026-12-16: the platform publishes the scores of every method on every data set and metric, which is the leaderboard, not the per-cell outputs; whether the method outputs themselves are kept in its cloud storage is not stated on the site. If they are, this is one problem per task with dozens of systems."
+tier = 3
+
+[[p]]
+id = "TXT-17"
+name = "Fusing the TREC-COVID participants' own runs"
+sub = "Information retrieval (ranking)"
+task = "classification"
+y = "How relevant a CORD-19 article is to a COVID-19 topic (0, 1 or 2)"
+data = "Every run submitted to TREC-COVID round 5, with the round's official relevance judgements"
+url = "https://ir.nist.gov/trec-covid/archive/archive-round5.html"
+size = "126 runs from 28 teams, 50 topics, up to 1,000 documents a topic per run; a few MB a run"
+access = "open"
+paper = ["voorhees20treccovid"]
+metric = "NDCG@10, P@5 and bpref per topic, as the round reports; ours: NDCG@10 inside each topic, averaged over topics"
+systems = "The 126 ranked lists the teams submitted: word-counting baselines (BM25 and variants), neural re-rankers, hybrids, query expansion with relevance feedback, and hand-built pipelines. A run's score for a document it did not return is the bottom of its own list, the usual convention in data fusion."
+about = "Combinatorial fusion's first published use was on retrieval systems (Hsu and Taksa 2005), and this is that setting exactly: the competition's own entries, fused, against the best entry and against the fusion baselines the literature reports (CombSUM, CombMNZ, reciprocal rank fusion). TXT-11 fuses seven retrieval functions we run ourselves on six BEIR sets, including a BEIR version of TREC-COVID; here the systems are other people's finished runs and nothing is run by us."
+tier = 1
+
+[[p]]
+id = "FCS-04"
+name = "Euro-area inflation, growth and unemployment from the ECB's individual forecasters"
+sub = "Expert and crowd forecasts"
+task = "regression"
+y = "The realised euro-area HICP inflation, real GDP growth or unemployment rate of a target period"
+data = "The ECB Survey of Professional Forecasters, individual (anonymised) forecasts, one CSV per survey round"
+url = "https://www.ecb.europa.eu/stats/prices/indic/forecast/shared/files/SPF_individual_forecasts.zip"
+size = "111 quarterly rounds from 1999Q1, 1.6 MB zipped; each round holds every forecaster's point forecast and probability bins for three variables and several horizons"
+access = "open"
+paper = ["genre13"]
+metric = "Mean squared error against the realised value, relative to the survey's equal-weighted average, exactly as Genre et al. (2013) report it"
+systems = "The individual forecasters (FCT_SOURCE), each an institution forecasting the same target periods: banks, research institutes and consultancies, differing in models and judgement. The point forecast of each is a ready-made score."
+about = "The euro-area twin of FCS-03 (the Philadelphia Fed's US survey), where CFA beat the consensus on unemployment and matched it elsewhere. Downloaded and opened on 2026-12-16: 111 rounds parse, each a stack of per-variable sections (TARGET_PERIOD, FCT_SOURCE, POINT, then the probability bins). What is still needed is the realised values, which the ECB publishes separately (HICP, real GDP and unemployment from Eurostat), and a decision on which vintage counts as the outcome - the US project used the Philadelphia Fed's first, second and third releases, and the euro area has no equivalent real-time file, so the first release of each series is the natural choice. The paper is the point of the project: Genre, Kenny, Meyler and Timmermann asked whether any combination of these same forecasters beats their simple average, and found that very few do and none reliably, which makes it the strictest benchmark CFA has been set."
+tier = 1

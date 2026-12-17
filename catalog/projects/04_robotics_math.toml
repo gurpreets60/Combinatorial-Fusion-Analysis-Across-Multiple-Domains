@@ -1,0 +1,210 @@
+# Robotics and Mathematics. Field meanings: see 01_finance.toml.
+
+[[p]]
+id = "ROB-01"
+name = "Wall-following robot navigation"
+sub = "Navigation"
+task = "multiclass (4)"
+y = "Next move (forward, slight right, sharp right, slight left) from 24 ultrasound readings"
+data = "uci:194"
+paper = ["freire09"]
+metric = "Accuracy"
+about = "A SCITOS G5 robot following a wall clockwise; the paper studies short-term memory in neural controllers."
+tier = 1
+
+[[p]]
+id = "ROB-02"
+name = "Robot execution failures"
+sub = "Fault diagnosis"
+task = "multiclass (per problem LP1-LP5)"
+y = "Failure type after a grasp or motion, from force and torque traces"
+data = "uci:138"
+paper = ["lopes98"]
+metric = "Accuracy"
+about = "463 short force-torque recordings in five learning problems; very small classes."
+tier = 1
+
+[[p]]
+id = "ROB-03"
+name = "Collaborative-robot faults (UR3 CobotOps)"
+sub = "Fault diagnosis"
+task = "binary"
+y = "Protective stop (and grip loss) from joint currents, temperatures and speeds"
+data = "uci:963"
+paper = ["tyrovolas24"]
+metric = "Accuracy, F1"
+about = "7,409 time steps of a UR3 arm; the paper uses interpretable fuzzy cognitive maps."
+tier = 1
+
+[[p]]
+id = "ROB-04"
+name = "Robot-arm inverse dynamics (SARCOS)"
+sub = "Robot dynamics and control"
+task = "regression"
+y = "Torque of joint 1 from joint positions, velocities and accelerations"
+data = "SARCOS anthropomorphic arm"
+url = "http://gaussianprocess.org/gpml/data/"
+size = "44,484 train + 4,449 test x 21"
+paper = ["vijayakumar05"]
+metric = "Normalised mean squared error (official test set)"
+about = "A seven-degree-of-freedom arm; a standard test for locally weighted and Gaussian-process regression."
+tier = 1
+
+[[p]]
+id = "ROB-05"
+name = "Floor surface from robot IMU (CareerCon 2019)"
+sub = "Terrain and surface sensing"
+task = "multiclass (9)"
+y = "Floor type (tiles, carpet, concrete, ...) from 128-step IMU windows"
+data = "CareerCon 2019 - Help Navigate Robots (Kaggle)"
+url = "https://www.kaggle.com/c/career-con-2019"
+size = "3,810 labelled series"
+access = "login"
+paper = ["lomio19"]
+metric = "Accuracy (series grouped by recording)"
+reported = "\"The baseline achieves an accuracy of over 68% with our nine-category dataset.\""
+about = "Orientation, angular velocity and acceleration from a small mobile robot."
+tier = 2
+
+[[p]]
+id = "ROB-06"
+name = "Human activity recognition (smartphone)"
+sub = "Human activity and gesture recognition"
+task = "multiclass (6)"
+y = "Walking, upstairs, downstairs, sitting, standing or lying from 561 signal features"
+data = "uci:240"
+paper = []
+ref = "Anguita D., Ghio A., Oneto L., Parra X., Reyes-Ortiz J.L. (2013). A public domain dataset for human activity recognition using smartphones. ESANN 2013, 437-442."
+metric = "Accuracy (official split by person: 21 train, 9 test)"
+about = "30 volunteers with a waist-mounted phone; useful for human-robot interaction."
+tier = 1
+
+[[p]]
+id = "ROB-07"
+name = "Hand gestures from forearm EMG"
+sub = "Human activity and gesture recognition"
+task = "multiclass (7)"
+y = "Gesture from eight-channel surface EMG windows"
+data = "uci:481"
+paper = ["lobov18s"]
+metric = "Accuracy (split by person)"
+about = "36 people wearing a MYO armband; windows are summarised into features first."
+tier = 2
+
+[[p]]
+id = "ROB-08"
+name = "Building and floor from Wi-Fi fingerprints (UJIIndoorLoc)"
+sub = "Indoor localization"
+task = "multiclass (13)"
+y = "Building and floor from the strength of 520 Wi-Fi access points"
+data = "uci:310"
+paper = ["torres14"]
+metric = "Building-floor hit rate (official validation set)"
+about = "Three university buildings; the coordinates are predicted in multi-step project MS-07."
+tier = 1
+
+[[p]]
+id = "MAT-01"
+name = "Rank of elliptic curves from Frobenius traces"
+sub = "Number theory (arithmetic curves, number fields)"
+task = "multiclass (ranks 0-2)"
+y = "Analytic rank of an elliptic curve over Q from its first a_p coefficients"
+data = "LMFDB elliptic curves over Q"
+url = "https://www.lmfdb.org/EllipticCurve/Q/"
+size = "about 3 million curves (subsample)"
+paper = ["hlo23"]
+metric = "Accuracy, MCC"
+reported = "\"a trained machine can efficiently classify curves according to these invariants with high accuracies (>0.97)\""
+about = "Pure-mathematics data: the label is a theorem-level invariant, the inputs are counts of points modulo primes."
+tier = 2
+
+[[p]]
+id = "MAT-02"
+name = "Class number of quadratic number fields"
+sub = "Number theory (arithmetic curves, number fields)"
+task = "binary"
+y = "Class number 1 vs 2 of real quadratic fields from Dedekind zeta coefficients"
+data = "LMFDB number fields"
+url = "https://www.lmfdb.org/NumberField/"
+size = "tens of thousands of fields"
+paper = ["hlo22nf"]
+metric = "Precision, accuracy"
+reported = "\"A random-forest classifier that is trained on finitely many Dedekind zeta coefficients is able to distinguish between real quadratic fields with class number 1 and 2, to 0.96 precision.\""
+about = "The same authors also classify Galois groups and degrees."
+tier = 2
+
+[[p]]
+id = "MAT-03"
+name = "Sato-Tate group of genus-2 curves"
+sub = "Number theory (arithmetic curves, number fields)"
+task = "multiclass"
+y = "Sato-Tate group from the first Euler factors of the L-function"
+data = "LMFDB genus 2 curves over Q"
+url = "https://www.lmfdb.org/Genus2Curve/Q/"
+size = "66,158 curves"
+paper = ["hlo22st"]
+metric = "Accuracy, MCC"
+about = "Very unequal classes (most curves have the generic group USp(4))."
+tier = 2
+
+[[p]]
+id = "MAT-04"
+name = "Dimension of a Fano variety from its quantum period"
+sub = "Algebraic geometry (Fano varieties, Calabi-Yau manifolds)"
+task = "multiclass"
+y = "Dimension of a toric Fano variety from the growth of its period sequence"
+data = "Fano varieties data (paper's data availability statement)"
+url = "https://doi.org/10.1038/s41467-023-41157-1"
+size = "about 140,000 varieties"
+access = "check"
+paper = ["coates23fano"]
+metric = "Accuracy"
+reported = "\"a simple feed-forward neural network can determine the dimension of X with 98% accuracy\""
+about = "Inputs are a few numbers fitted to the asymptotics of the period sequence."
+tier = 2
+
+[[p]]
+id = "MAT-05"
+name = "Terminal singularities of toric varieties"
+sub = "Algebraic geometry (Fano varieties, Calabi-Yau manifolds)"
+task = "binary"
+y = "Whether an 8-dimensional toric variety of Picard rank 2 is Q-Fano (terminal)"
+data = "Weight matrices (paper's data availability statement)"
+url = "https://arxiv.org/abs/2310.20458"
+size = "about 10 million generated examples"
+access = "check"
+paper = ["coates23term"]
+metric = "Accuracy"
+reported = "\"develop a neural network classifier that predicts with 95% accuracy whether or not such an algebraic variety is Q-Fano\""
+about = "Inputs are the integer weight matrix; labels come from an exact but slow algorithm."
+tier = 2
+
+[[p]]
+id = "MAT-06"
+name = "Hodge number h11 of Calabi-Yau threefolds (CICY)"
+sub = "Algebraic geometry (Fano varieties, Calabi-Yau manifolds)"
+task = "multiclass (or regression)"
+y = "Hodge number h^(1,1) from the configuration matrix"
+data = "CICY threefold list (Oxford)"
+url = "http://www-thphys.physics.ox.ac.uk/projects/CalabiYau/cicylist/index.html"
+size = "7,890 matrices up to 12 x 15"
+paper = ["bull18", "erbin21"]
+metric = "Accuracy (rounded prediction equals the true value)"
+reported = "\"we obtain 97% (resp. 99%) accuracy for h^(1,1) using a neural network inspired by the inception model ... using only 30% (resp. 70%) of the data for training\" (Erbin and Finotello)"
+about = "A string-theory data set; matrices are padded to a fixed size."
+tier = 2
+
+[[p]]
+id = "MAT-07"
+name = "Knot signature from hyperbolic invariants"
+sub = "Topology (knots)"
+task = "regression (even integers)"
+y = "Signature of a knot from geometric invariants (volume, cusp shape, ...)"
+data = "DeepMind mathematics_conjectures knot data"
+url = "https://github.com/google-deepmind/mathematics_conjectures"
+size = "about 2 million knots"
+paper = ["davies21"]
+metric = "Accuracy of the rounded signature"
+reported = """The authors' own notebook states about 80% test accuracy for the network on the geometric invariants, about the same when only the three salient invariants are given, and above 70% for the natural-slope rule they proved (signature is about half the slope)."""
+about = "The study that led to a new theorem linking signature and slope."
+tier = 2

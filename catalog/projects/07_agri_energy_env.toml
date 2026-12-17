@@ -1,0 +1,356 @@
+# Agriculture, Energy, Environment & Climate. Field meanings: see 01_finance.toml.
+
+[[p]]
+id = "AGR-01"
+name = "Dry-bean variety from images"
+sub = "Seed and grain classification"
+task = "multiclass (7)"
+y = "Bean variety from 16 shape features of a grain image"
+data = "uci:602"
+paper = ["koklu20bean"]
+metric = "Accuracy"
+about = "13,611 grains of seven registered Turkish varieties; the paper compares MLP, SVM, kNN and decision trees."
+tier = 1
+
+[[p]]
+id = "AGR-02"
+name = "Rice variety (Cammeo vs Osmancik)"
+sub = "Seed and grain classification"
+task = "binary"
+y = "Rice variety from seven morphological features"
+data = "uci:545"
+paper = ["cinar19rice"]
+metric = "Accuracy"
+about = "3,810 grains photographed and measured automatically."
+tier = 1
+
+[[p]]
+id = "AGR-03"
+name = "Raisin variety (Kecimen vs Besni)"
+sub = "Seed and grain classification"
+task = "binary"
+y = "Raisin variety from seven shape features"
+data = "uci:850"
+paper = ["cinar20raisin"]
+metric = "Accuracy"
+reported = "\"The classification achieved 85.22% with LR, 86.33% with MLP and 86.44% ... with SVM.\""
+about = "900 raisins; the three published models are close, so it is a natural CFA test."
+tier = 1
+
+[[p]]
+id = "AGR-04"
+name = "Pumpkin-seed variety"
+sub = "Seed and grain classification"
+task = "binary"
+y = "Urgup Sivrisi vs Cercevelik seed from 12 shape features"
+data = "Pumpkin Seeds Dataset (Koklu)"
+url = "https://www.muratkoklu.com/datasets/"
+size = "2,500 x 12"
+paper = ["koklu21pumpkin"]
+metric = "Accuracy"
+about = "Another image-measured seed set from the same group, with five published models."
+tier = 1
+
+[[p]]
+id = "AGR-05"
+name = "Wheat-kernel variety (Seeds)"
+sub = "Seed and grain classification"
+task = "multiclass (3)"
+y = "Kama, Rosa or Canadian wheat from seven X-ray kernel measurements"
+data = "uci:236"
+paper = ["charytanowicz10"]
+metric = "Accuracy"
+about = "210 kernels; very small, so the bootstrap intervals will be wide."
+tier = 1
+
+[[p]]
+id = "AGR-06"
+name = "Crop type from optical and radar time series"
+sub = "Crop mapping (remote sensing)"
+task = "multiclass (7)"
+y = "Crop of a field pixel (corn, soy, wheat, canola, oats, broadleaf, peas)"
+data = "uci:525"
+paper = ["khosravi19"]
+metric = "Overall accuracy, per-crop F-score"
+reported = "\"only the proposed methodology could achieve standard accuracy (F-score >=85%) for all crop types in the study area\""
+about = "325,834 pixels near Winnipeg with RapidEye and UAVSAR features."
+tier = 2
+
+[[p]]
+id = "AGR-07"
+name = "Cattle behaviour from collar sensors"
+sub = "Livestock monitoring"
+task = "multiclass"
+y = "Behaviour (feeding, lying, standing, walking, ruminating, ...) from accelerometer and gyroscope windows"
+data = "Japanese Black Beef Cow Behavior Classification Dataset (Zenodo)"
+url = "https://doi.org/10.5281/zenodo.5849025"
+size = "6 cows, labelled video-synchronised IMU"
+paper = ["li21cattle", "cattle_data"]
+metric = "Accuracy, macro F1 (split by cow)"
+about = "Wearable IMU data; the paper studies data augmentation for CNNs."
+tier = 2
+
+[[p]]
+id = "AGR-08"
+name = "Plant disease from leaf images (PlantVillage)"
+sub = "Plant health and weeds"
+task = "multiclass (38)"
+y = "Crop-disease pair of a leaf photograph"
+data = "PlantVillage"
+url = "https://github.com/spMohanty/PlantVillage-Dataset"
+size = "54,306 images"
+paper = ["mohanty16"]
+metric = "Accuracy"
+reported = "\"The trained model achieves an accuracy of 99.35% on a held-out test set\""
+about = "Lab images of 14 crops; near the ceiling."
+tier = 3
+
+[[p]]
+id = "AGR-09"
+name = "Weed species (DeepWeeds)"
+sub = "Plant health and weeds"
+task = "multiclass (9)"
+y = "Weed species (or none) in a field photograph"
+data = "DeepWeeds"
+url = "https://github.com/AlexOlsen/DeepWeeds"
+size = "17,509 images"
+paper = ["olsen19"]
+metric = "Accuracy"
+reported = "\"These models achieved an average classification accuracy of 95.1% and 95.7%, respectively.\" (Inception-v3, ResNet-50)"
+about = "Photographs from northern Australia; two published CNNs that CFA can fuse."
+tier = 3
+
+[[p]]
+id = "AGR-10"
+name = "Wine quality from lab tests"
+sub = "Food quality"
+task = "regression (scores 0-10)"
+y = "Sensory quality score of a Vinho Verde wine"
+data = "uci:186"
+paper = ["cortez09wine"]
+metric = "MAD and accuracy within 0.5 / 1.0 points"
+about = "1,599 red and 4,898 white wines with 11 physicochemical measurements; the paper compares SVM, neural nets and multiple regression."
+tier = 1
+
+[[p]]
+id = "ENR-01"
+name = "Combined-cycle power-plant output"
+sub = "Power generation"
+task = "regression"
+y = "Full-load electrical output from temperature, pressure, humidity and exhaust vacuum"
+data = "uci:294"
+paper = ["tufekci14"]
+metric = "MAE, RMSE"
+about = "9,568 hourly averages from a Turkish plant over six years."
+tier = 1
+
+[[p]]
+id = "ENR-02"
+name = "Building heating load"
+sub = "Building energy"
+task = "regression"
+y = "Heating load (and cooling load) from eight building-shape parameters"
+data = "uci:242"
+paper = ["tsanas12"]
+metric = "MAE, MSE"
+about = "768 simulated buildings; the paper compares iteratively reweighted least squares with random forests."
+tier = 1
+
+[[p]]
+id = "ENR-03"
+name = "Appliance energy use in a house"
+sub = "Building energy"
+task = "regression"
+y = "Appliance energy (Wh) every 10 minutes from room sensors and weather"
+data = "uci:374"
+paper = ["candanedo17"]
+metric = "RMSE, R2, MAE, MAPE"
+about = "4.5 months of a low-energy house in Belgium; a time-ordered split."
+tier = 1
+
+[[p]]
+id = "ENR-04"
+name = "Smart-grid stability"
+sub = "Smart grid"
+task = "binary"
+y = "Stable vs unstable four-node grid from reaction times, power and price elasticity"
+data = "uci:471"
+paper = ["arzamasov18"]
+metric = "Accuracy"
+about = "10,000 simulated grids (decentral smart-grid control)."
+tier = 1
+
+[[p]]
+id = "ENR-05"
+name = "Office occupancy detection"
+sub = "Occupancy sensing"
+task = "binary"
+y = "Whether an office is occupied from light, temperature, humidity and CO2"
+data = "uci:357"
+paper = ["candanedo16"]
+metric = "Accuracy (official training set and two test sets)"
+about = "Minute-level sensor data; near the ceiling."
+tier = 1
+
+[[p]]
+id = "ENR-06"
+name = "Room occupant count"
+sub = "Occupancy sensing"
+task = "multiclass (4)"
+y = "Number of occupants (0-3) from light, sound, CO2, temperature and motion sensors"
+data = "uci:864"
+paper = ["singh18"]
+metric = "Accuracy, macro F1"
+reported = "\"Experimental results demonstrate a maximum accuracy of 98.4% and a high F1 score of 0.953 for estimating the number of occupants in the room.\""
+about = "10,129 readings over four days."
+tier = 1
+
+[[p]]
+id = "ENR-07"
+name = "Battery cycle life from early cycles"
+sub = "Batteries"
+task = "regression"
+y = "Number of cycles until 80% capacity, from the first 100 cycles"
+data = "Toyota Research Institute battery data"
+url = "https://data.matr.io/1/"
+size = "124 LFP/graphite cells"
+paper = ["severson19"]
+metric = "RMSE, mean percent error (official primary and secondary test sets)"
+about = "Discharge-curve features from early cycles predict life before degradation shows."
+tier = 2
+
+[[p]]
+id = "ENR-08"
+name = "Appliance identification from plug-load signatures (PLAID)"
+sub = "Appliance identification (NILM)"
+task = "multiclass (11)"
+y = "Appliance type from a voltage-current trajectory"
+data = "PLAID"
+url = "https://doi.org/10.1145/2674061.2675032"
+size = "1,074 instances of 235 appliances (2014 release)"
+access = "check"
+paper = ["gao14plaid"]
+metric = "Accuracy, macro F1 (split by house)"
+prior = ["lab_nilm23"]
+about = "High-rate current and voltage; the lab's NILM paper fused classifiers on load-signature features."
+tier = 2
+
+[[p]]
+id = "ENR-09"
+name = "Day-ahead electricity prices"
+sub = "Electricity markets and load"
+task = "regression (24 hourly prices)"
+y = "Tomorrow's 24 hourly prices from past prices and load and generation forecasts"
+data = "EPF benchmark (Nord Pool, PJM, EPEX BE, FR, DE)"
+url = "https://github.com/jeslago/epftoolbox"
+size = "six years per market"
+paper = ["lago21"]
+metric = "MAE, rMAE, sMAPE, Diebold-Mariano tests (official test years)"
+about = "The open benchmark compares LEAR and deep neural nets and their averages."
+tier = 2
+
+[[p]]
+id = "ENR-10"
+name = "Building meter readings (BDG2)"
+sub = "Building energy"
+task = "regression"
+y = "Hourly electricity, chilled water, steam or hot-water meter reading"
+data = "Building Data Genome 2"
+url = "https://github.com/buds-lab/building-data-genome-project-2"
+size = "3,053 meters in 1,636 buildings, two years"
+paper = ["miller20bdg2"]
+metric = "RMSLE (as in the ASHRAE competition)"
+about = "The open release of the ASHRAE Great Energy Predictor III data."
+tier = 3
+
+[[p]]
+id = "ENV-01"
+name = "Benzene from low-cost gas sensors"
+sub = "Air quality"
+task = "regression"
+y = "True benzene concentration from five metal-oxide sensor responses and weather"
+data = "uci:360"
+paper = ["devito08"]
+metric = "MAE, RMSE (time-ordered split)"
+about = "9,358 hours of an Italian roadside station; a sensor-calibration problem."
+tier = 1
+
+[[p]]
+id = "ENV-02"
+name = "Beijing PM2.5"
+sub = "Air quality"
+task = "regression"
+y = "Hourly PM2.5 at the US Embassy from weather"
+data = "uci:381"
+paper = ["liang15"]
+metric = "RMSE, MAE"
+about = "Five years of hourly data; the paper is a statistical analysis, so ours is the first predictive number on this exact set."
+tier = 1
+
+[[p]]
+id = "ENV-03"
+name = "Ozone days"
+sub = "Air quality"
+task = "binary"
+y = "Whether the eight-hour ozone level exceeds the limit"
+data = "uci:172"
+paper = ["zhangfan08"]
+metric = "AUC, F1"
+about = "Seven years of Houston weather; rare positive days and many inputs."
+tier = 1
+
+[[p]]
+id = "ENV-04"
+name = "Forest-fire burned area (Portugal)"
+sub = "Wildfires"
+task = "regression"
+y = "Burned area (log scale) from weather and fire-weather indices"
+data = "uci:162"
+paper = []
+ref = "Cortez P., Morais A. (2007). A data mining approach to predict forest fires using meteorological data. EPIA 2007, 512-523."
+metric = "MAD, RMSE"
+about = "517 fires in Montesinho park; most fires are tiny, so errors are dominated by a few large ones."
+tier = 1
+
+[[p]]
+id = "ENV-05"
+name = "Algerian forest fires"
+sub = "Wildfires"
+task = "binary"
+y = "Fire vs no fire on a day from weather and FWI indices"
+data = "uci:547"
+paper = ["abid20"]
+metric = "Accuracy"
+about = "244 days in two Algerian regions in summer 2012."
+tier = 1
+
+[[p]]
+id = "ENV-06"
+name = "Earthquake building damage (Nepal 2015)"
+sub = "Natural hazards"
+task = "multiclass (3)"
+y = "Damage class (green, amber, red tag) of a building"
+data = "2015 Nepal earthquake building survey"
+url = "https://eq2015.npc.gov.np/"
+size = "about 762,000 buildings"
+access = "check"
+paper = ["nepal22"]
+metric = "Accuracy, macro F1"
+reported = "\"For traffic-light-based damage classification (three classes ...), a mean accuracy of 0.68 is obtained.\""
+about = "Building structure, age, area and location; room for CFA to help."
+tier = 2
+
+[[p]]
+id = "ENV-07"
+name = "Land use from satellite images (EuroSAT)"
+sub = "Land use (remote sensing)"
+task = "multiclass (10)"
+y = "Land-use class of a Sentinel-2 patch"
+data = "EuroSAT"
+url = "https://github.com/phelber/EuroSAT"
+size = "27,000 images (RGB and 13 bands)"
+paper = ["helber19"]
+metric = "Accuracy"
+reported = "\"An overall classification accuracy of 98.57% was achieved with the proposed novel dataset.\""
+about = "Small multispectral patches; tree models on band statistics and CNNs give very different scorers."
+tier = 3

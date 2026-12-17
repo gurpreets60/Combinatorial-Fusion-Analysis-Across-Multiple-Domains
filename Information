@@ -5,27 +5,434 @@ We have several key domains, with their subdomains:
 Finance:
 -Portfolio Management
 -Stock price prediction
+-Credit risk and lending
+-Bankruptcy prediction
+-Fraud detection
+-Insurance
+-Real estate
+-Banking and marketing
+-Financial text
 
 Biology:
 -Life Sciences
+--Genomics and gene expression
+--Proteins and cells
+--Microbiome
+--Drug discovery (ADMET, molecules)
+--Ecology and bioacoustics
 -Healthcare
+--Diagnosis from clinical data
+--Prognosis and survival
+--Hospital outcomes
+--Physiological signals (ECG, EEG, heart sounds)
+--Medical imaging
+--Maternal and child health
+--Epidemic forecasting
 
 Robotics:
+-Navigation
+-Fault diagnosis
+-Robot dynamics and control
+-Terrain and surface sensing
+-Human activity and gesture recognition
+-Indoor localization
 
 Mathematics:
+-Number theory (arithmetic curves, number fields)
+-Algebraic geometry (Fano varieties, Calabi-Yau manifolds)
+-Topology (knots)
+-Algorithm selection
 
 Retail:
+-Purchase prediction
+-Customer churn
+-Recommendation and advertising
+-Hospitality and bookings
+-Demand forecasting
+-Customer value
 
 Transportation:
+-Shared mobility demand
+-Parking
+-Vehicle efficiency and failures
+-Air traffic
+-Road safety
+-Traffic signs and traffic flow
 
 Cybersecurity:
+-Network intrusion detection
+-IoT security
+-Phishing
+-Malware
+-Spam
+-Authentication
+-Insider threat
+-Anomaly detection (no labels)
 
 Manufacturing & Supply Chain:
+-Predictive maintenance
+-Remaining useful life
+-Quality control and defects
+-Process monitoring
+-Industrial energy and emissions
+-Workforce productivity
+-Logistics and delivery
 
 Agriculture:
+-Seed and grain classification
+-Crop mapping (remote sensing)
+-Livestock monitoring
+-Plant health and weeds
+-Food quality
 
 Others:
+-Energy
+--Power generation
+--Building energy
+--Smart grid
+--Occupancy sensing
+--Batteries
+--Appliance identification (NILM)
+--Electricity markets and load
+-Environment & Climate
+--Air quality
+--Wildfires
+--Natural hazards
+--Land use (remote sensing)
+--Weather forecasting
+--Hydrology (river flow)
+-Chemistry & Materials
+--Construction materials
+--Materials discovery
+--QSAR and toxicity
+--Chemical sensing
+-Physics & Astronomy
+--Particle physics
+--Astroparticle and radio astronomy
+--Optical astronomy
+--Gravitational waves
+-Education
+--Student performance
+--Dropout and retention
+--Online learning
+--Knowledge tracing
+-Social Science & Public Policy
+--Income and census
+--Crime and justice
+--Social behaviour
+--Media popularity
+-Language & Text
+--Sentiment
+--Topic classification
+--Misinformation and hate speech
+--Emotion
+--Sustainable Development Goals text
+--Information retrieval (ranking)
+--Machine translation evaluation
+--Question answering (language models)
+-Computer Vision
+--Handwriting and characters
+--Object recognition
+--Emotion from face and voice
+-Sports
+--Match outcome prediction
+--Tournament forecasting
+-Telecommunications
+--Customer churn
+--Wireless localization
+--Traffic classification
+-Software Engineering
+--Defect prediction
+-Forecasting
+--Forecast competitions
+--Expert and crowd forecasts
+-Machine-learning benchmarks
+--Stored predictions of many models
 
 
 Project List:
 [Project Name]-[Domain][Subdomain]-[Brief Project Description]
+[FIN-01 Credit-card default (Taiwan)]-[Finance][Credit risk and lending]-[Whether a card holder defaults on next month's payment; Paper: error rate and lift-chart area ratio]
+[FIN-02 German credit scoring]-[Finance][Credit risk and lending]-[Good or bad credit risk of a loan applicant; AUC (the benchmark also uses H-measure, Brier score, KS)]
+[FIN-03 Credit-card approval (Australian / Quinlan)]-[Finance][Credit risk and lending]-[Whether a credit-card application is approved; Accuracy (lab paper), AUC (Lessmann et al., on the Statlog version)]
+[FIN-04 Give Me Some Credit (financial distress)]-[Finance][Credit risk and lending]-[Serious delinquency within two years; AUC]
+[FIN-05 Polish company bankruptcy]-[Finance][Bankruptcy prediction]-[Bankruptcy within one to five years from 64 financial ratios; AUC]
+[FIN-06 Taiwanese company bankruptcy]-[Finance][Bankruptcy prediction]-[Bankruptcy from financial ratios and corporate-governance indicators; Paper: accuracy, Type I and II errors]
+[FIN-07 Bank telemarketing success]-[Finance][Banking and marketing]-[Whether a client subscribes to a term deposit after a call; AUC and ALIFT (area of the cumulative lift curve)]
+[FIN-08 Credit-card fraud (European cardholders)]-[Finance][Fraud detection]-[Whether a transaction is fraudulent; AUPRC (area under precision-recall), AUC]
+[FIN-09 IEEE-CIS card-not-present fraud]-[Finance][Fraud detection]-[Whether an online transaction is fraudulent; AUC, AUPRC, F1]
+[FIN-10 Caravan insurance buyers (CoIL 2000)]-[Finance][Insurance]-[Whether a customer owns a caravan insurance policy; Policy owners found among the 800 top-scored of 4,000 test customers (challenge measure)]
+[FIN-11 Motor insurance claim frequency (France)]-[Finance][Insurance]-[Number of claims per policy-year (Poisson, with exposure); Poisson deviance (out of sample)]
+[FIN-12 Real-estate valuation (Taipei)]-[Finance][Real estate]-[House price per unit area; RMSE, MAPE]
+[FIN-13 California housing values]-[Finance][Real estate]-[Median house value of a census block group; RMSE (of log value in the paper's spatial model)]
+[FIN-14 Ames house prices]-[Finance][Real estate]-[Sale price of a house (log scale); RMSE of log price]
+[FIN-15 Istanbul Stock Exchange daily returns]-[Finance][Stock price prediction]-[Next ISE-100 daily return from other world indices; RMSE, MAE]
+[FIN-16 Weekly Dow Jones stock returns]-[Finance][Stock price prediction]-[Next week's percent change of each of 30 Dow Jones stocks; Return of the stock picked each week]
+[FIN-17 Stock and index direction (India)]-[Finance][Stock price prediction]-[Whether the price goes up the next day (Nifty, Sensex, Reliance, Infosys); Accuracy, F-measure]
+[FIN-18 Bitcoin next-day price]-[Finance][Stock price prediction]-[Next-day closing price of Bitcoin; MAPE, RMSE]
+[FIN-19 Financial news sentiment (Financial PhraseBank)]-[Finance][Financial text]-[Positive, neutral or negative tone of a financial news sentence; Accuracy, F1]
+[BIO-01 Mouse protein expression (learning in Down syndrome)]-[Biology][Life Sciences: Proteins and cells]-[Mouse class (genotype x treatment x behaviour) from 77 protein levels; Accuracy]
+[BIO-02 Splice-junction gene sequences]-[Biology][Life Sciences: Genomics and gene expression]-[Exon-intron boundary, intron-exon boundary or neither, from a 60-base DNA window; Accuracy]
+[BIO-03 Yeast protein localization]-[Biology][Life Sciences: Proteins and cells]-[Cellular compartment of a yeast protein from sequence-derived scores; Accuracy]
+[BIO-04 Kingdom from codon usage]-[Biology][Life Sciences: Genomics and gene expression]-[Taxonomic kingdom of an organism from its 64 codon frequencies; Accuracy, macro F1]
+[BIO-05 Tumour type from RNA-seq (TCGA pan-cancer)]-[Biology][Life Sciences: Genomics and gene expression]-[Tumour type (BRCA, KIRC, COAD, LUAD, PRAD) from 20,531 gene expression values; Accuracy, macro F1]
+[BIO-06 Leukaemia type (ALL vs AML)]-[Biology][Life Sciences: Genomics and gene expression]-[Acute lymphoblastic vs acute myeloid leukaemia from 7,129 genes; Test-set errors on the official 34 samples]
+[BIO-07 Liver cirrhosis from the gut microbiome]-[Biology][Life Sciences: Microbiome]-[Cirrhosis vs healthy from species abundances; AUC]
+[BIO-08 Frog species from call recordings]-[Biology][Life Sciences: Ecology and bioacoustics]-[Anuran species from 22 MFCC features of a call syllable; Accuracy, F1]
+[BIO-09 Forest cover type]-[Biology][Life Sciences: Ecology and bioacoustics]-[Dominant tree cover of a 30 m cell from cartographic variables; Accuracy (official 15,120 training cells)]
+[BIO-10 ADMET properties of drug candidates (TDC)]-[Biology][Life Sciences: Drug discovery (ADMET, molecules)]-[Absorption, distribution, metabolism, excretion and toxicity endpoints from molecular structure; Per endpoint as TDC sets it (AUROC, AUPRC, MAE, Spearman)]
+[BIO-11 Blood-brain barrier penetration (BBBP)]-[Biology][Life Sciences: Drug discovery (ADMET, molecules)]-[Whether a compound crosses the blood-brain barrier; AUC (MoleculeNet scaffold split), accuracy]
+[BIO-12 BACE-1 inhibitors]-[Biology][Life Sciences: Drug discovery (ADMET, molecules)]-[Whether a compound inhibits beta-secretase 1 (pIC50 >= 7); AUC, accuracy]
+[MED-01 Heart-failure survival]-[Biology][Healthcare: Prognosis and survival]-[Death during follow-up from 12 clinical features; MCC, ROC AUC, F1 (the paper reports all)]
+[MED-02 Breast-cancer diagnosis (Wisconsin, WDBC)]-[Biology][Healthcare: Diagnosis from clinical data]-[Malignant vs benign from 30 nuclear features of a fine-needle aspirate; Accuracy, AUC]
+[MED-03 Heart disease (Statlog)]-[Biology][Healthcare: Diagnosis from clinical data]-[Presence of heart disease from 13 clinical features; AUC (as in Xu et al.)]
+[MED-04 Diabetes onset (Pima Indians)]-[Biology][Healthcare: Diagnosis from clinical data]-[Diabetes within five years from eight clinical measurements; Accuracy (as in Xu et al.)]
+[MED-05 Diabetes from a health survey (BRFSS)]-[Biology][Healthcare: Diagnosis from clinical data]-[Diabetes or prediabetes from 21 survey answers; AUC]
+[MED-06 Early readmission of diabetic patients]-[Biology][Healthcare: Hospital outcomes]-[Readmission within 30 days; AUC (the paper reports odds ratios, so ours is the first predictive number)]
+[MED-07 Sepsis survival from three features]-[Biology][Healthcare: Prognosis and survival]-[Survival of a sepsis admission from age, sex and episode number; PR AUC, ROC AUC, MCC]
+[MED-08 Thyroid-cancer recurrence]-[Biology][Healthcare: Prognosis and survival]-[Recurrence of well-differentiated thyroid cancer; Accuracy, AUC]
+[MED-09 Paediatric appendicitis diagnosis]-[Biology][Healthcare: Diagnosis from clinical data]-[Appendicitis vs not, from clinical, laboratory and ultrasound findings; AUROC, AUPR]
+[MED-10 Glioma grade (LGG vs GBM)]-[Biology][Healthcare: Diagnosis from clinical data]-[Lower-grade glioma vs glioblastoma from 3 clinical and 20 mutation features; Accuracy]
+[MED-11 Hepatitis C stage from blood tests]-[Biology][Healthcare: Diagnosis from clinical data]-[Blood donor, suspect donor, hepatitis, fibrosis or cirrhosis; Accuracy, macro F1]
+[MED-12 Cervical-cancer biopsy result]-[Biology][Healthcare: Diagnosis from clinical data]-[Positive biopsy from risk factors and history; AUC]
+[MED-13 Fetal state from cardiotocograms]-[Biology][Healthcare: Maternal and child health]-[Normal, suspect or pathological fetal state; Accuracy, macro F1]
+[MED-14 Maternal health risk]-[Biology][Healthcare: Maternal and child health]-[Low, mid or high pregnancy risk from six vital signs; Accuracy]
+[MED-15 Parkinson's disease from the voice]-[Biology][Healthcare: Diagnosis from clinical data]-[Parkinson's vs healthy from 22 voice measures; Accuracy (subjects kept whole in each split)]
+[MED-16 Parkinson's severity by telemonitoring]-[Biology][Healthcare: Diagnosis from clinical data]-[Total UPDRS score from home voice recordings; MAE (split by person)]
+[MED-17 One-year survival after lung surgery]-[Biology][Healthcare: Prognosis and survival]-[Death within one year after lung-cancer surgery; G-mean, AUC]
+[MED-18 Diabetic retinopathy screening (Debrecen)]-[Biology][Healthcare: Medical imaging]-[Signs of diabetic retinopathy from 19 features extracted from fundus images; Accuracy, AUC]
+[MED-19 Mammographic mass malignancy]-[Biology][Healthcare: Medical imaging]-[Malignant vs benign from BI-RADS, age and mass shape, margin, density; AUC]
+[MED-20 Breast cancer from routine blood tests (Coimbra)]-[Biology][Healthcare: Diagnosis from clinical data]-[Breast cancer vs healthy from age, BMI, glucose, insulin, resistin and other markers; AUC, sensitivity, specificity]
+[MED-21 Alzheimer's disease from handwriting (DARWIN)]-[Biology][Healthcare: Diagnosis from clinical data]-[Alzheimer's patient vs healthy from 450 handwriting features of 25 tasks; Accuracy]
+[MED-22 Erythemato-squamous skin disease]-[Biology][Healthcare: Diagnosis from clinical data]-[Which of six skin diseases from clinical and histopathological findings; Accuracy]
+[MED-23 Cardiac arrhythmia]-[Biology][Healthcare: Physiological signals (ECG, EEG, heart sounds)]-[Normal vs arrhythmia (and arrhythmia type) from 279 ECG and clinical features; Accuracy]
+[MED-24 Liver-cancer (HCC) survival]-[Biology][Healthcare: Prognosis and survival]-[Alive at one year after diagnosis of hepatocellular carcinoma; Accuracy, F1]
+[MED-25 Children's bone-marrow transplant survival]-[Biology][Healthcare: Prognosis and survival]-[Survival status after a stem-cell transplant; Accuracy, AUC]
+[MED-26 Indian liver patients (ILPD)]-[Biology][Healthcare: Diagnosis from clinical data]-[Liver patient vs not from ten blood and demographic values; Accuracy, AUC]
+[MED-27 Obesity level from eating habits]-[Biology][Healthcare: Diagnosis from clinical data]-[Obesity level from diet, activity and demographic answers; Accuracy]
+[MED-28 Body temperature from infrared thermography]-[Biology][Healthcare: Diagnosis from clinical data]-[Oral temperature from facial infrared readings and ambient conditions; MAE, RMSE]
+[MED-29 Epileptic seizures from EEG (Bonn)]-[Biology][Healthcare: Physiological signals (ECG, EEG, heart sounds)]-[Seizure vs non-seizure EEG segment; Accuracy]
+[MED-30 Heartbeat type from ECG (MIT-BIH)]-[Biology][Healthcare: Physiological signals (ECG, EEG, heart sounds)]-[AAMI heartbeat class (N, S, V, F, Q) of a single beat; Accuracy]
+[MED-31 12-lead ECG diagnosis (PTB-XL)]-[Biology][Healthcare: Physiological signals (ECG, EEG, heart sounds)]-[Normal, MI, ST/T change, conduction disturbance, hypertrophy; Macro AUC (official folds 1-8 train, 9 validation, 10 test)]
+[MED-32 ICU in-hospital mortality (PhysioNet 2012)]-[Biology][Healthcare: Hospital outcomes]-[In-hospital death from the first 48 hours of ICU data; Challenge score min(sensitivity, precision)]
+[MED-33 Early sepsis warning (PhysioNet 2019)]-[Biology][Healthcare: Hospital outcomes]-[Sepsis onset within the next six hours; Normalised utility score (rewards early, penalises late or false alarms)]
+[MED-34 Abnormal heart sounds (PhysioNet 2016)]-[Biology][Healthcare: Physiological signals (ECG, EEG, heart sounds)]-[Normal vs abnormal phonocardiogram; MAcc (mean of sensitivity and specificity)]
+[MED-35 Pneumonia from chest X-rays]-[Biology][Healthcare: Medical imaging]-[Pneumonia vs normal paediatric chest X-ray; Accuracy, AUC]
+[MED-36 Skin-lesion type (HAM10000)]-[Biology][Healthcare: Medical imaging]-[Diagnostic category of a dermatoscopic image; Balanced accuracy]
+[MED-37 Blood-cell and pathology images (MedMNIST)]-[Biology][Healthcare: Medical imaging]-[Cell type (BloodMNIST) and tissue type (PathMNIST) of 28x28 images; Accuracy, AUC (official splits)]
+[MED-38 Sleep stages from EEG (Sleep-EDF)]-[Biology][Healthcare: Physiological signals (ECG, EEG, heart sounds)]-[Wake, N1, N2, N3 or REM for each 30-s epoch; Accuracy, macro F1 (split by subject)]
+[ROB-01 Wall-following robot navigation]-[Robotics][Navigation]-[Next move (forward, slight right, sharp right, slight left) from 24 ultrasound readings; Accuracy]
+[ROB-02 Robot execution failures]-[Robotics][Fault diagnosis]-[Failure type after a grasp or motion, from force and torque traces; Accuracy]
+[ROB-03 Collaborative-robot faults (UR3 CobotOps)]-[Robotics][Fault diagnosis]-[Protective stop (and grip loss) from joint currents, temperatures and speeds; Accuracy, F1]
+[ROB-04 Robot-arm inverse dynamics (SARCOS)]-[Robotics][Robot dynamics and control]-[Torque of joint 1 from joint positions, velocities and accelerations; Normalised mean squared error (official test set)]
+[ROB-05 Floor surface from robot IMU (CareerCon 2019)]-[Robotics][Terrain and surface sensing]-[Floor type (tiles, carpet, concrete, ...) from 128-step IMU windows; Accuracy (series grouped by recording)]
+[ROB-06 Human activity recognition (smartphone)]-[Robotics][Human activity and gesture recognition]-[Walking, upstairs, downstairs, sitting, standing or lying from 561 signal features; Accuracy (official split by person: 21 train, 9 test)]
+[ROB-07 Hand gestures from forearm EMG]-[Robotics][Human activity and gesture recognition]-[Gesture from eight-channel surface EMG windows; Accuracy (split by person)]
+[ROB-08 Building and floor from Wi-Fi fingerprints (UJIIndoorLoc)]-[Robotics][Indoor localization]-[Building and floor from the strength of 520 Wi-Fi access points; Building-floor hit rate (official validation set)]
+[MAT-01 Rank of elliptic curves from Frobenius traces]-[Mathematics][Number theory (arithmetic curves, number fields)]-[Analytic rank of an elliptic curve over Q from its first a_p coefficients; Accuracy, MCC]
+[MAT-02 Class number of quadratic number fields]-[Mathematics][Number theory (arithmetic curves, number fields)]-[Class number 1 vs 2 of real quadratic fields from Dedekind zeta coefficients; Precision, accuracy]
+[MAT-03 Sato-Tate group of genus-2 curves]-[Mathematics][Number theory (arithmetic curves, number fields)]-[Sato-Tate group from the first Euler factors of the L-function; Accuracy, MCC]
+[MAT-04 Dimension of a Fano variety from its quantum period]-[Mathematics][Algebraic geometry (Fano varieties, Calabi-Yau manifolds)]-[Dimension of a toric Fano variety from the growth of its period sequence; Accuracy]
+[MAT-05 Terminal singularities of toric varieties]-[Mathematics][Algebraic geometry (Fano varieties, Calabi-Yau manifolds)]-[Whether an 8-dimensional toric variety of Picard rank 2 is Q-Fano (terminal); Accuracy]
+[MAT-06 Hodge number h11 of Calabi-Yau threefolds (CICY)]-[Mathematics][Algebraic geometry (Fano varieties, Calabi-Yau manifolds)]-[Hodge number h^(1,1) from the configuration matrix; Accuracy (rounded prediction equals the true value)]
+[MAT-07 Knot signature from hyperbolic invariants]-[Mathematics][Topology (knots)]-[Signature of a knot from geometric invariants (volume, cusp shape, ...); Accuracy of the rounded signature]
+[RET-01 Online shoppers' purchase intention]-[Retail][Purchase prediction]-[Whether a browsing session ends in a purchase; Accuracy, F1]
+[RET-02 In-vehicle coupon acceptance]-[Retail][Purchase prediction]-[Whether a driver accepts a coupon offered in a driving scenario; Accuracy, AUC]
+[RET-03 Hotel booking cancellation]-[Retail][Hospitality and bookings]-[Whether a booking is cancelled; Accuracy, AUC]
+[RET-04 Music-subscription churn (KKBox, WSDM Cup 2018)]-[Retail][Customer churn]-[Whether a subscriber renews within 30 days after expiry; Log loss]
+[RET-05 Movie ratings (MovieLens 1M)]-[Retail][Recommendation and advertising]-[Star rating a user gives a movie; RMSE]
+[RET-06 Display-ad click-through (Criteo)]-[Retail][Recommendation and advertising]-[Whether an ad impression is clicked; Log loss, AUC]
+[TRN-01 Bike-sharing demand (Seoul)]-[Transportation][Shared mobility demand]-[Hourly number of rented bikes; RMSE, R2]
+[TRN-02 Car-park occupancy (Birmingham)]-[Transportation][Parking]-[Occupancy rate of a car park in the next half hour; MSE, MAE]
+[TRN-03 Fuel economy (Auto MPG)]-[Transportation][Vehicle efficiency and failures]-[Miles per gallon from engine and body features; MAE, RMSE]
+[TRN-04 Air-pressure system failures (Scania trucks)]-[Transportation][Vehicle efficiency and failures]-[Whether a failure is in the air-pressure system; Total cost = 10 x false alarms + 500 x missed failures (official test set)]
+[TRN-05 Flight departure delays (US)]-[Transportation][Air traffic]-[Whether a departure is delayed by more than 60 minutes, 2 hours ahead; Classification error]
+[TRN-06 Traffic accident risk (US Accidents)]-[Transportation][Road safety]-[Whether an accident happens in a region and time window; F1]
+[TRN-07 German traffic signs (GTSRB)]-[Transportation][Traffic signs and traffic flow]-[Traffic-sign class of a cropped image; Accuracy (official test set)]
+[CYB-01 Network intrusion (NSL-KDD)]-[Cybersecurity][Network intrusion detection]-[Normal vs attack connection (and attack category); Accuracy on KDDTest+ (official split)]
+[CYB-02 Network intrusion (UNSW-NB15)]-[Cybersecurity][Network intrusion detection]-[Normal vs attack flow (and attack family); Accuracy, false-alarm rate (official partitions)]
+[CYB-03 DoS and DDoS attack type (CIC-IDS2017)]-[Cybersecurity][Network intrusion detection]-[Benign or which DoS/DDoS attack, from flow features; Macro F1, accuracy]
+[CYB-04 IoT attacks (CICIoT2023)]-[Cybersecurity][IoT security]-[Benign or attack family from IoT network flows; Accuracy, macro F1]
+[CYB-05 IoT botnet traffic (N-BaIoT)]-[Cybersecurity][IoT security]-[Benign, Mirai or BASHLITE attack type from 115 traffic statistics; Accuracy, false-positive rate]
+[CYB-06 IoT network anomalies (RT-IoT2022)]-[Cybersecurity][IoT security]-[Normal device traffic or attack type; Accuracy, macro F1]
+[CYB-07 Phishing websites]-[Cybersecurity][Phishing]-[Phishing vs legitimate website from 30 URL and page features; Accuracy]
+[CYB-08 Phishing URLs (PhiUSIIL)]-[Cybersecurity][Phishing]-[Phishing vs legitimate URL from URL and page features; Accuracy, F1]
+[CYB-09 Android malware from permissions (NATICUSdroid)]-[Cybersecurity][Malware]-[Malicious vs benign app from 86 native and custom permissions; Accuracy, F1]
+[CYB-10 Windows malware (EMBER 2018)]-[Cybersecurity][Malware]-[Malicious vs benign Windows executable from 2,381 static features; AUC, detection rate at 0.1% false positives]
+[CYB-11 Spam e-mail (Spambase)]-[Cybersecurity][Spam]-[Spam vs not from 57 word and character frequencies; Accuracy (as in Xu et al.)]
+[CYB-12 SMS spam]-[Cybersecurity][Spam]-[Spam vs ham text message; Accuracy, MCC]
+[CYB-13 Keystroke-dynamics user verification]-[Cybersecurity][Authentication]-[Whether a typed password comes from the genuine user; Equal-error rate (each detector trained on the genuine user only)]
+[MFG-01 Machine failure (AI4I 2020)]-[Manufacturing & Supply Chain][Predictive maintenance]-[Whether a milling machine fails, from temperatures, speed, torque and tool wear; Accuracy, F1, AUC]
+[MFG-02 Turbofan remaining useful life (C-MAPSS FD001)]-[Manufacturing & Supply Chain][Remaining useful life]-[Remaining cycles before failure of a jet engine; RMSE and the PHM08 asymmetric score (official test engines)]
+[MFG-03 Hydraulic valve condition]-[Manufacturing & Supply Chain][Predictive maintenance]-[Valve switching condition (100%, 90%, 80%, 73%); Accuracy]
+[MFG-04 Semiconductor pass/fail (SECOM)]-[Manufacturing & Supply Chain][Quality control and defects]-[Whether a wafer lot fails in-house testing; Balanced accuracy, AUC]
+[MFG-05 Steel-plate fault type]-[Manufacturing & Supply Chain][Quality control and defects]-[Fault type of a steel plate from 27 geometric and luminosity features; Accuracy]
+[MFG-06 Gas-turbine NOx emissions]-[Manufacturing & Supply Chain][Industrial energy and emissions]-[Hourly NOx emission of a gas turbine from ambient and process variables; MAE, R2 (train 2011-2013, test 2014-2015 as in the paper)]
+[MFG-07 Steel-plant energy consumption]-[Manufacturing & Supply Chain][Industrial energy and emissions]-[Electricity use (kWh) of a steel plant every 15 minutes; RMSE, MAE, CV]
+[MFG-08 Garment team productivity]-[Manufacturing & Supply Chain][Workforce productivity]-[Actual productivity of a sewing team; MAE]
+[MFG-09 Naval propulsion decay]-[Manufacturing & Supply Chain][Predictive maintenance]-[Gas-turbine compressor decay coefficient; MAE, R2]
+[MFG-10 Bearing faults (CWRU)]-[Manufacturing & Supply Chain][Predictive maintenance]-[Fault location and size from vibration signals; Accuracy (split by recording to avoid leakage)]
+[MFG-11 Chemical-process faults (Tennessee Eastman)]-[Manufacturing & Supply Chain][Process monitoring]-[Which process fault is active, from 52 process variables; Accuracy, detection rate]
+[MFG-12 Wafer-map defect patterns (WM-811K)]-[Manufacturing & Supply Chain][Quality control and defects]-[Defect pattern of a wafer map (center, donut, edge-ring, scratch, ...); Accuracy, macro F1]
+[MFG-13 Late-delivery risk (DataCo supply chain)]-[Manufacturing & Supply Chain][Logistics and delivery]-[Whether an order is delivered late; Accuracy, F1]
+[AGR-01 Dry-bean variety from images]-[Agriculture][Seed and grain classification]-[Bean variety from 16 shape features of a grain image; Accuracy]
+[AGR-02 Rice variety (Cammeo vs Osmancik)]-[Agriculture][Seed and grain classification]-[Rice variety from seven morphological features; Accuracy]
+[AGR-03 Raisin variety (Kecimen vs Besni)]-[Agriculture][Seed and grain classification]-[Raisin variety from seven shape features; Accuracy]
+[AGR-04 Pumpkin-seed variety]-[Agriculture][Seed and grain classification]-[Urgup Sivrisi vs Cercevelik seed from 12 shape features; Accuracy]
+[AGR-05 Wheat-kernel variety (Seeds)]-[Agriculture][Seed and grain classification]-[Kama, Rosa or Canadian wheat from seven X-ray kernel measurements; Accuracy]
+[AGR-06 Crop type from optical and radar time series]-[Agriculture][Crop mapping (remote sensing)]-[Crop of a field pixel (corn, soy, wheat, canola, oats, broadleaf, peas); Overall accuracy, per-crop F-score]
+[AGR-07 Cattle behaviour from collar sensors]-[Agriculture][Livestock monitoring]-[Behaviour (feeding, lying, standing, walking, ruminating, ...) from accelerometer and gyroscope windows; Accuracy, macro F1 (split by cow)]
+[AGR-08 Plant disease from leaf images (PlantVillage)]-[Agriculture][Plant health and weeds]-[Crop-disease pair of a leaf photograph; Accuracy]
+[AGR-09 Weed species (DeepWeeds)]-[Agriculture][Plant health and weeds]-[Weed species (or none) in a field photograph; Accuracy]
+[AGR-10 Wine quality from lab tests]-[Agriculture][Food quality]-[Sensory quality score of a Vinho Verde wine; MAD and accuracy within 0.5 / 1.0 points]
+[ENR-01 Combined-cycle power-plant output]-[Others][Energy: Power generation]-[Full-load electrical output from temperature, pressure, humidity and exhaust vacuum; MAE, RMSE]
+[ENR-02 Building heating load]-[Others][Energy: Building energy]-[Heating load (and cooling load) from eight building-shape parameters; MAE, MSE]
+[ENR-03 Appliance energy use in a house]-[Others][Energy: Building energy]-[Appliance energy (Wh) every 10 minutes from room sensors and weather; RMSE, R2, MAE, MAPE]
+[ENR-04 Smart-grid stability]-[Others][Energy: Smart grid]-[Stable vs unstable four-node grid from reaction times, power and price elasticity; Accuracy]
+[ENR-05 Office occupancy detection]-[Others][Energy: Occupancy sensing]-[Whether an office is occupied from light, temperature, humidity and CO2; Accuracy (official training set and two test sets)]
+[ENR-06 Room occupant count]-[Others][Energy: Occupancy sensing]-[Number of occupants (0-3) from light, sound, CO2, temperature and motion sensors; Accuracy, macro F1]
+[ENR-07 Battery cycle life from early cycles]-[Others][Energy: Batteries]-[Number of cycles until 80% capacity, from the first 100 cycles; RMSE, mean percent error (official primary and secondary test sets)]
+[ENR-08 Appliance identification from plug-load signatures (PLAID)]-[Others][Energy: Appliance identification (NILM)]-[Appliance type from a voltage-current trajectory; Accuracy, macro F1 (split by house)]
+[ENR-09 Day-ahead electricity prices]-[Others][Energy: Electricity markets and load]-[Tomorrow's 24 hourly prices from past prices and load and generation forecasts; MAE, rMAE, sMAPE, Diebold-Mariano tests (official test years)]
+[ENR-10 Building meter readings (BDG2)]-[Others][Energy: Building energy]-[Hourly electricity, chilled water, steam or hot-water meter reading; RMSLE (as in the ASHRAE competition)]
+[ENV-01 Benzene from low-cost gas sensors]-[Others][Environment & Climate: Air quality]-[True benzene concentration from five metal-oxide sensor responses and weather; MAE, RMSE (time-ordered split)]
+[ENV-02 Beijing PM2.5]-[Others][Environment & Climate: Air quality]-[Hourly PM2.5 at the US Embassy from weather; RMSE, MAE]
+[ENV-03 Ozone days]-[Others][Environment & Climate: Air quality]-[Whether the eight-hour ozone level exceeds the limit; AUC, F1]
+[ENV-04 Forest-fire burned area (Portugal)]-[Others][Environment & Climate: Wildfires]-[Burned area (log scale) from weather and fire-weather indices; MAD, RMSE]
+[ENV-05 Algerian forest fires]-[Others][Environment & Climate: Wildfires]-[Fire vs no fire on a day from weather and FWI indices; Accuracy]
+[ENV-06 Earthquake building damage (Nepal 2015)]-[Others][Environment & Climate: Natural hazards]-[Damage class (green, amber, red tag) of a building; Accuracy, macro F1]
+[ENV-07 Land use from satellite images (EuroSAT)]-[Others][Environment & Climate: Land use (remote sensing)]-[Land-use class of a Sentinel-2 patch; Accuracy]
+[CHM-01 Concrete compressive strength]-[Others][Chemistry & Materials: Construction materials]-[Compressive strength (MPa) from mix proportions and age; RMSE, R2]
+[CHM-02 Superconductor critical temperature]-[Others][Chemistry & Materials: Materials discovery]-[Critical temperature (K) from 81 composition-derived features; RMSE, R2]
+[CHM-03 Ready biodegradability (QSAR)]-[Others][Chemistry & Materials: QSAR and toxicity]-[Readily vs not readily biodegradable chemical from 41 molecular descriptors; Balanced accuracy, sensitivity, specificity]
+[CHM-04 Fish acute toxicity (LC50)]-[Others][Chemistry & Materials: QSAR and toxicity]-[LC50 for the fathead minnow from six molecular descriptors; R2, RMSE]
+[CHM-05 Gas identity under sensor drift]-[Others][Chemistry & Materials: Chemical sensing]-[Which of six gases from 128 features of a 16-sensor array; Accuracy on later batches (train on earlier ones)]
+[CHM-06 Experimental band gap from composition]-[Others][Chemistry & Materials: Materials discovery]-[Measured band gap (eV) of an inorganic compound from its formula; MAE (Matbench five-fold protocol)]
+[CHM-07 Steel yield strength from composition]-[Others][Chemistry & Materials: Materials discovery]-[Yield strength (MPa) of a steel from its alloying elements; MAE (Matbench five-fold protocol)]
+[CHM-08 Aqueous solubility (ESOL)]-[Others][Chemistry & Materials: QSAR and toxicity]-[Log solubility in water from molecular structure; RMSE (MoleculeNet random and scaffold splits)]
+[CHM-09 Perovskite crystal formation]-[Others][Chemistry & Materials: Materials discovery]-[Whether a metal-halide perovskite forms large crystals from synthesis conditions; Precision, accuracy]
+[PHY-01 Higgs boson signal vs background]-[Others][Physics & Astronomy: Particle physics]-[Signal process vs background from 21 low-level and 7 high-level kinematic features; AUC (last 500,000 events as test, as in the paper)]
+[PHY-02 Gamma vs hadron showers (MAGIC telescope)]-[Others][Physics & Astronomy: Astroparticle and radio astronomy]-[Gamma-ray vs hadron shower from 10 image parameters; AUC]
+[PHY-03 Pulsar candidates (HTRU2)]-[Others][Physics & Astronomy: Astroparticle and radio astronomy]-[Real pulsar vs noise from eight profile and DM-curve statistics; Recall, false-positive rate, G-mean]
+[PHY-04 Radar returns from the ionosphere]-[Others][Physics & Astronomy: Astroparticle and radio astronomy]-[Good vs bad radar return from 34 pulse features; Accuracy (as in Xu et al.)]
+[PHY-05 Neutrino events (MiniBooNE)]-[Others][Physics & Astronomy: Particle physics]-[Electron-neutrino signal vs background from 50 particle-ID variables; Background kept at fixed signal efficiency]
+[PHY-06 Star, galaxy or quasar (SDSS)]-[Others][Physics & Astronomy: Optical astronomy]-[Object class from five-band photometry and redshift; Accuracy, macro F1]
+[PHY-07 Kepler planet candidates]-[Others][Physics & Astronomy: Optical astronomy]-[Planet candidate vs false positive from transit and stellar parameters; Error rate]
+[PHY-08 Galaxy morphology (Galaxy10 DECaLS)]-[Others][Physics & Astronomy: Optical astronomy]-[Morphology class of a galaxy image; Accuracy]
+[PHY-09 Top-quark jet tagging]-[Others][Physics & Astronomy: Particle physics]-[Top-quark jet vs QCD jet from constituent four-momenta; AUC, background rejection at 30% signal efficiency]
+[PHY-10 LIGO glitch classes (Gravity Spy)]-[Others][Physics & Astronomy: Gravitational waves]-[Glitch class of a detector time-frequency image; Accuracy]
+[EDU-01 Secondary-school final grade (Portugal)]-[Others][Education: Student performance]-[Final mathematics grade G3 (0-20); RMSE (regression), PCC (pass/fail and five-level)]
+[EDU-02 University dropout and academic success]-[Others][Education: Dropout and retention]-[Dropout, still enrolled or graduate at the end of the normal course length; F1, accuracy]
+[EDU-03 Online course outcome (OULAD)]-[Others][Education: Online learning]-[Pass vs fail or withdraw in an Open University module; AUC, accuracy]
+[EDU-04 Student performance level (xAPI-Edu)]-[Others][Education: Student performance]-[Low, middle or high performance from behaviour in a learning platform; Accuracy]
+[EDU-05 Next answer correctness (ASSISTments 2009)]-[Others][Education: Knowledge tracing]-[Whether a student answers the next problem correctly; AUC]
+[SOC-01 Income above $50K (Adult census)]-[Others][Social Science & Public Policy: Income and census]-[Whether a person earns more than $50,000 a year; Accuracy (official train/test files)]
+[SOC-02 Violent crime rate of US communities]-[Others][Social Science & Public Policy: Crime and justice]-[Violent crimes per population of a community; RMSE, MAE]
+[SOC-03 Two-year recidivism (COMPAS)]-[Others][Social Science & Public Policy: Crime and justice]-[Re-arrest within two years of a defendant in Broward County; Accuracy, AUC, false-positive rates by race]
+[SOC-04 Speed-dating decisions]-[Others][Social Science & Public Policy: Social behaviour]-[Whether a speed-dating pair matches; AUC, accuracy]
+[SOC-05 Online news popularity (Mashable)]-[Others][Social Science & Public Policy: Media popularity]-[Whether an article gets at least 1,400 shares; Accuracy, AUC]
+[SOC-06 Income from the American Community Survey (Folktables)]-[Others][Social Science & Public Policy: Income and census]-[Whether income exceeds $50,000 (ACSIncome, California 2018); Accuracy]
+[TXT-01 Movie-review sentiment (IMDb)]-[Others][Language & Text: Sentiment]-[Positive vs negative movie review; Accuracy (official test set)]
+[TXT-02 Tweet sentiment (Sentiment140)]-[Others][Language & Text: Sentiment]-[Positive vs negative tweet (labels from emoticons); Accuracy]
+[TXT-03 News topic (AG News)]-[Others][Language & Text: Topic classification]-[World, sports, business or science/technology; Test error]
+[TXT-04 Truthfulness of political statements (LIAR)]-[Others][Language & Text: Misinformation and hate speech]-[PolitiFact label from pants-on-fire to true; Accuracy]
+[TXT-05 Drug-review sentiment]-[Others][Language & Text: Sentiment]-[Negative, neutral or positive rating of a patient's drug review; Accuracy, Cohen's kappa]
+[TXT-06 Sustainable Development Goal of a text (OSDG)]-[Others][Language & Text: Sustainable Development Goals text]-[Which SDG a paragraph is about; Accuracy]
+[TXT-07 Hate speech vs offensive language]-[Others][Language & Text: Misinformation and hate speech]-[Hate speech, offensive only, or neither; Precision, recall, F1]
+[TXT-08 Emotion in tweets (CARER)]-[Others][Language & Text: Emotion]-[Sadness, joy, love, anger, fear or surprise; Accuracy, macro F1]
+[TXT-09 Newsgroup topic (20 Newsgroups)]-[Others][Language & Text: Topic classification]-[Which of 20 Usenet groups a post comes from; Accuracy]
+[VIS-01 Letter recognition]-[Others][Computer Vision: Handwriting and characters]-[Capital letter from 16 statistical features of a distorted glyph; Accuracy (first 16,000 train, last 4,000 test, as in the paper)]
+[VIS-02 Handwritten digits (MNIST)]-[Others][Computer Vision: Handwriting and characters]-[Digit 0-9 of a 28x28 image; Test error]
+[VIS-03 Clothing images (Fashion-MNIST)]-[Others][Computer Vision: Object recognition]-[Clothing class of a 28x28 image; Accuracy]
+[VIS-04 Small object images (CIFAR-10)]-[Others][Computer Vision: Object recognition]-[Object class of a 32x32 colour image; Accuracy]
+[SPT-01 NCAA tournament games]-[Others][Sports: Tournament forecasting]-[Winner of an NCAA men's tournament game; Accuracy, Brier score]
+[SPT-02 Football match results (Open International Soccer Database)]-[Others][Sports: Match outcome prediction]-[Home win, draw or away win; Ranked probability score (2017 Soccer Prediction Challenge test set)]
+[SPT-03 Tennis match winner (ATP)]-[Others][Sports: Match outcome prediction]-[Winner of a men's professional tennis match; Accuracy, log loss, calibration (2014 season as test, as in the paper)]
+[TEL-01 Telco customer churn (IBM)]-[Others][Telecommunications: Customer churn]-[Whether a customer leaves in the last month; AUC, accuracy]
+[TEL-02 Room from Wi-Fi signal strength]-[Others][Telecommunications: Wireless localization]-[Which room a phone is in, from seven Wi-Fi signal strengths; Accuracy]
+[TEL-03 Encrypted and VPN traffic classes (ISCX VPN-nonVPN)]-[Others][Telecommunications: Traffic classification]-[Application type (browsing, chat, streaming, VoIP, ...) of a flow, with or without VPN; Precision, recall]
+[SWE-01 Defective software modules (NASA MDP)]-[Others][Software Engineering: Defect prediction]-[Whether a module has at least one defect, from static code metrics; AUC, MCC]
+[SWE-02 Defect-inducing commits (just-in-time)]-[Others][Software Engineering: Defect prediction]-[Whether a commit introduces a defect, from 14 change metrics; AUC, recall at 20% effort]
+[MS-01 Critical-illness survival: classifier scores into a Cox model (SUPPORT2)]-[Biology][Healthcare: Prognosis and survival; multi-step]-[Survival time of seriously ill hospitalised adults; Harrell's C (the SUPPORT model is the published reference)]
+[MS-02 Heart disease across four hospitals]-[Biology][Healthcare: Diagnosis from clinical data; multi-step]-[Angiographic heart disease (>50% narrowing); AUC per site]
+[MS-03 Paediatric appendicitis: diagnosis, then management, then severity]-[Biology][Healthcare: Diagnosis from clinical data; multi-step]-[Diagnosis, management and severity; AUROC and AUPR per step]
+[MS-04 Myocardial-infarction complications over the first three days]-[Biology][Healthcare: Prognosis and survival; multi-step]-[Atrial fibrillation, heart failure, relapse, death and other complications; AUC]
+[MS-05 Hydraulic rig: four components and stability]-[Manufacturing & Supply Chain][Predictive maintenance; multi-step]-[Condition of each component and whether the cycle is stable; Accuracy]
+[MS-06 Turbofan health state, then remaining life]-[Manufacturing & Supply Chain][Remaining useful life; multi-step]-[Remaining useful life of a jet engine; RMSE and PHM08 score]
+[MS-07 Indoor position: building, floor, then coordinates]-[Robotics][Indoor localization; multi-step]-[Building, floor and position in metres; Building hit rate, floor hit rate, mean position error in metres]
+[MS-08 Algorithm selection for SAT solvers (ASlib)]-[Mathematics][Algorithm selection; multi-step]-[Which solver to run on a SAT instance; PAR10, share of the gap closed between single best and oracle]
+[MS-09 Telecom churn, appetency and up-selling (Orange KDD Cup 2009)]-[Others][Telecommunications: Customer churn; multi-step]-[Churn, buying new products, buying upgrades; AUC per task]
+[MS-10 Hierarchical retail sales forecasting (M5)]-[Retail][Demand forecasting; multi-step]-[Daily unit sales of 3,049 Walmart products in 10 stores; WRMSSE (weighted root mean squared scaled error)]
+[MS-11 Electricity load: forecasts fed back as inputs]-[Others][Energy: Electricity markets and load; multi-step]-[Hourly electricity use of 370 Portuguese clients; ND and NRMSE (as in DeepAR), MAE]
+[MS-12 Industry rotation portfolio]-[Finance][Portfolio Management; multi-step]-[Monthly industry returns and the portfolio built from them; Out-of-sample R2]
+[MS-13 Market timing with equity-premium forecasts]-[Finance][Portfolio Management; multi-step]-[Monthly excess return of the S&P 500 and the investor's utility; Out-of-sample R2, certainty-equivalent return gain]
+[MS-14 Stock movement from tweets and prices (StockNet)]-[Finance][Stock price prediction; multi-step]-[Whether a stock rises or falls over the next trading day; Accuracy, MCC]
+[MS-15 Customer value: will they buy, then how much]-[Retail][Customer value; multi-step]-[Next-quarter spend of an online-retail customer; AUC (stage 1), RMSE (stage 2 and combined), lift]
+[MS-16 Motor insurance pure premium: frequency x severity]-[Finance][Insurance; multi-step]-[Expected claim cost per policy-year; Poisson and gamma deviance]
+[MS-17 Peer-to-peer lending: default, then profit]-[Finance][Credit risk and lending; multi-step]-[Which loans to fund; AUC, IRR of the selected portfolio]
+[MS-18 Fraud alerts under an investigation budget]-[Finance][Fraud detection; multi-step]-[Which transactions to send to investigators; Alert precision (Pk), card precision]
+[MS-19 Insider threat from logs (CERT r4.2)]-[Cybersecurity][Insider threat; multi-step]-[Which users are malicious insiders; Recall at k investigated users, AUC]
+[MS-20 Two-stage intrusion detection (UNSW-NB15)]-[Cybersecurity][Network intrusion detection; multi-step]-[Normal or which attack family; Accuracy, macro F1, false-alarm rate]
+[MS-21 Battery life: early warning, then cycle count]-[Others][Energy: Batteries; multi-step]-[Cycle life of a lithium-ion cell; Accuracy (stage 1), RMSE and percent error (stage 2)]
+[MS-22 Hotel cancellations, then overbooking]-[Retail][Hospitality and bookings; multi-step]-[How many rooms to overbook; AUC]
+[MS-23 Supply chain: late-delivery risk, then shipping days]-[Manufacturing & Supply Chain][Logistics and delivery; multi-step]-[Lateness and shipping time of an order; F1, MAE]
+[MS-24 Toxicity assays as a chain (Tox21)]-[Biology][Life Sciences: Drug discovery (ADMET, molecules); multi-step]-[Activity in nuclear-receptor and stress-response assays; Mean AUC (official test set)]
+[MS-25 Consensus scoring in virtual screening (DUD-E)]-[Biology][Life Sciences: Drug discovery (ADMET, molecules); multi-step]-[Which compounds are true binders of a protein target; EF1%, AUC, BEDROC]
+[MS-26 Rank fusion of passage retrievers (MS MARCO)]-[Others][Language & Text: Topic classification; multi-step]-[Ranking of passages for a search query; MRR@10, recall@1000]
+[MS-27 Machine failure, then failure mode (AI4I 2020)]-[Manufacturing & Supply Chain][Predictive maintenance; multi-step]-[Failure and its cause; F1 for failure]
+[MS-28 Frogs: family, then genus, then species]-[Biology][Life Sciences: Ecology and bioacoustics; multi-step]-[Taxonomy of an anuran from its call; Accuracy, hierarchical F1]
+[MS-29 HIV treatment effect (ACTG 175)]-[Biology][Healthcare: Prognosis and survival; multi-step]-[Which treatment helps a patient most (CD4 count at 20 weeks); Policy value]
+[MS-30 Weekly early warning in online courses (OULAD)]-[Others][Education: Online learning; multi-step]-[Whether a student will fail or withdraw; AUC per week]
+[MS-31 Traffic speed at three horizons (METR-LA)]-[Transportation][Traffic signs and traffic flow; multi-step]-[Average speed on Los Angeles highways; MAE, RMSE, MAPE]
+[MS-32 Sleep staging: epochs, then the night]-[Biology][Healthcare: Physiological signals (ECG, EEG, heart sounds); multi-step]-[Sleep stage of every epoch; Accuracy, macro F1]
+[MS-33 Microbiome disease models across studies]-[Biology][Life Sciences: Microbiome; multi-step]-[Disease status (e.g. colorectal cancer) from species abundances; AUC]
+[MS-34 Wafer maps: defect or not, then which pattern]-[Manufacturing & Supply Chain][Quality control and defects; multi-step]-[Defect pattern of a wafer; Accuracy, macro F1]
+[CYB-14 Face and fingerprint score fusion (NIST BSSR1)]-[Cybersecurity][Authentication]-[Whether a pair of biometric samples comes from the same person (genuine) or not (impostor); Paper: genuine accept rate at a fixed false accept rate (ROC)]
+[CYB-15 Anomaly detection without labels (ADBench classical sets)]-[Cybersecurity][Anomaly detection (no labels)]-[Whether an item is an anomaly, on each of ADBench's classical data sets; AUC-ROC (and AUC-PR)]
+[TXT-10 Fusing classic retrieval functions (LETOR 4.0)]-[Others][Language & Text: Information retrieval (ranking)]-[How relevant a web page is to a query (0, 1 or 2); NDCG@k and MAP, as for LETOR's baselines (RankSVM, RankBoost, ListNet, AdaRank)]
+[TXT-11 Hybrid search: lexical and dense retrieval (BEIR)]-[Others][Language & Text: Information retrieval (ranking)]-[Which documents answer a query (graded relevance), on small BEIR sets such as SciFact, NFCorpus, FiQA, ArguAna, SCIDOCS and TREC-COVID; NDCG@10 (BEIR)]
+[TXT-12 Translation quality from many automatic metrics (WMT23)]-[Others][Language & Text: Machine translation evaluation]-[Expert MQM quality score of each machine-translated segment (Chinese-English, English-German, Hebrew-English); Agreement with MQM at segment and system level (Kendall tau, pairwise accuracy), as in the shared task]
+[TXT-13 Multilingual news topics, one view per language (Reuters RCV1/RCV2)]-[Others][Language & Text: Topic classification]-[Topic of a news story (6 classes); Paper: accuracy and F1 per language]
+[BIO-13 Protein fitness from many zero-shot predictors (ProteinGym DMS)]-[Biology][Life Sciences: Proteins and cells]-[Measured fitness of each protein variant in a deep mutational scan; Spearman correlation per assay, averaged over assays (the leaderboard's measure)]
+[BIO-14 Clinical variant pathogenicity from zero-shot predictors (ProteinGym clinical)]-[Biology][Life Sciences: Genomics and gene expression]-[Whether a human missense variant is pathogenic or benign (ClinVar labels); AUC, as on the clinical leaderboard]
+[BIO-15 Multi-omics classification, one view per omics type (ROSMAP, BRCA)]-[Biology][Life Sciences: Genomics and gene expression]-[Alzheimer's disease or normal (ROSMAP); breast cancer PAM50 subtype (BRCA); ROSMAP: accuracy, F1, AUC]
+[BIO-16 Plant species from three leaf descriptors (100 species)]-[Biology][Life Sciences: Ecology and bioacoustics]-[Which of 100 plant species a leaf comes from; Accuracy]
+[VIS-05 Handwritten digits from six feature sets (Multiple Features)]-[Others][Computer Vision: Handwriting and characters]-[Which digit (0-9) a handwritten numeral is; Error rate (paper)]
+[VIS-06 Pet breeds from differently trained image networks (Oxford-IIIT Pets)]-[Others][Computer Vision: Object recognition]-[Which of 37 cat and dog breeds a photo shows; Mean per-class accuracy (the CLIP paper's linear-probe measure for Pets)]
+[ROB-09 Daily and sports activities from five body-worn sensor units]-[Robotics][Human activity and gesture recognition]-[Which of 19 activities a 5-second window shows; Accuracy (the paper uses several validation schemes, including leaving one person out)]
+[MED-39 Stress from chest and wrist sensors (WESAD)]-[Biology][Healthcare: Physiological signals (ECG, EEG, heart sounds)]-[Baseline, stress or amusement, from a window of physiological signals; Accuracy and macro F1, leaving one person out (as in the paper)]
+[MED-40 COVID-19 deaths: combining forecasting teams (US COVID-19 Forecast Hub)]-[Biology][Healthcare: Epidemic forecasting]-[Weekly reported COVID-19 deaths per US state, 1 to 4 weeks ahead (run on the hub's current target: weekly COVID-19 hospital admissions per jurisdiction, 0 to 3 weeks ahead, forecasts of 2024-2026); Weighted interval score and absolute error of the median, as in the paper]
+[MED-41 Influenza hospital admissions: combining FluSight teams]-[Biology][Healthcare: Epidemic forecasting]-[Weekly confirmed influenza hospital admissions per US jurisdiction, 1 to 4 weeks ahead; Weighted interval score (WIS), relative WIS, coverage]
+[FCS-01 Combining the M4 competition's forecasting methods]-[Others][Forecasting: Forecast competitions]-[The next 6 to 48 values of each of 100,000 time series (yearly to hourly); sMAPE, MASE and their average relative to Naive 2 (OWA)]
+[FCS-02 Geopolitical questions: combining forecasters (Good Judgment Project)]-[Others][Forecasting: Expert and crowd forecasts]-[Whether a geopolitical event happens by a deadline (probability); Brier score]
+[SPT-04 Football results from many bookmakers' odds]-[Others][Sports: Match outcome prediction]-[Home win, draw or away win (probabilities); Paper: how well probabilities from odds forecast results]
+[ENV-08 Medium-range weather: physical and machine-learned forecasts (WeatherBench 2)]-[Others][Environment & Climate: Weather forecasting]-[500 hPa geopotential and 850 hPa temperature 1 to 10 days ahead on a global grid; RMSE and anomaly correlation, area-weighted (the paper's headline scores)]
+[BIO-17 Protein model accuracy from many quality-assessment predictors (CASP14)]-[Biology][Life Sciences: Proteins and cells]-[Global accuracy (GDT_TS or LDDT) of each predicted 3D model of a CASP14 target; Per target: correlation of predicted and observed accuracy, and the loss from picking the top-scored model, as in the assessment]
+[ENV-09 River flow from five hydrological models (CAMELS basins)]-[Others][Environment & Climate: Hydrology (river flow)]-[Daily streamflow of US catchments over 1989-1999 (the models' validation period); Nash-Sutcliffe efficiency per basin, summarised over basins, as in the paper]
+[ROB-10 Physical activities from three body-worn sensors and a heart-rate monitor (PAMAP2)]-[Robotics][Human activity and gesture recognition]-[Which activity (of up to 18) a window of sensor data shows; Accuracy and F1, with and without the test person in training, as in the paper]
+[SWE-03 Defect-prone classes from five families of metrics (bug prediction benchmark)]-[Others][Software Engineering: Defect prediction]-[Whether a Java class has a post-release defect (Eclipse JDT Core, PDE UI, Equinox, Lucene, Mylyn); Paper: classification and ranking, with and without review effort]
+[BIO-18 Gene regulatory networks from 35 inference methods (DREAM5)]-[Biology][Life Sciences: Genomics and gene expression]-[Whether a transcription factor regulates a gene (known interactions), in E. coli and in an in silico network; AUPR and AUROC of the ranked edge list, as in the challenge]
+[VIS-07 Emotion from voice and face (RAVDESS)]-[Others][Computer Vision: Emotion from face and voice]-[Which of eight emotions an actor expresses in a short spoken sentence; Accuracy, cross-validation by actor (5 folds), as in Luna-Jimenez et al.]
+[FCS-03 US inflation, growth and unemployment from individual professional forecasters (Survey of Professional Forecasters)]-[Others][Forecasting: Expert and crowd forecasts]-[The realised value of a quarter's inflation, real GDP growth or unemployment rate, forecast one to four quarters ahead; Mean squared error, against the equal-weighted average of the forecasters]
+[ENV-10 Hurricane intensity and track from many forecast models (NHC guidance)]-[Others][Environment & Climate: Weather forecasting]-[A storm's maximum wind (and its position) 24 to 120 hours ahead, against the post-season best track; Mean absolute intensity error (kt) and mean track error (km) per lead time, as in NHC verification]
+[VIS-08 Animal class from six image descriptors (Animals with Attributes)]-[Others][Computer Vision: Object recognition]-[Which of 50 animal classes an image shows; Accuracy and mean per-class accuracy (class sizes differ)]
+[ROB-11 Daily activities and gestures from body-worn, object and ambient sensors (Opportunity)]-[Robotics][Human activity and gesture recognition]-[Mode of locomotion (4 classes), and which of 17 gestures (or none) a window of sensor data shows; Weighted F1 on the challenge's test runs, as in the challenge]
+[TXT-14 Answers to exam questions from many open language models (MMLU-Pro)]-[Others][Language & Text: Question answering (language models)]-[Which of ten options is the right answer to an exam-style question; Accuracy]
+[ENV-11 Air pollution from several European forecast models (CAMS regional ensemble)]-[Others][Environment & Climate: Air quality]-[Ozone, NO2 and PM10 at European monitoring stations, one to four days ahead; RMSE and bias at the stations, against the ensemble median]
+[MLB-01 Every stored prediction of 27 model families on 51 tabular data sets (TabArena)]-[Others][Machine-learning benchmarks: Stored predictions of many models]-[Each data set's own target (51 curated data sets, 9 to 30 splits each); Each data set's own measure (ROC AUC, log loss or RMSE), summarised by Elo and average rank, as on the leaderboard]
+[MED-42 RSV hospital admissions: combining forecast hub teams]-[Biology][Healthcare: Epidemic forecasting]-[Weekly laboratory-confirmed RSV hospital admissions per US state, 0 to 3 weeks ahead; Weighted interval score and absolute error of the median forecast, as the hub scores teams]
+[MED-43 West Nile virus neuroinvasive disease: combining challenge teams]-[Biology][Healthcare: Epidemic forecasting]-[Total West Nile neuroinvasive disease cases in each US county in a calendar year; Log score of the binned forecast and discriminatory power, as in the evaluation]
+[FIN-20 Asset-return quintiles: combining the M6 competition's teams]-[Finance][Stock price prediction]-[Which quintile of percentage return each of 100 assets falls in over a month; Ranked probability score over the five quintiles (the competition's forecasting measure), and the information ratio for the investment track]
+[ENV-12 Next-day earthquake forecasts from 25 models (CSEP California)]-[Others][Environment & Climate: Natural hazards]-[Whether an earthquake of magnitude 3.95 or more occurs in a 0.1 degree cell on the next day; The CSEP consistency and comparison tests (log likelihood per cell, information gain per earthquake)]
+[AGR-11 Crop yields from fourteen global crop models (GGCMI phase 1)]-[Agriculture][Crop mapping (remote sensing)]-[Annual yield of maize, wheat, rice or soybean in a grid cell or country, 1981-2010; Correlation and RMSE of simulated against reported yields (FAOSTAT and the Iizumi gridded yields), as in the paper's evaluation]
+[BIO-19 Protein-ligand binding affinity from 17 published scoring models (CASF-2016)]-[Biology][Life Sciences: Drug discovery (ADMET, molecules)]-[Measured binding constant (pK) of a protein-ligand complex; Pearson correlation of predicted and measured affinity (CASF's scoring power), as every one of these papers reports]
+[BIO-20 Protein model quality from the CAMEO quality-estimation servers]-[Biology][Life Sciences: Proteins and cells]-[Observed accuracy (lDDT) of each predicted 3D model of a weekly CAMEO target; Per-target correlation of predicted and observed accuracy, and the loss from choosing the top-scored model, as CAMEO reports them]
+[TXT-15 Exam answers from many language models (HELM public results)]-[Others][Language & Text: Question answering (language models)]-[Which option answers an exam-style question (MMLU, OpenBookQA, MedQA and the other HELM scenarios); Accuracy per scenario, as on the HELM leaderboard]
+[TXT-16 News stories told by three news sources, one model per source (3-Sources)]-[Others][Language & Text: Topic classification]-[Topic of a news story (business, entertainment, health, politics, sport, technology); The paper measures clustering agreement (NMI)]
+[CHM-10 Crystal stability from many machine-learned energy models (Matbench Discovery)]-[Others][Chemistry & Materials: Materials discovery]-[Formation energy per atom (eV/atom) of a WBM candidate crystal, and whether it is on the convex hull; The benchmark's own: F1 of the stability decision (predicted energy above the hull below zero) and MAE of the formation energy in eV/atom]
+[BIO-21 Protein model accuracy from the CASP16 accuracy estimators]-[Biology][Life Sciences: Proteins and cells]-[Observed accuracy of each predicted 3D model of a CASP16 target; Per target: correlation of predicted and observed accuracy, and the loss from picking the top-scored model, as in the assessment]
+[MLB-02 Per-fold predictions of nine AutoML frameworks (AMLB)]-[Others][Machine-learning benchmarks: Stored predictions of many models]-[Each task's own target, on 104 OpenML tasks; Each task's own measure (AUC, log loss or RMSE), as the benchmark reports]
+[BIO-22 Protein function from the CAFA predictors]-[Biology][Life Sciences: Proteins and cells]-[Whether a protein has a given Gene Ontology term; Fmax and the semantic distance Smin over the ontology, as the challenge reports]
+[BIO-23 Single-cell tasks from many published methods (Open Problems)]-[Biology][Life Sciences: Genomics and gene expression]-[Each task's own target (batch integration, label projection, denoising, perturbation response); Each task's own metrics, as the platform reports them]
+[TXT-17 Fusing the TREC-COVID participants' own runs]-[Others][Language & Text: Information retrieval (ranking)]-[How relevant a CORD-19 article is to a COVID-19 topic (0, 1 or 2); NDCG@10, P@5 and bpref per topic, as the round reports]
+[FCS-04 Euro-area inflation, growth and unemployment from the ECB's individual forecasters]-[Others][Forecasting: Expert and crowd forecasts]-[The realised euro-area HICP inflation, real GDP growth or unemployment rate of a target period; Mean squared error against the realised value, relative to the survey's equal-weighted average, exactly as Genre et al. (2013) report it]

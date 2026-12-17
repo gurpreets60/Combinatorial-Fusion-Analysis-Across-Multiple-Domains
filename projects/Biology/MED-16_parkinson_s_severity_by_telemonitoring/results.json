@@ -1,0 +1,330 @@
+{
+ "task": "regression",
+ "metric": "mae",
+ "names": [
+  "ridge",
+  "knn",
+  "svr",
+  "xgb",
+  "mlp"
+ ],
+ "six": [],
+ "letters": {},
+ "chance_choose": 9.095924745836038,
+ "chance_test": 6.89553913738019,
+ "selection": {
+  "six": [],
+  "candidates": [],
+  "knee_rank": 0,
+  "n_pairs": 0,
+  "pairs": [],
+  "curve": [],
+  "how": "the candidates (knee only, no performance cut)",
+  "eligible": []
+ },
+ "performance": {
+  "ridge": 0.10798030782621365,
+  "knn": 0.10841340701275838,
+  "svr": 0.10952690317434227,
+  "xgb": 0.10739994491470492,
+  "mlp": 0.10835073994660194
+ },
+ "diversity_strength": {},
+ "cd": [
+  [
+   0.0,
+   0.05255264897203667,
+   0.08602531693313926,
+   0.11818587414556646,
+   0.06217899975524043
+  ],
+  [
+   0.05255264897203667,
+   0.0,
+   0.04958575724071034,
+   0.07017564059655262,
+   0.03285280597031042
+  ],
+  [
+   0.08602531693313926,
+   0.04958575724071034,
+   0.0,
+   0.062162827367304996,
+   0.02807269006926693
+  ],
+  [
+   0.11818587414556646,
+   0.07017564059655262,
+   0.062162827367304996,
+   0.0,
+   0.07413716319032519
+  ],
+  [
+   0.06217899975524043,
+   0.03285280597031042,
+   0.02807269006926693,
+   0.07413716319032519,
+   0.0
+  ]
+ ],
+ "models": [
+  {
+   "model": "ridge",
+   "choose_score": 9.260947853653338,
+   "choose_rank": 9.257774995148486,
+   "test_score": 6.318299686328247,
+   "test_rank": 6.280322093199081,
+   "selected": false,
+   "eligible": false,
+   "performance": 0.10798030782621365
+  },
+  {
+   "model": "knn",
+   "choose_score": 9.223951424036672,
+   "choose_rank": 9.23278428332835,
+   "test_score": 6.36192484069199,
+   "test_rank": 6.295130560512657,
+   "selected": false,
+   "eligible": false,
+   "performance": 0.10841340701275838
+  },
+  {
+   "model": "svr",
+   "choose_score": 9.130176888213704,
+   "choose_rank": 9.135702847336006,
+   "test_score": 6.648608312459459,
+   "test_rank": 6.551268094472415,
+   "selected": false,
+   "eligible": false,
+   "performance": 0.10952690317434227
+  },
+  {
+   "model": "xgb",
+   "choose_score": 9.310991740211616,
+   "choose_rank": 9.32576738016988,
+   "test_score": 6.260440205413879,
+   "test_rank": 6.407421288444271,
+   "selected": false,
+   "eligible": false,
+   "performance": 0.10739994491470492
+  },
+  {
+   "model": "mlp",
+   "choose_score": 9.229286301993193,
+   "choose_rank": 9.227982760830447,
+   "test_score": 6.24306919148426,
+   "test_rank": 6.241672184863152,
+   "selected": false,
+   "eligible": false,
+   "performance": 0.10835073994660194
+  }
+ ],
+ "picks": {
+  "best_single": {
+   "group": [
+    "svr"
+   ],
+   "letters": "?",
+   "k": 1,
+   "type": "ASC",
+   "family": "score",
+   "choose": 9.130176888213704,
+   "test": 6.648608312459459
+  }
+ },
+ "combos": [],
+ "pairs": [],
+ "optimistic": {
+  "best_single": {
+   "group": [
+    "mlp"
+   ],
+   "letters": "?",
+   "k": 1,
+   "type": "ARC",
+   "family": "rank",
+   "choose": 9.227982760830447,
+   "test": 6.241672184863152
+  }
+ },
+ "bootstrap": {
+  "best_single": {
+   "ci": [
+    6.365795846008502,
+    6.91698197920618
+   ],
+   "diff_vs_best_single": null,
+   "verdict": null
+  }
+ },
+ "extra": {
+  "rmse": {
+   "best_single": {
+    "group": [
+     "xgb"
+    ],
+    "letters": "C",
+    "k": 1,
+    "type": "ARC",
+    "family": "rank",
+    "choose": 11.258561703253278,
+    "test": 8.538449377142843
+   },
+   "cfa": {
+    "group": [
+     "ridge",
+     "xgb"
+    ],
+    "letters": "AC",
+    "k": 2,
+    "type": "WRCDS",
+    "family": "rank",
+    "choose": 11.23587984840524,
+    "test": 8.412279612551977
+   },
+   "six": [
+    "ridge",
+    "svr",
+    "xgb",
+    "mlp"
+   ],
+   "diff_vs_best_single": [
+    0.0766057153520228,
+    0.17859183413974436
+   ],
+   "verdict": "beat the best single model",
+   "optimistic": {
+    "best_single": {
+     "group": [
+      "mlp"
+     ],
+     "letters": "D",
+     "k": 1,
+     "type": "ASC",
+     "family": "score",
+     "choose": 11.324761428000423,
+     "test": 8.011198142503517
+    },
+    "best_combination": {
+     "group": [
+      "ridge",
+      "svr",
+      "mlp"
+     ],
+     "letters": "ABD",
+     "k": 3,
+     "type": "WSCDS",
+     "family": "score",
+     "choose": 11.339111161235591,
+     "test": 7.977602801813928
+    }
+   }
+  },
+  "r2": {
+   "best_single": {
+    "group": [
+     "xgb"
+    ],
+    "letters": "C",
+    "k": 1,
+    "type": "ARC",
+    "family": "rank",
+    "choose": 0.015665253764227893,
+    "test": -0.4310383079596347
+   },
+   "cfa": {
+    "group": [
+     "ridge",
+     "xgb"
+    ],
+    "letters": "AC",
+    "k": 2,
+    "type": "WRCP",
+    "family": "rank",
+    "choose": 0.019728729179506632,
+    "test": -0.4170221460025494
+   },
+   "six": [
+    "ridge",
+    "svr",
+    "xgb",
+    "mlp"
+   ],
+   "diff_vs_best_single": [
+    0.002125464563254248,
+    0.026842937609900922
+   ],
+   "verdict": "beat the best single model",
+   "optimistic": {
+    "best_single": {
+     "group": [
+      "mlp"
+     ],
+     "letters": "D",
+     "k": 1,
+     "type": "ASC",
+     "family": "score",
+     "choose": 0.004055553075948737,
+     "test": -0.2597610909631589
+    },
+    "best_combination": {
+     "group": [
+      "ridge",
+      "svr",
+      "mlp"
+     ],
+     "letters": "ABD",
+     "k": 3,
+     "type": "WSCP",
+     "family": "score",
+     "choose": 0.0019145681150888327,
+     "test": -0.24881380659529562
+    }
+   }
+  }
+ },
+ "id": "MED-16",
+ "title": "Parkinson's severity by telemonitoring",
+ "phase": 2,
+ "n_rows": 5875,
+ "n_train": 4623,
+ "n_test": 1252,
+ "n_inputs": 19,
+ "k": 2,
+ "seconds": {
+  "ridge": 0.03636622428894043,
+  "knn": 0.25895071029663086,
+  "svr": 2.828838348388672,
+  "xgb": 4.122706174850464,
+  "mlp": 26.113250970840454
+ },
+ "class_names": null,
+ "paper": "Tsanas A., Little M.A., McSharry P.E., Ramig L.O. (2010). Accurate telemonitoring of Parkinson's disease progression by noninvasive speech tests. IEEE Transactions on Biomedical Engineering 57(4), 884-893",
+ "published": {
+  "Tsanas et al. 2010 (abstract): about 7.5 UPDRS points from the clinicians' estimates": 7.5
+ },
+ "reproduced": {
+  "our tree on the 16 voice measures, recordings split at random, 10-fold CV (their set-up): MAE": "MAE 8.2649 (sd 0.2777)",
+  "our xgb on the 16 voice measures, recordings split at random, 10-fold CV (their set-up): MAE": "MAE 6.4939 (sd 0.1794)"
+ },
+ "notes": [
+  "Tsanas et al. split recordings at random (people appear on both sides); here each person is on one side only, a harder and more honest test, so a larger error is expected.",
+  "42 people: few independent units, so 10 extra splits are run although the file has 5,875 rows."
+ ],
+ "protocol": {
+  "official_split": false,
+  "split_label": null,
+  "extra_splits": 0,
+  "small_rule": "at most 5,000 rows, or at most 500 items in the rarest class",
+  "selection": "knee only",
+  "models": [
+   "ridge",
+   "knn",
+   "svr",
+   "xgb",
+   "mlp"
+  ]
+ },
+ "run_at": "2026-12-13 06:10",
+ "minutes": 0.0
+}

@@ -1,0 +1,494 @@
+# Biology: Healthcare. Field meanings: see 01_finance.toml.
+
+[[p]]
+id = "MED-01"
+name = "Heart-failure survival"
+sub = "Prognosis and survival"
+task = "binary"
+y = "Death during follow-up from 12 clinical features"
+data = "uci:519"
+paper = ["chicco20hf"]
+metric = "MCC, ROC AUC, F1 (the paper reports all)"
+about = "299 heart-failure patients in Pakistan (2015); the paper compares many classifiers and a two-feature model."
+tier = 1
+
+[[p]]
+id = "MED-02"
+name = "Breast-cancer diagnosis (Wisconsin, WDBC)"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Malignant vs benign from 30 nuclear features of a fine-needle aspirate"
+data = "uci:17"
+paper = ["street93"]
+metric = "Accuracy, AUC"
+reported = "\"Ten-fold cross-validation accuracy of 97% was achieved using a single separating plane on three of the thirty features\""
+about = "569 aspirates; near the ceiling, so it mainly checks that CFA does no harm."
+tier = 1
+
+[[p]]
+id = "MED-03"
+name = "Heart disease (Statlog)"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Presence of heart disease from 13 clinical features"
+data = "uci:145"
+paper = ["lab_xu26"]
+ref = "Michie D., Spiegelhalter D.J., Taylor C.C. (eds.) (1994). Machine Learning, Neural and Statistical Classification. Ellis Horwood (the Statlog project)."
+metric = "AUC (as in Xu et al.)"
+prior = ["lab_xu26"]
+about = "270 patients; one of the four benchmarks of the diversity-aware selection paper this project copies."
+tier = 1
+
+[[p]]
+id = "MED-04"
+name = "Diabetes onset (Pima Indians)"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Diabetes within five years from eight clinical measurements"
+data = "openml:37"
+paper = ["lab_xu26"]
+ref = "Smith J.W., Everhart J.E., Dickson W.C., Knowler W.C., Johannes R.S. (1988). Using the ADAP learning algorithm to forecast the onset of diabetes mellitus. Proc. Annu. Symp. Comput. Appl. Med. Care, 261-265."
+metric = "Accuracy (as in Xu et al.)"
+prior = ["lab_xu26"]
+about = "768 Pima women; zeros stand for missing values in several columns."
+tier = 1
+
+[[p]]
+id = "MED-05"
+name = "Diabetes from a health survey (BRFSS)"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Diabetes or prediabetes from 21 survey answers"
+data = "uci:891"
+paper = ["xie19brfss"]
+metric = "AUC"
+reported = "\"All predictive models for type 2 diabetes achieved a high area under the curve (AUC), ranging from 0.7182 to 0.7949.\" (BRFSS 2014; our file is BRFSS 2015)"
+about = "253,680 CDC telephone-survey answers; the comparison with Xie et al. is approximate because the survey year differs."
+tier = 1
+
+[[p]]
+id = "MED-06"
+name = "Early readmission of diabetic patients"
+sub = "Hospital outcomes"
+task = "binary"
+y = "Readmission within 30 days"
+data = "uci:296"
+paper = ["strack14"]
+metric = "AUC (the paper reports odds ratios, so ours is the first predictive number)"
+reported = """Strack et al. 2014 report odds ratios from a multinomial logistic model, not a predictive measure"""
+about = "101,766 encounters from 130 US hospitals, 1999-2008."
+tier = 2
+
+[[p]]
+id = "MED-07"
+name = "Sepsis survival from three features"
+sub = "Prognosis and survival"
+task = "binary"
+y = "Survival of a sepsis admission from age, sex and episode number"
+data = "uci:827"
+paper = ["chicco20sepsis"]
+metric = "PR AUC, ROC AUC, MCC"
+reported = "\"obtained high prediction scores both on this complete dataset (top precision-recall area under the curve PR AUC = 0.966)\""
+about = "110,204 Norwegian admissions; only three inputs, so the models cannot differ much (a test of the knee)."
+tier = 1
+
+[[p]]
+id = "MED-08"
+name = "Thyroid-cancer recurrence"
+sub = "Prognosis and survival"
+task = "binary"
+y = "Recurrence of well-differentiated thyroid cancer"
+data = "uci:915"
+paper = ["borzooei24"]
+metric = "Accuracy, AUC"
+about = "383 patients followed for at least 10 years; 16 clinicopathologic features."
+tier = 1
+
+[[p]]
+id = "MED-09"
+name = "Paediatric appendicitis diagnosis"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Appendicitis vs not, from clinical, laboratory and ultrasound findings"
+data = "uci:938"
+paper = ["marcinkevics24"]
+metric = "AUROC, AUPR"
+about = "782 children in Regensburg; the tabular part only (the paper also uses the ultrasound images)."
+tier = 1
+
+[[p]]
+id = "MED-10"
+name = "Glioma grade (LGG vs GBM)"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Lower-grade glioma vs glioblastoma from 3 clinical and 20 mutation features"
+data = "uci:759"
+paper = ["tasci22"]
+metric = "Accuracy"
+reported = "\"the proposed method achieves 87.606% and 79.668% accuracy rates on TCGA and CGGA datasets, respectively\""
+about = "839 TCGA patients; the paper itself uses a voting ensemble."
+tier = 1
+
+[[p]]
+id = "MED-11"
+name = "Hepatitis C stage from blood tests"
+sub = "Diagnosis from clinical data"
+task = "multiclass (5)"
+y = "Blood donor, suspect donor, hepatitis, fibrosis or cirrhosis"
+data = "uci:571"
+paper = ["hoffmann18"]
+metric = "Accuracy, macro F1"
+about = "615 patients with 10 laboratory values; the paper builds diagnostic decision trees."
+tier = 1
+
+[[p]]
+id = "MED-12"
+name = "Cervical-cancer biopsy result"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Positive biopsy from risk factors and history"
+data = "uci:383"
+paper = ["fernandes17"]
+metric = "AUC"
+about = "858 women in Caracas with many missing answers; the paper uses transfer learning with partial observability."
+tier = 1
+
+[[p]]
+id = "MED-13"
+name = "Fetal state from cardiotocograms"
+sub = "Maternal and child health"
+task = "multiclass (3)"
+y = "Normal, suspect or pathological fetal state"
+data = "uci:193"
+paper = ["ayres00"]
+metric = "Accuracy, macro F1"
+reported = "\"a sensitivity of 100% and a specificity of 99% were obtained in prediction of poor neonatal outcome\" (preliminary study, n = 85)"
+about = "2,126 CTG recordings measured by the SisPorto program and labelled by obstetricians."
+tier = 1
+
+[[p]]
+id = "MED-14"
+name = "Maternal health risk"
+sub = "Maternal and child health"
+task = "multiclass (3)"
+y = "Low, mid or high pregnancy risk from six vital signs"
+data = "uci:863"
+paper = ["ahmed20maternal"]
+metric = "Accuracy"
+about = "1,013 records from rural Bangladesh collected with an IoT monitoring system."
+tier = 1
+
+[[p]]
+id = "MED-15"
+name = "Parkinson's disease from the voice"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Parkinson's vs healthy from 22 voice measures"
+data = "uci:174"
+paper = ["little07"]
+metric = "Accuracy (subjects kept whole in each split)"
+about = "195 recordings of 31 people; several recordings per person, so splits must be by person."
+tier = 1
+
+[[p]]
+id = "MED-16"
+name = "Parkinson's severity by telemonitoring"
+sub = "Diagnosis from clinical data"
+task = "regression"
+y = "Total UPDRS score from home voice recordings"
+data = "uci:189"
+paper = ["tsanas10"]
+metric = "MAE (split by person)"
+reported = "\"replication of UPDRS assessment with clinically useful accuracy (about 7.5 UPDRS points difference from the clinicians' estimates)\""
+about = "5,875 recordings of 42 early-stage patients over six months."
+tier = 1
+
+[[p]]
+id = "MED-17"
+name = "One-year survival after lung surgery"
+sub = "Prognosis and survival"
+task = "binary"
+y = "Death within one year after lung-cancer surgery"
+data = "uci:277"
+paper = ["zieba14thor"]
+metric = "G-mean, AUC"
+about = "470 Polish patients, 15% deaths; the paper designs a boosted SVM for imbalance."
+tier = 1
+
+[[p]]
+id = "MED-18"
+name = "Diabetic retinopathy screening (Debrecen)"
+sub = "Medical imaging"
+task = "binary"
+y = "Signs of diabetic retinopathy from 19 features extracted from fundus images"
+data = "uci:329"
+paper = ["antal14"]
+metric = "Accuracy, AUC"
+about = "1,151 Messidor images; the paper is itself an ensemble, which makes it a direct rival to CFA."
+tier = 1
+
+[[p]]
+id = "MED-19"
+name = "Mammographic mass malignancy"
+sub = "Medical imaging"
+task = "binary"
+y = "Malignant vs benign from BI-RADS, age and mass shape, margin, density"
+data = "uci:161"
+paper = ["elter07"]
+metric = "AUC"
+reported = "\"the CRB approach ... resulted in an area under the ROC curve of A(z) = 0.89 +/- 0.01, the decision-tree approach in A(z) = 0.87\" (on 2,100 DDSM masses)"
+about = "961 masses; the paper compares case-based reasoning, decision trees and neural networks."
+tier = 1
+
+[[p]]
+id = "MED-20"
+name = "Breast cancer from routine blood tests (Coimbra)"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Breast cancer vs healthy from age, BMI, glucose, insulin, resistin and other markers"
+data = "uci:451"
+paper = ["patricio18"]
+metric = "AUC, sensitivity, specificity"
+about = "116 women; a small set where variance is large."
+tier = 1
+
+[[p]]
+id = "MED-21"
+name = "Alzheimer's disease from handwriting (DARWIN)"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Alzheimer's patient vs healthy from 450 handwriting features of 25 tasks"
+data = "uci:732"
+paper = ["cilia22"]
+metric = "Accuracy"
+about = "174 people; more features than people."
+tier = 1
+
+[[p]]
+id = "MED-22"
+name = "Erythemato-squamous skin disease"
+sub = "Diagnosis from clinical data"
+task = "multiclass (6)"
+y = "Which of six skin diseases from clinical and histopathological findings"
+data = "uci:33"
+paper = ["guvenir98"]
+metric = "Accuracy"
+about = "366 patients; the paper uses voting feature intervals."
+tier = 1
+
+[[p]]
+id = "MED-23"
+name = "Cardiac arrhythmia"
+sub = "Physiological signals (ECG, EEG, heart sounds)"
+task = "binary (and 13-class)"
+y = "Normal vs arrhythmia (and arrhythmia type) from 279 ECG and clinical features"
+data = "uci:5"
+paper = ["guvenir97"]
+metric = "Accuracy"
+about = "452 patients and 279 features; many rare classes."
+tier = 1
+
+[[p]]
+id = "MED-24"
+name = "Liver-cancer (HCC) survival"
+sub = "Prognosis and survival"
+task = "binary"
+y = "Alive at one year after diagnosis of hepatocellular carcinoma"
+data = "uci:423"
+paper = ["santos15hcc"]
+metric = "Accuracy, F1"
+about = "165 patients from a Portuguese hospital with many missing values."
+tier = 1
+
+[[p]]
+id = "MED-25"
+name = "Children's bone-marrow transplant survival"
+sub = "Prognosis and survival"
+task = "binary"
+y = "Survival status after a stem-cell transplant"
+data = "uci:565"
+paper = ["sikora19bmt"]
+metric = "Accuracy, AUC"
+about = "187 children in Poland; the paper learns guided rule sets (classification, regression, survival)."
+tier = 1
+
+[[p]]
+id = "MED-26"
+name = "Indian liver patients (ILPD)"
+sub = "Diagnosis from clinical data"
+task = "binary"
+y = "Liver patient vs not from ten blood and demographic values"
+data = "uci:225"
+paper = ["ramana11ilpd", "straw22"]
+metric = "Accuracy, AUC; accuracy by sex (Straw and Wu)"
+reported = "\"We reproduce published models achieving accuracies of >70% (LR 71.31% (2.37 SD) - SVM 79.40% (2.50 SD))\" (Straw and Wu)"
+about = "583 patients; Straw and Wu also show a performance gap between men and women."
+tier = 1
+
+[[p]]
+id = "MED-27"
+name = "Obesity level from eating habits"
+sub = "Diagnosis from clinical data"
+task = "multiclass (7)"
+y = "Obesity level from diet, activity and demographic answers"
+data = "uci:544"
+paper = ["palechor19"]
+metric = "Accuracy"
+about = "2,111 records, 77% of them synthetic (SMOTE), which must be kept in mind when reading any result."
+tier = 1
+
+[[p]]
+id = "MED-28"
+name = "Body temperature from infrared thermography"
+sub = "Diagnosis from clinical data"
+task = "regression"
+y = "Oral temperature from facial infrared readings and ambient conditions"
+data = "uci:925"
+paper = ["wang22thermo"]
+metric = "MAE, RMSE"
+about = "1,020 subjects; a fever-screening study by the US FDA."
+tier = 1
+
+[[p]]
+id = "MED-29"
+name = "Epileptic seizures from EEG (Bonn)"
+sub = "Physiological signals (ECG, EEG, heart sounds)"
+task = "binary (and 5-class)"
+y = "Seizure vs non-seizure EEG segment"
+data = "Bonn University EEG sets A-E"
+url = "https://www.ukbonn.de/epileptologie/arbeitsgruppen/ag-lehnertz-neurophysik/downloads/"
+size = "500 segments of 23.6 s"
+access = "check"
+paper = ["andrzejak01"]
+metric = "Accuracy"
+about = "Single-channel EEG from healthy volunteers and epilepsy patients; features are extracted from each segment first."
+tier = 2
+
+[[p]]
+id = "MED-30"
+name = "Heartbeat type from ECG (MIT-BIH)"
+sub = "Physiological signals (ECG, EEG, heart sounds)"
+task = "multiclass (5)"
+y = "AAMI heartbeat class (N, S, V, F, Q) of a single beat"
+data = "MIT-BIH Arrhythmia Database (PhysioNet)"
+url = "https://physionet.org/content/mitdb/1.0.0/"
+size = "about 109,000 beats"
+paper = ["kachuee18"]
+metric = "Accuracy"
+reported = "\"the suggested method is able to make predictions with the average accuracies of 93.4% and 95.9% on arrhythmia classification and MI classification\""
+about = "48 half-hour two-lead ECGs; GPU 1-D convolutional nets and tabular models can be fused."
+tier = 2
+
+[[p]]
+id = "MED-31"
+name = "12-lead ECG diagnosis (PTB-XL)"
+sub = "Physiological signals (ECG, EEG, heart sounds)"
+task = "multilabel (5 superclasses)"
+y = "Normal, MI, ST/T change, conduction disturbance, hypertrophy"
+data = "PTB-XL (PhysioNet)"
+url = "https://physionet.org/content/ptb-xl/1.0.3/"
+size = "21,799 records of 10 s"
+paper = ["wagner20", "strodthoff21"]
+metric = "Macro AUC (official folds 1-8 train, 9 validation, 10 test)"
+about = "The largest open clinical ECG set; Strodthoff et al. give deep-learning benchmarks."
+tier = 3
+
+[[p]]
+id = "MED-32"
+name = "ICU in-hospital mortality (PhysioNet 2012)"
+sub = "Hospital outcomes"
+task = "binary"
+y = "In-hospital death from the first 48 hours of ICU data"
+data = "PhysioNet/CinC Challenge 2012"
+url = "https://physionet.org/content/challenge-2012/1.0.0/"
+size = "12,000 stays (sets A, B, C)"
+paper = []
+ref = "Silva I., Moody G., Scott D.J., Celi L.A., Mark R.G. (2012). Predicting in-hospital mortality of ICU patients: the PhysioNet/Computing in Cardiology Challenge 2012. Computing in Cardiology 39, 245-248."
+metric = "Challenge score min(sensitivity, precision); AUC"
+about = "Irregular time series of up to 37 variables, summarised into features per stay."
+tier = 2
+
+[[p]]
+id = "MED-33"
+name = "Early sepsis warning (PhysioNet 2019)"
+sub = "Hospital outcomes"
+task = "binary (hourly)"
+y = "Sepsis onset within the next six hours"
+data = "PhysioNet/CinC Challenge 2019"
+url = "https://physionet.org/content/challenge-2019/1.0.0/"
+size = "40,336 patients, hourly rows"
+paper = ["reyna20"]
+metric = "Normalised utility score (rewards early, penalises late or false alarms)"
+about = "ICU data from two hospital systems; the challenge tested on a hidden third system."
+tier = 2
+
+[[p]]
+id = "MED-34"
+name = "Abnormal heart sounds (PhysioNet 2016)"
+sub = "Physiological signals (ECG, EEG, heart sounds)"
+task = "binary"
+y = "Normal vs abnormal phonocardiogram"
+data = "PhysioNet/CinC Challenge 2016"
+url = "https://physionet.org/content/challenge-2016/1.0.0/"
+size = "3,240 recordings"
+paper = ["liu16heart"]
+metric = "MAcc (mean of sensitivity and specificity)"
+about = "Heart-sound recordings from nine sources; features from segmented beats."
+tier = 2
+
+[[p]]
+id = "MED-35"
+name = "Pneumonia from chest X-rays"
+sub = "Medical imaging"
+task = "binary"
+y = "Pneumonia vs normal paediatric chest X-ray"
+data = "Labeled OCT and Chest X-Ray Images (Mendeley Data)"
+url = "https://data.mendeley.com/datasets/rscbjbr9sj/2"
+size = "5,856 images (official test 624)"
+paper = ["kermany18"]
+metric = "Accuracy, AUC"
+about = "Guangzhou children's X-rays; several pretrained CNNs on the GPU give the scoring systems."
+tier = 3
+
+[[p]]
+id = "MED-36"
+name = "Skin-lesion type (HAM10000)"
+sub = "Medical imaging"
+task = "multiclass (7)"
+y = "Diagnostic category of a dermatoscopic image"
+data = "HAM10000 (Harvard Dataverse)"
+url = "https://doi.org/10.7910/DVN/DBW86T"
+size = "10,015 images"
+paper = ["tschandl18"]
+metric = "Balanced accuracy"
+about = "The ISIC 2018 training set; one patient can have several images, so splits use lesion ids."
+tier = 3
+
+[[p]]
+id = "MED-37"
+name = "Blood-cell and pathology images (MedMNIST)"
+sub = "Medical imaging"
+task = "multiclass (8 and 9)"
+y = "Cell type (BloodMNIST) and tissue type (PathMNIST) of 28x28 images"
+data = "MedMNIST v2"
+url = "https://medmnist.com/"
+size = "17,092 and 107,180 images"
+paper = ["yang23medmnist"]
+metric = "Accuracy, AUC (official splits)"
+about = "Small images that train in minutes on the GPU; the paper gives ResNet and AutoML baselines."
+tier = 2
+
+[[p]]
+id = "MED-38"
+name = "Sleep stages from EEG (Sleep-EDF)"
+sub = "Physiological signals (ECG, EEG, heart sounds)"
+task = "multiclass (5)"
+y = "Wake, N1, N2, N3 or REM for each 30-s epoch"
+data = "Sleep-EDF Expanded (PhysioNet)"
+url = "https://physionet.org/content/sleep-edfx/1.0.0/"
+size = "197 nights"
+paper = ["kemp00", "supratak17"]
+metric = "Accuracy, macro F1 (split by subject)"
+reported = "\"our model achieved similar overall accuracy and macro F1-score (... Sleep-EDF: 82.0%-76.9)\" (DeepSleepNet)"
+about = "Fpz-Cz EEG channel; per-epoch features or 1-D CNNs."
+tier = 3

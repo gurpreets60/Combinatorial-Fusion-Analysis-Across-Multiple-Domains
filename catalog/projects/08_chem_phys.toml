@@ -1,0 +1,256 @@
+# Chemistry & Materials, Physics & Astronomy. Field meanings: see 01_finance.toml.
+
+[[p]]
+id = "CHM-01"
+name = "Concrete compressive strength"
+sub = "Construction materials"
+task = "regression"
+y = "Compressive strength (MPa) from mix proportions and age"
+data = "uci:165"
+paper = ["yeh98"]
+metric = "RMSE, R2"
+about = "1,030 high-performance concrete samples; the paper uses neural networks."
+tier = 1
+
+[[p]]
+id = "CHM-02"
+name = "Superconductor critical temperature"
+sub = "Materials discovery"
+task = "regression"
+y = "Critical temperature (K) from 81 composition-derived features"
+data = "uci:464"
+paper = ["hamidieh18"]
+metric = "RMSE, R2"
+about = "21,263 superconductors from NIMS SuperCon; the paper uses multiple regression and XGBoost."
+tier = 1
+
+[[p]]
+id = "CHM-03"
+name = "Ready biodegradability (QSAR)"
+sub = "QSAR and toxicity"
+task = "binary"
+y = "Readily vs not readily biodegradable chemical from 41 molecular descriptors"
+data = "uci:254"
+paper = ["mansouri13"]
+metric = "Balanced accuracy, sensitivity, specificity"
+about = "1,055 chemicals; the paper builds consensus models from several classifiers."
+tier = 1
+
+[[p]]
+id = "CHM-04"
+name = "Fish acute toxicity (LC50)"
+sub = "QSAR and toxicity"
+task = "regression"
+y = "LC50 for the fathead minnow from six molecular descriptors"
+data = "uci:504"
+paper = ["cassotti15"]
+metric = "R2, RMSE"
+about = "908 chemicals; the paper uses a similarity-based (kNN) QSAR model."
+tier = 1
+
+[[p]]
+id = "CHM-05"
+name = "Gas identity under sensor drift"
+sub = "Chemical sensing"
+task = "multiclass (6)"
+y = "Which of six gases from 128 features of a 16-sensor array"
+data = "uci:224"
+paper = ["vergara12"]
+metric = "Accuracy on later batches (train on earlier ones)"
+about = "36 months of measurements in 10 batches; the paper's answer to drift is a classifier ensemble."
+tier = 1
+
+[[p]]
+id = "CHM-06"
+name = "Experimental band gap from composition"
+sub = "Materials discovery"
+task = "regression"
+y = "Measured band gap (eV) of an inorganic compound from its formula"
+data = "Matbench matbench_expt_gap"
+url = "https://matbench.materialsproject.org/"
+size = "4,604 compositions"
+paper = ["zhuo18gap", "dunn20"]
+metric = "MAE (Matbench five-fold protocol)"
+about = "Composition features (element statistics) feed the models; Matbench keeps a public leaderboard."
+tier = 2
+
+[[p]]
+id = "CHM-07"
+name = "Steel yield strength from composition"
+sub = "Materials discovery"
+task = "regression"
+y = "Yield strength (MPa) of a steel from its alloying elements"
+data = "Matbench matbench_steels"
+url = "https://matbench.materialsproject.org/"
+size = "312 alloys"
+paper = ["dunn20"]
+metric = "MAE (Matbench five-fold protocol)"
+about = "The smallest Matbench task; strong variance between folds."
+tier = 2
+
+[[p]]
+id = "CHM-08"
+name = "Aqueous solubility (ESOL)"
+sub = "QSAR and toxicity"
+task = "regression"
+y = "Log solubility in water from molecular structure"
+data = "ESOL / Delaney (MoleculeNet)"
+url = "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/delaney-processed.csv"
+size = "1,128 molecules"
+paper = ["delaney04", "wu18molnet"]
+metric = "RMSE (MoleculeNet random and scaffold splits)"
+reported = """Wu et al. 2018 (MoleculeNet) Table 8, ESOL test RMSE on an 80/10/10 random split averaged over three runs: MPNN 0.58, Weave 0.61, DAG 0.82, graph convolution 0.97, XGBoost 0.99 (best conventional), random forest 1.07, multitask 1.12, kernel ridge 1.53; Delaney 2004 quotes 0.52 for his own equation under cross-validation"""
+about = "Delaney's simple linear model is the classic baseline."
+tier = 2
+
+[[p]]
+id = "CHM-09"
+name = "Perovskite crystal formation"
+sub = "Materials discovery"
+task = "binary"
+y = "Whether a metal-halide perovskite forms large crystals from synthesis conditions"
+data = "ESCALATE / RAPID high-throughput perovskite data"
+url = "https://doi.org/10.1021/acs.jcim.0c01307"
+size = "several thousand experiments"
+access = "check"
+paper = ["lab_perov21"]
+metric = "Precision, accuracy"
+reported = "\"The best combination models outperform the best individual models by 3.9 percentage points in precision.\" (lab CFA paper)"
+prior = ["lab_perov21"]
+about = "The lab's CFA paper on robotic synthesis data; access to the exact data must be confirmed."
+tier = 3
+
+[[p]]
+id = "PHY-01"
+name = "Higgs boson signal vs background"
+sub = "Particle physics"
+task = "binary"
+y = "Signal process vs background from 21 low-level and 7 high-level kinematic features"
+data = "uci:280"
+paper = ["baldi14"]
+metric = "AUC (last 500,000 events as test, as in the paper)"
+about = "11 million simulated collisions; GPU models (XGBoost, MLP) make it fast."
+tier = 2
+
+[[p]]
+id = "PHY-02"
+name = "Gamma vs hadron showers (MAGIC telescope)"
+sub = "Astroparticle and radio astronomy"
+task = "binary"
+y = "Gamma-ray vs hadron shower from 10 image parameters"
+data = "uci:159"
+paper = ["bock04"]
+metric = "AUC; hadron acceptance at fixed gamma acceptance"
+about = "19,020 simulated Cherenkov-telescope images; the paper compares many classifiers."
+tier = 1
+
+[[p]]
+id = "PHY-03"
+name = "Pulsar candidates (HTRU2)"
+sub = "Astroparticle and radio astronomy"
+task = "binary"
+y = "Real pulsar vs noise from eight profile and DM-curve statistics"
+data = "uci:372"
+paper = ["lyon16"]
+metric = "Recall, false-positive rate, G-mean"
+about = "17,898 candidates, 9% real; the paper proposes a fast tree for streams."
+tier = 1
+
+[[p]]
+id = "PHY-04"
+name = "Radar returns from the ionosphere"
+sub = "Astroparticle and radio astronomy"
+task = "binary"
+y = "Good vs bad radar return from 34 pulse features"
+data = "uci:52"
+paper = ["lab_xu26"]
+ref = "Sigillito V.G., Wing S.P., Hutton L.V., Baker K.B. (1989). Classification of radar returns from the ionosphere using neural networks. Johns Hopkins APL Technical Digest 10(3), 262-266."
+metric = "Accuracy (as in Xu et al.)"
+prior = ["lab_xu26"]
+about = "351 returns from Goose Bay, Labrador; one of the four benchmarks of the selection paper."
+tier = 1
+
+[[p]]
+id = "PHY-05"
+name = "Neutrino events (MiniBooNE)"
+sub = "Particle physics"
+task = "binary"
+y = "Electron-neutrino signal vs background from 50 particle-ID variables"
+data = "uci:199"
+paper = ["roe05"]
+metric = "Background kept at fixed signal efficiency; AUC"
+about = "130,065 events; the paper shows boosted trees beating neural nets."
+tier = 1
+
+[[p]]
+id = "PHY-06"
+name = "Star, galaxy or quasar (SDSS)"
+sub = "Optical astronomy"
+task = "multiclass (3)"
+y = "Object class from five-band photometry and redshift"
+data = "SDSS DR17 stellar classification"
+url = "https://skyserver.sdss.org/"
+size = "100,000 objects (Kaggle extract of DR17)"
+access = "check"
+paper = ["clarke20"]
+metric = "Accuracy, macro F1"
+about = "Clarke et al. classify 111 million SDSS sources with random forests; comparisons are approximate (different release)."
+tier = 1
+
+[[p]]
+id = "PHY-07"
+name = "Kepler planet candidates"
+sub = "Optical astronomy"
+task = "binary"
+y = "Planet candidate vs false positive from transit and stellar parameters"
+data = "NASA Exoplanet Archive, Kepler cumulative KOI table"
+url = "https://exoplanetarchive.ipac.caltech.edu/"
+size = "about 9,500 objects of interest"
+paper = ["mccauliff15"]
+metric = "Error rate"
+reported = "\"We are able to achieve an overall error rate of 5.85% and an error rate for classifying exoplanets candidates of 2.81%.\""
+about = "The Autovetter paper used a random forest; vetting labels from the Kepler team."
+tier = 1
+
+[[p]]
+id = "PHY-08"
+name = "Galaxy morphology (Galaxy10 DECaLS)"
+sub = "Optical astronomy"
+task = "multiclass (10)"
+y = "Morphology class of a galaxy image"
+data = "Galaxy10 DECaLS (astroNN)"
+url = "https://astronn.readthedocs.io/en/latest/galaxy10.html"
+size = "17,736 images of 256 x 256"
+paper = ["walmsley22"]
+metric = "Accuracy"
+about = "Labels from Galaxy Zoo volunteers; CNNs of different families are the scorers."
+tier = 3
+
+[[p]]
+id = "PHY-09"
+name = "Top-quark jet tagging"
+sub = "Particle physics"
+task = "binary"
+y = "Top-quark jet vs QCD jet from constituent four-momenta"
+data = "Top Quark Tagging Reference Dataset"
+url = "https://zenodo.org/records/2603256"
+size = "1.2 million train + 400,000 test jets"
+paper = ["kasieczka19"]
+metric = "AUC, background rejection at 30% signal efficiency"
+about = "The paper compares many taggers and finds that combining them helps: a direct test for CFA."
+tier = 3
+
+[[p]]
+id = "PHY-10"
+name = "LIGO glitch classes (Gravity Spy)"
+sub = "Gravitational waves"
+task = "multiclass (22)"
+y = "Glitch class of a detector time-frequency image"
+data = "Gravity Spy training set"
+url = "https://zenodo.org/records/1476551"
+size = "about 8,000 labelled glitches"
+access = "check"
+paper = ["zevin17"]
+metric = "Accuracy"
+about = "Citizen-science labels of noise transients in LIGO."
+tier = 3

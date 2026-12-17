@@ -1,0 +1,506 @@
+# Projects where each scoring system sees different information (added 2026-12-13).
+# Why: in the first 158 runs, the five models all saw the same inputs; the two best agreed closely (median rank correlation
+# 0.85), and cognitive diversity did not predict CFA's gain (projects/DIVERSITY.md). CFA's classic results fuse systems that
+# differ in what they know: retrieval systems, docking scores, biometric matchers. Jain, Duin & Mao (2000, Section 6.4)
+# found the same on digits: fusing over different feature sets helps more than fusing different classifiers on one set.
+# Extra field: systems = the scoring systems to fuse (ready-made scores, or one model per view or data source).
+# Other field meanings: see 01_finance.toml. Ids continue each domain's numbering.
+
+[[p]]
+id = "CYB-14"
+name = "Face and fingerprint score fusion (NIST BSSR1)"
+sub = "Authentication"
+task = "binary"
+y = "Whether a pair of biometric samples comes from the same person (genuine) or not (impostor)"
+data = "NIST Biometric Scores Set Release 1 (BSSR1)"
+url = "https://www.nist.gov/itl/iad/image-group/nist-biometric-scores-set-bssr1"
+size = "Set 1: 517 people compared with each other, 4 scores per comparison; 178 MB"
+paper = ["nandakumar08"]
+metric = "Paper: genuine accept rate at a fixed false accept rate (ROC); ours: the same, and AUC"
+systems = "Four ready-made matchers: two face matchers (C and G) and one fingerprint matcher on the left and on the right index finger. Nothing is trained: their scores are the scoring systems."
+about = "Raw similarity scores released by NIST for score-fusion research; the paper fuses them with a likelihood ratio test on Gaussian-mixture densities."
+tier = 1
+
+[[p]]
+id = "CYB-15"
+name = "Anomaly detection without labels (ADBench classical sets)"
+sub = "Anomaly detection (no labels)"
+task = "binary"
+y = "Whether an item is an anomaly, on each of ADBench's classical data sets"
+data = "ADBench data sets (Classical)"
+url = "https://github.com/Minqi824/ADBench"
+size = "47 classical data sets (and 10 built from images and text)"
+paper = ["han22adbench"]
+metric = "AUC-ROC (and AUC-PR)"
+systems = "Unsupervised detectors built on different ideas: isolation (Isolation Forest), local density (LOF), distance (nearest neighbours), boundary (one-class SVM), histograms (HBOS), tail probabilities (ECOD, COPOD), projection (PCA). Average and diversity-strength weights need no labels; performance weights need a labelled training part."
+about = "30 detectors on 57 sets, with every detector's AUC per data set in the paper's open results. Also the design for CYB-13 (one class)."
+tier = 1
+
+[[p]]
+id = "TXT-10"
+name = "Fusing classic retrieval functions (LETOR 4.0)"
+sub = "Information retrieval (ranking)"
+task = "ranking"
+y = "How relevant a web page is to a query (0, 1 or 2)"
+data = "LETOR 4.0 (MQ2007 and MQ2008)"
+url = "https://www.microsoft.com/en-us/research/project/letor-learning-rank-information-retrieval/letor-4-0/"
+size = "MQ2008: 784 queries and about 15,000 judged pages; MQ2007: about 1,700 queries; 46 features; 5 fixed folds"
+access = "check"
+paper = ["qin13letor"]
+metric = "NDCG@k and MAP, as for LETOR's baselines (RankSVM, RankBoost, ListNet, AdaRank)"
+systems = "25 of the 46 features are complete retrieval functions on their own: BM25, TF-IDF and three language-model scores (LMIR.ABS, LMIR.DIR, LMIR.JM), each on the body, anchor, title, URL and whole page. CFA fuses these ready-made rankers per query."
+about = "CFA's home ground: Hsu and Taksa (2005, Information Retrieval 8:449-480) compared rank and score combination of retrieval systems. The files are on OneDrive links that need a browser."
+tier = 1
+
+[[p]]
+id = "TXT-11"
+name = "Hybrid search: lexical and dense retrieval (BEIR)"
+sub = "Information retrieval (ranking)"
+task = "ranking"
+y = "Which documents answer a query (graded relevance), on small BEIR sets such as SciFact, NFCorpus, FiQA, ArguAna, SCIDOCS and TREC-COVID"
+data = "BEIR benchmark data sets"
+url = "https://github.com/beir-cellar/beir"
+size = "SciFact: 5,183 documents and 300 test queries (the smallest); the others up to about 170,000 documents"
+paper = ["bruch23", "thakur21beir"]
+metric = "NDCG@10 (BEIR); Bruch et al. also NDCG@1000"
+reported = "Bruch et al. (abstract): \"convex combination outperforms RRF in in-domain and out-of-domain settings\"."
+systems = "BM25 (word counts) and two or three dense encoders (sentence embeddings, computed on the GPU): scorers that model relevance differently. CFA's score and rank combinations correspond to the paper's convex combination and reciprocal rank fusion."
+about = "Hsu and Taksa's rank-or-score question on modern search; the paper finds a tuned score combination beats rank fusion."
+tier = 2
+
+[[p]]
+id = "TXT-12"
+name = "Translation quality from many automatic metrics (WMT23)"
+sub = "Machine translation evaluation"
+task = "regression"
+y = "Expert MQM quality score of each machine-translated segment (Chinese-English, English-German, Hebrew-English)"
+data = "MT Metrics Eval data (WMT23)"
+url = "https://github.com/google-research/mt-metrics-eval"
+size = "Three language pairs; segment and system scores of every submitted metric"
+access = "check"
+paper = ["freitag23"]
+metric = "Agreement with MQM at segment and system level (Kendall tau, pairwise accuracy), as in the shared task"
+systems = "The shared task's metrics: string overlap (BLEU, chrF), embedding similarity (BERTScore), trained metrics (COMET, BLEURT, MetricX) and reference-free ones. Each is a ready-made scorer of every translation."
+about = "Blocked by access, and now with the reason: the 2 GB archive the README names (storage.googleapis.com/mt-metrics-eval/mt-metrics-eval-v2.tgz) answers every request, HEAD or ranged GET, with 403 AccessDenied - 'Anonymous caller does not have storage.objects.get access' - and the bucket refuses listing too (401). Checked again 2026-12-16; searched for a mirror of the per-segment metric scores and found none (the WMT findings papers point back to this same repository, and wmt-conference/wmt24-news-systems holds the translations and human judgements, not the metrics' scores). Needs Google credentials or a copy from the organisers."
+tier = 2
+
+[[p]]
+id = "TXT-13"
+name = "Multilingual news topics, one view per language (Reuters RCV1/RCV2)"
+sub = "Topic classification"
+task = "multiclass"
+y = "Topic of a news story (6 classes)"
+data = "uci:259"
+size = "111,740 documents in 5 languages, each also machine-translated into the other 4"
+ref = "Amini, M.-R., Usunier, N. & Goutte, C. (2009). Learning from multiple partially observed views - an application to multilingual text categorization. Advances in Neural Information Processing Systems 22, 28-36."
+metric = "Paper: accuracy and F1 per language; ours: macro F1, accuracy"
+systems = "One classifier per language version of the same story (English, French, German, Italian, Spanish): five views of one document."
+about = "Built by the paper's authors for multi-view learning; each view is a full bag of words."
+tier = 2
+
+[[p]]
+id = "BIO-13"
+name = "Protein fitness from many zero-shot predictors (ProteinGym DMS)"
+sub = "Proteins and cells"
+task = "regression"
+y = "Measured fitness of each protein variant in a deep mutational scan"
+data = "ProteinGym v1.3: DMS substitutions and zero-shot model scores"
+url = "https://github.com/OATML-Markslab/ProteinGym"
+size = "217 assays, about 2.7 million variants; model scores 1.9 GB zipped"
+paper = ["notin23"]
+metric = "Spearman correlation per assay, averaged over assays (the leaderboard's measure)"
+systems = "About 80 published predictors that learned from different information: multiple sequence alignments (EVE, GEMME), protein language models (ESM, Tranception), structures (ProteinMPNN, ESM-IF) and hybrids. The scores are ready-made."
+about = "Two designs: fuse within an assay (80/20 split of its variants), or choose the fusion on some assays and test on others (a new protein without labels)."
+tier = 2
+
+[[p]]
+id = "BIO-14"
+name = "Clinical variant pathogenicity from zero-shot predictors (ProteinGym clinical)"
+sub = "Genomics and gene expression"
+task = "binary"
+y = "Whether a human missense variant is pathogenic or benign (ClinVar labels)"
+data = "ProteinGym v1.3: clinical substitutions and zero-shot model scores"
+url = "https://github.com/OATML-Markslab/ProteinGym"
+size = "Model scores 13 MB zipped, labels 3.4 MB"
+paper = ["notin23"]
+metric = "AUC, as on the clinical leaderboard"
+systems = "The same kinds of predictors as BIO-13 (alignments, language models, structures), scored on ClinVar variants."
+about = "A small download; the same predictors judged on expert labels instead of lab assays."
+tier = 1
+
+[[p]]
+id = "BIO-15"
+name = "Multi-omics classification, one view per omics type (ROSMAP, BRCA)"
+sub = "Genomics and gene expression"
+task = "binary and multiclass"
+y = "Alzheimer's disease or normal (ROSMAP); breast cancer PAM50 subtype (BRCA)"
+data = "MOGONET's preprocessed data (ROSMAP, BRCA)"
+url = "https://github.com/txWang/MOGONET"
+size = "A few hundred people per data set; three omics types; the paper's own train/test split"
+paper = ["wang21mogonet"]
+metric = "ROSMAP: accuracy, F1, AUC; BRCA: accuracy, weighted F1, macro F1"
+reported = "Tables 2 and 4: MOGONET accuracy 0.815 (ROSMAP) and 0.829 (BRCA); XGBoost on all omics together 0.760 (ROSMAP)."
+systems = "One model per omics type: mRNA expression, DNA methylation and microRNA expression. Different measurements of the same people."
+about = "The paper's baselines include models on all omics together, so the gain from keeping the views apart can be read directly."
+tier = 1
+
+[[p]]
+id = "BIO-16"
+name = "Plant species from three leaf descriptors (100 species)"
+sub = "Ecology and bioacoustics"
+task = "multiclass"
+y = "Which of 100 plant species a leaf comes from"
+data = "uci:241"
+size = "1,600 leaves (16 per species); shape, margin and texture, 64 values each"
+paper = ["mallah13"]
+metric = "Accuracy"
+systems = "One model per descriptor: leaf shape (contour), margin (edge detail) and texture (interior). The paper itself fuses the three probabilistically."
+about = "A small fusion benchmark by design: 16 leaves per class, three weak and different views."
+tier = 1
+
+[[p]]
+id = "VIS-05"
+name = "Handwritten digits from six feature sets (Multiple Features)"
+sub = "Handwriting and characters"
+task = "multiclass"
+y = "Which digit (0-9) a handwritten numeral is"
+data = "uci:72"
+size = "2,000 digits (200 per class); six feature sets of 76, 216, 64, 240, 47 and 6 values"
+paper = ["jain00"]
+metric = "Error rate (paper); accuracy"
+reported = "Section 6.4 (500 training and 1,000 test digits): combining one classifier over the six feature sets \"frequently outperforms the best individual classifier result\", while combining classifiers on one feature set \"only slightly improves\" it; best overall 1.5% error, from a trained combiner."
+systems = "One model per feature set: Fourier coefficients, profile correlations, Karhunen-Loeve coefficients, pixel averages, Zernike moments and morphological features. The same digits, described six ways."
+about = "The classic test of this batch's question: does fusing models that see different information gain more than fusing different models on the same information?"
+tier = 1
+
+[[p]]
+id = "VIS-06"
+name = "Pet breeds from differently trained image networks (Oxford-IIIT Pets)"
+sub = "Object recognition"
+task = "multiclass"
+y = "Which of 37 cat and dog breeds a photo shows"
+data = "Oxford-IIIT Pet Dataset"
+url = "https://www.robots.ox.ac.uk/~vgg/data/pets/"
+size = "7,349 images, 37 breeds; official train/test split"
+paper = ["radford21", "gontijo22"]
+metric = "Mean per-class accuracy (the CLIP paper's linear-probe measure for Pets)"
+reported = "Gontijo-Lopes et al. (abstract): two models of about 76.5% ImageNet accuracy each, trained in different ways, ensemble to 83.4%."
+systems = "A linear classifier on the features of each pretrained network, each trained differently: on labels (ResNet-50), self-supervised (DINOv2), on image-text pairs (CLIP). Weights from the Hugging Face hub in safetensors format; features on the GPU."
+about = "The diversity claim on images: networks trained in different ways make less correlated errors (Gontijo-Lopes et al.)."
+tier = 2
+
+[[p]]
+id = "ROB-09"
+name = "Daily and sports activities from five body-worn sensor units"
+sub = "Human activity and gesture recognition"
+task = "multiclass"
+y = "Which of 19 activities a 5-second window shows"
+data = "uci:256"
+size = "9,120 windows (19 activities x 8 people x 60); 5 units x 9 sensors x 125 samples"
+paper = ["altun10"]
+metric = "Accuracy (the paper uses several validation schemes, including leaving one person out)"
+systems = "One model per sensor unit: torso, right arm, left arm, right leg, left leg (accelerometer, gyroscope and magnetometer in each). The same movement seen from five places."
+about = "The paper compares classifiers on all units together; per-unit models and their fusion test whether sensor placement gives useful diversity."
+tier = 1
+
+[[p]]
+id = "MED-39"
+name = "Stress from chest and wrist sensors (WESAD)"
+sub = "Physiological signals (ECG, EEG, heart sounds)"
+task = "multiclass"
+y = "Baseline, stress or amusement, from a window of physiological signals"
+data = "uci:465"
+size = "15 people; a chest device (ECG, EDA, EMG, respiration, temperature, motion) and a wrist device (BVP, EDA, temperature, motion)"
+paper = ["schmidt18wesad"]
+metric = "Accuracy and macro F1, leaving one person out (as in the paper)"
+systems = "One model per device (chest, wrist) and per signal type: different sensors on the same person at the same time."
+about = "The paper reports results per device and for both together, which is the fusion question directly."
+tier = 2
+
+[[p]]
+id = "MED-40"
+name = "COVID-19 deaths: combining forecasting teams (US COVID-19 Forecast Hub)"
+sub = "Epidemic forecasting"
+task = "regression"
+y = "Weekly reported COVID-19 deaths per US state, 1 to 4 weeks ahead (run on the hub's current target: weekly COVID-19 hospital admissions per jurisdiction, 0 to 3 weeks ahead, forecasts of 2024-2026)"
+data = "US COVID-19 Forecast Hub (the 2020-2023 repository for the paper's deaths; the CDC hub's public copy for admissions since late 2024)"
+url = "https://github.com/CDCgov/covid19-forecast-hub"
+size = "Forecasts from more than 90 groups, April 2020 on; the paper follows 27 models with complete forecasts. Admissions: 34 teams, 104 weeks"
+paper = ["cramer22"]
+metric = "Weighted interval score and absolute error of the median, as in the paper"
+reported = "Abstract: \"A multimodel ensemble forecast that combined predictions from dozens of groups every week provided the most consistently accurate probabilistic forecasts of incident deaths\"."
+systems = "Each group's model: compartmental, statistical and machine-learned, built on different data and assumptions. Ready-made forecasts."
+about = "The hub's ensemble is the benchmark CFA must beat; every choice is made on earlier weeks only."
+tier = 2
+
+[[p]]
+id = "MED-41"
+name = "Influenza hospital admissions: combining FluSight teams"
+sub = "Epidemic forecasting"
+task = "regression"
+y = "Weekly confirmed influenza hospital admissions per US jurisdiction, 1 to 4 weeks ahead"
+data = "CDC FluSight forecast data (2021-22 and 2022-23 seasons); run on the hub's 2023-24 to 2025-26 seasons (cdcepi/FluSight-forecast-hub)"
+url = "https://github.com/cdcepi/FluSight-forecast-hub"
+size = "26 teams in the paper's two seasons; 164 teams in the hub's later seasons (8 forecast at least 90% of the weeks)"
+paper = ["mathis24"]
+metric = "Weighted interval score (WIS), relative WIS, coverage"
+reported = "Abstract: \"the FluSight ensemble is the 2nd most accurate model measured by WIS in 2021-22 and the 5th most accurate in the 2022-23 season.\""
+systems = "Each team's model, built on different data and assumptions. Ready-made forecasts."
+about = "An ensemble that is not always the best: room for a selection step such as CFA's, chosen on earlier weeks."
+tier = 2
+
+[[p]]
+id = "FCS-01"
+name = "Combining the M4 competition's forecasting methods"
+sub = "Forecast competitions"
+task = "regression"
+y = "The next 6 to 48 values of each of 100,000 time series (yearly to hourly)"
+data = "M4 competition data and submitted point forecasts"
+url = "https://github.com/Mcompetitions/M4-methods"
+size = "100,000 series; point forecasts of the 49 valid submissions, 10 benchmarks and 2 standards (RAR archives)"
+paper = ["makridakis20"]
+metric = "sMAPE, MASE and their average relative to Naive 2 (OWA)"
+systems = "Each submitted method: statistical (exponential smoothing, ARIMA, Theta), machine learning and hybrids. Ready-made forecasts."
+about = "Selection and weights are chosen on 80% of the series and tested on the other 20%, within each frequency; only the score combinations apply (a rank within one series is not defined)."
+tier = 2
+
+[[p]]
+id = "FCS-02"
+name = "Geopolitical questions: combining forecasters (Good Judgment Project)"
+sub = "Expert and crowd forecasts"
+task = "binary"
+y = "Whether a geopolitical event happens by a deadline (probability)"
+data = "Good Judgment Project data (Harvard Dataverse)"
+url = "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/BPCDH5"
+size = "Forecasts by volunteers on geopolitical questions, 2011-2015: 25 files, 468 MB, licence CC0 (survey forecasts per year, question list, prediction-market trades)"
+paper = ["satopaa14"]
+metric = "Brier score"
+systems = "Individual forecasters (or teams), each with their own information and judgement."
+about = "Aggregating people rather than models: the paper's logit aggregation with extremising is the benchmark."
+tier = 2
+
+[[p]]
+id = "SPT-04"
+name = "Football results from many bookmakers' odds"
+sub = "Match outcome prediction"
+task = "multiclass"
+y = "Home win, draw or away win (probabilities)"
+data = "football-data.co.uk results and odds"
+url = "https://www.football-data.co.uk/data.php"
+size = "One CSV per league and season; odds of several bookmakers per match"
+paper = ["strumbelj14"]
+metric = "Paper: how well probabilities from odds forecast results; ours: log loss, Brier score, ranked probability score"
+systems = "Each bookmaker's odds turned into probabilities (basic normalisation or Shin's method), plus a ratings model built from past results only: different prices and different information."
+about = "Different data from SPT-02 (results only, no odds). Bookmakers' odds are hard to beat; the question is whether fusing several, plus a model, can."
+tier = 1
+
+[[p]]
+id = "ENV-08"
+name = "Medium-range weather: physical and machine-learned forecasts (WeatherBench 2)"
+sub = "Weather forecasting"
+task = "regression"
+y = "500 hPa geopotential and 850 hPa temperature 1 to 10 days ahead on a global grid"
+data = "WeatherBench 2 (public Google Cloud bucket)"
+url = "https://sites.research.google/weatherbench"
+size = "Zarr stores per model; 2020 test year; 64x32 or 240x121 grids"
+paper = ["rasp24"]
+metric = "RMSE and anomaly correlation, area-weighted (the paper's headline scores)"
+systems = "Forecasts of ECMWF's physical model (IFS HRES) and of machine-learned models (GraphCast, Pangu-Weather and others) for the same times and places."
+about = "Large; the coarse grid and two variables keep it to a few gigabytes."
+tier = 3
+
+[[p]]
+id = "BIO-17"
+name = "Protein model accuracy from many quality-assessment predictors (CASP14)"
+sub = "Proteins and cells"
+task = "regression"
+y = "Global accuracy (GDT_TS or LDDT) of each predicted 3D model of a CASP14 target"
+data = "CASP14 accuracy-estimation (EMA) predictions and official results"
+url = "https://predictioncenter.org/download_area/CASP14/"
+size = "Stage 1 predictions 98 MB (one archive), stage 2 one archive per target; result tables 5 MB"
+paper = ["kwon21"]
+metric = "Per target: correlation of predicted and observed accuracy, and the loss from picking the top-scored model, as in the assessment"
+systems = "Dozens of accuracy-estimation methods built differently: single-model scorers, deep networks, and consensus methods that compare a target's models with each other. Ready-made scores of the same server models."
+about = "Each target's models must be put in order, so rank fusion is natural; choices on some targets, tested on others."
+tier = 2
+
+[[p]]
+id = "ENV-09"
+name = "River flow from five hydrological models (CAMELS basins)"
+sub = "Hydrology (river flow)"
+task = "regression"
+y = "Daily streamflow of US catchments over 1989-1999 (the models' validation period)"
+data = "CAMELS benchmark model outputs (HydroShare) with observed flow"
+url = "https://www.hydroshare.org/resource/474ecc37e7db45baa425cdb4fc1b61e1/"
+size = "One archive of per-basin netCDF files, 119 MB; each file holds the observed flow and every model that was calibrated for that basin"
+paper = ["kratzert19"]
+metric = "Nash-Sutcliffe efficiency per basin, summarised over basins, as in the paper"
+systems = "Hydrological models built on different assumptions: SAC-SMA with Snow-17, VIC and mHM (each calibrated per basin and regionally), FUSE (three runs) and HBV (the mean of 1,000 uncalibrated runs, and of 100 calibrated runs). All use the same weather data and calibration years (1999-2008), and each was calibrated by its own group. Ready-made simulations."
+about = "The paper chose existing model runs so as not to bias the benchmarks; choices on each basin's earlier years, tested on the later years. Not every model was calibrated for every basin."
+tier = 2
+
+[[p]]
+id = "ROB-10"
+name = "Physical activities from three body-worn sensors and a heart-rate monitor (PAMAP2)"
+sub = "Human activity and gesture recognition"
+task = "multiclass"
+y = "Which activity (of up to 18) a window of sensor data shows"
+data = "uci:231"
+size = "9 people, 18 activities; IMUs on the wrist, chest and ankle at 100 Hz, heart rate at about 9 Hz"
+paper = ["reiss12"]
+metric = "Accuracy and F1, with and without the test person in training, as in the paper"
+systems = "One model per sensor: the wrist, chest and ankle IMUs, and the heart-rate monitor."
+about = "Harder than ROB-09 (free-living activities, nine people); the paper's benchmark used five classifiers on all sensors together."
+tier = 2
+
+[[p]]
+id = "SWE-03"
+name = "Defect-prone classes from five families of metrics (bug prediction benchmark)"
+sub = "Defect prediction"
+task = "binary"
+y = "Whether a Java class has a post-release defect (Eclipse JDT Core, PDE UI, Equinox, Lucene, Mylyn)"
+data = "Bug prediction data set (D'Ambros, Lanza and Robbes)"
+url = "http://bug.inf.usi.ch/"
+size = "Five open-source systems, about 5,400 classes"
+paper = ["dambros12"]
+metric = "Paper: classification and ranking, with and without review effort; ours: AUC"
+systems = "One model per family of predictors: process (change) metrics, previous defects, source-code metrics, entropy of changes, and churn and entropy of source-code metrics. Different histories of the same classes."
+about = "The paper compares these families one by one; fusing them is the natural next step."
+tier = 1
+
+[[p]]
+id = "BIO-18"
+name = "Gene regulatory networks from 35 inference methods (DREAM5)"
+sub = "Genomics and gene expression"
+task = "binary"
+y = "Whether a transcription factor regulates a gene (known interactions), in E. coli and in an in silico network"
+data = "DREAM5 network inference challenge: expression data, gold standards and every method's ranked edge list"
+url = "https://www.synapse.org/#!Synapse:syn2787209"
+access = "login"
+paper = ["marbach12"]
+metric = "AUPR and AUROC of the ranked edge list, as in the challenge"
+systems = "35 inference methods built on different principles (regression, mutual information, correlation, Bayesian networks, meta-methods), each ranking every possible regulator-gene edge."
+about = "The paper's community network, an average of the methods' ranks, was the most robust; CFA adds selection and weights to that rank fusion."
+tier = 2
+
+[[p]]
+id = "VIS-07"
+name = "Emotion from voice and face (RAVDESS)"
+sub = "Emotion from face and voice"
+task = "multiclass"
+y = "Which of eight emotions an actor expresses in a short spoken sentence"
+data = "RAVDESS on Zenodo: audio-visual recordings, and tracked facial landmarks"
+url = "https://zenodo.org/records/1188976"
+size = "24 actors, 1,440 speech clips; audio 0.2 GB; video 25.6 GB and tracked landmarks 10.6 GB"
+paper = ["luna21", "livingstone18"]
+metric = "Accuracy, cross-validation by actor (5 folds), as in Luna-Jimenez et al."
+reported = "Luna-Jimenez et al. (abstract): late fusion of speech and facial models \"achieved 80.08% accuracy on the RAVDESS dataset on a subject-wise 5-CV evaluation, classifying eight emotions\"."
+systems = "Models of the voice (audio features, or embeddings from a pretrained audio network) and of the face (tracked facial landmarks): two senses of the same performance."
+about = "Licence CC BY-NC-SA (non-commercial). Late fusion is the paper's own design, so CFA replaces its fusion step."
+tier = 3
+
+[[p]]
+id = "FCS-03"
+name = "US inflation, growth and unemployment from individual professional forecasters (Survey of Professional Forecasters)"
+sub = "Expert and crowd forecasts"
+task = "regression"
+y = "The realised value of a quarter's inflation, real GDP growth or unemployment rate, forecast one to four quarters ahead"
+data = "Survey of Professional Forecasters, individual forecasts (Federal Reserve Bank of Philadelphia)"
+url = "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/individual-forecasts"
+size = "One spreadsheet of every forecaster's answers since 1968 (25 MB), with documentation and caveats; realised values from the same bank's real-time data"
+paper = ["capistran09"]
+metric = "Mean squared error, against the equal-weighted average of the forecasters"
+systems = "Individual forecasters (anonymous ids), each with their own models, information and judgement. Forecasters join and leave, so the panel has gaps."
+about = "The forecast-combination puzzle: the simple average is hard to beat. Choices on earlier quarters, tested on later ones; the paper's subject is how to combine when experts enter and exit."
+tier = 2
+
+[[p]]
+id = "ENV-10"
+name = "Hurricane intensity and track from many forecast models (NHC guidance)"
+sub = "Weather forecasting"
+task = "regression"
+y = "A storm's maximum wind (and its position) 24 to 120 hours ahead, against the post-season best track"
+data = "National Hurricane Center ATCF archive: every guidance model's forecasts (a-decks) and the best tracks (b-decks), one file each per storm"
+url = "https://ftp.nhc.noaa.gov/atcf/archive/"
+size = "Compressed text, up to a few MB per storm and season folders from the 1990s on"
+paper = ["simon18"]
+metric = "Mean absolute intensity error (kt) and mean track error (km) per lead time, as in NHC verification"
+systems = "Dozens of guidance models built differently: global and regional dynamical models (GFS, ECMWF, UKMET, HWRF and others), statistical-dynamical intensity models (SHIPS, LGEM), and NHC's consensus aids. Ready-made forecasts."
+about = "NHC's consensus aids (averages of chosen models) and the corrected consensus HCCA (weights fitted on past seasons) are the benchmarks. Choices on earlier seasons, tested on later ones."
+tier = 2
+
+[[p]]
+id = "VIS-08"
+name = "Animal class from six image descriptors (Animals with Attributes)"
+sub = "Object recognition"
+task = "multiclass"
+y = "Which of 50 animal classes an image shows"
+data = "Animals with Attributes (version 1): the six pre-extracted feature sets"
+url = "https://cvml.ista.ac.at/AwA/"
+size = "30,475 images; one archive per descriptor, 29 to 124 MB"
+paper = ["lampert09"]
+metric = "Accuracy and mean per-class accuracy (class sizes differ)"
+systems = "One model per descriptor: colour histograms, local self-similarity, PHOG, SIFT, colour SIFT (rgSIFT) and SURF; colour, shape and texture of the same image."
+about = "The images were withdrawn for copyright reasons and only the features are offered. The paper is about classes not seen in training, so the ordinary 50-class task has no published number here: the comparison is the pooled design, as in VIS-05."
+tier = 2
+
+[[p]]
+id = "ROB-11"
+name = "Daily activities and gestures from body-worn, object and ambient sensors (Opportunity)"
+sub = "Human activity and gesture recognition"
+task = "multiclass"
+y = "Mode of locomotion (4 classes), and which of 17 gestures (or none) a window of sensor data shows"
+data = "uci:226"
+size = "4 people, 6 runs each; body: 7 inertial units, 12 accelerometers, 4 location tags; 12 objects with sensors; 13 switches and 8 accelerometers in the room"
+paper = ["chavarriaga13", "ordonez16"]
+metric = "Weighted F1 on the challenge's test runs, as in the challenge"
+systems = "One model per on-body sensor group of the challenge: the 12 accelerometers, the motion jacket's 5 inertial units, the 2 shoe units (the challenge's 113 channels). Sensors on objects and in the room are left out, as in the challenge."
+about = "Sensors on objects and in the room see what the hands touch and open, not how the body moves. The challenge compared many teams' methods on fixed test runs."
+tier = 2
+
+[[p]]
+id = "TXT-14"
+name = "Answers to exam questions from many open language models (MMLU-Pro)"
+sub = "Question answering (language models)"
+task = "multiclass"
+y = "Which of ten options is the right answer to an exam-style question"
+data = "Open LLM Leaderboard (Hugging Face): each evaluated model's per-question details on MMLU-Pro"
+url = "https://huggingface.co/open-llm-leaderboard"
+access = "login"
+size = "One details data set per model, thousands of models; per-question files"
+paper = ["wang24mmlupro"]
+metric = "Accuracy"
+systems = "Open language models from different groups and families, trained on different data; each gives a log-likelihood to every option."
+about = "Needs a free Hugging Face account and accepting the terms (granted at once). Choices on some questions, tested on the others, kept apart by subject."
+tier = 2
+
+[[p]]
+id = "ENV-11"
+name = "Air pollution from several European forecast models (CAMS regional ensemble)"
+sub = "Air quality"
+task = "regression"
+y = "Ozone, NO2 and PM10 at European monitoring stations, one to four days ahead"
+data = "CAMS European air quality forecasts (Atmosphere Data Store), with the European Environment Agency's station measurements"
+url = "https://ads.atmosphere.copernicus.eu/"
+access = "login"
+size = "Gridded hourly forecasts per model and day, to be read at the stations"
+paper = ["marecal15"]
+metric = "RMSE and bias at the stations, against the ensemble median"
+systems = "Chemistry-transport models from different European centres, each with its own chemistry and set-up (seven in the paper: CHIMERE, EMEP, EURAD-IM, LOTOS-EUROS, MATCH, MOCAGE, SILAM; more today). Ready-made forecasts."
+about = "Free account needed. The service's ensemble median is the benchmark; choices on earlier months, tested on later ones."
+tier = 3
+
+[[p]]
+id = "MLB-01"
+name = "Every stored prediction of 27 model families on 51 tabular data sets (TabArena)"
+sub = "Stored predictions of many models"
+task = "binary, multiclass and regression"
+y = "Each data set's own target (51 curated data sets, 9 to 30 splits each)"
+data = "TabArena artifacts: every configuration's validation (out-of-fold) and test predictions"
+url = "https://github.com/autogluon/tabarena"
+size = "Processed predictions about 10 GB per model family, raw about 100 GB; result tables under 1 MB (public store, read by the package)"
+paper = ["erickson25", "salinas24", "caruana04"]
+metric = "Each data set's own measure (ROC AUC, log loss or RMSE), summarised by Elo and average rank, as on the leaderboard"
+systems = "Gradient-boosted trees, random forests, neural networks and tabular foundation models (pretrained on synthetic data), each tuned in its authors' search space; their stored predictions."
+about = "Choices on the stored validation predictions, then one look at the stored test predictions: CFA's own set-up. The benchmark is TabArena's post-hoc ensemble across models (greedy ensemble selection, Caruana et al. 2004), which the paper finds advances the state of the art."
+tier = 2

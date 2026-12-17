@@ -1,0 +1,150 @@
+# More problems where many scoring systems predict the same items (searched 2026-12-15).
+# Why: of the 207 runs so far, systems that see different information beat the best single system in 20 of 37 runs and were
+# never worse, while five models on the same inputs beat in 35 of 170 (projects/GAINS.md). So the search was for more
+# published benchmarks whose per-item predictions of many systems are downloadable, each with a paper to compare against.
+# Field meanings: see 01_finance.toml; "systems" (as in 40_different_information.toml) = the scoring systems to fuse.
+# Every link below was requested once on 2026-12-15 and the access field says what came back.
+
+[[p]]
+id = "MED-42"
+name = "RSV hospital admissions: combining forecast hub teams"
+sub = "Epidemic forecasting"
+task = "regression (weekly counts, 0-3 weeks ahead)"
+y = "Weekly laboratory-confirmed RSV hospital admissions per US state, 0 to 3 weeks ahead"
+data = "US RSV Forecast Hub: model-output (one folder per team) and target-data (RSV-NET admissions)"
+url = "https://github.com/HopkinsIDD/rsv-forecast-hub"
+size = "8 teams, a baseline and the hub ensemble; weekly forecasts for 50 states and the US, 2023-24 to 2025-26; target data 7.7 MB"
+access = "open"
+ref = "US RSV Forecast Hub (Johns Hopkins and CDC), https://hopkinsidd.github.io/rsv-forecast-hub_website/ ; no team-level evaluation paper is published yet, so the hub's own ensemble is the benchmark, as in MED-40."
+metric = "Weighted interval score and absolute error of the median forecast, as the hub scores teams; ours: MAE of the median in admissions, and the hub ensemble beside it"
+systems = "Each team's submitted quantile forecast is a ready-made scoring system: CEPH-Rtrend_rsv, CU-RSV_SVIRS, JHU_CSSE-RSV, Metaculus-cp, PSI-PROF, UGA_flucast-INFLAenza, UM-DeepOutbreak, hub-baseline; the hub's ensemble of all teams is the published benchmark."
+about = "The third epidemic hub after COVID-19 (MED-40) and influenza (MED-41); a different disease, and the only one where a human forecasting platform (Metaculus) submits beside mechanistic and statistical models."
+tier = 1
+
+[[p]]
+id = "MED-43"
+name = "West Nile virus neuroinvasive disease: combining challenge teams"
+sub = "Epidemic forecasting"
+task = "regression (annual county counts, binned probabilities)"
+y = "Total West Nile neuroinvasive disease cases in each US county in a calendar year"
+data = "CDC WNV forecasting challenge: Forecasts/ (2020) and data-forecasts/ (2022), one file per team and submission month"
+url = "https://github.com/cdcepi/WNV-forecast-project-2020"
+size = "2020: 14 teams, 3,108 counties, binned probabilities, about 4 MB per team file; 2022: 12 teams and an ensemble"
+access = "request"
+paper = ["holcomb23"]
+metric = "Log score of the binned forecast and discriminatory power, as in the evaluation; ours: the same, plus the ranked probability score over the bins"
+systems = "Every team's binned probabilistic forecast for each county: ARS, LANL, MHC, MSSM, NCSU, NYSW, NYSW-CVD, Rutgers, Stanford, UA, UCD, UI, UI-NCSA, WDH (2020), and the challenge's own ensemble (2022)."
+about = "The forecasts are public, but the truth (ArboNET county counts by year) is released only to teams that sign CDC's data-use agreement; CDC's public pages give multi-year average incidence per county, not counts per year. Blocked until the counts can be obtained. The paper found that simple models on historical cases beat the more complex ones."
+tier = 2
+
+[[p]]
+id = "FIN-20"
+name = "Asset-return quintiles: combining the M6 competition's teams"
+sub = "Stock price prediction"
+task = "multiclass (5 return quintiles)"
+y = "Which quintile of percentage return each of 100 assets falls in over a month"
+data = "M6 competition submissions (team, month, asset, probability of ranks 1-5) and daily prices of the 100 assets"
+url = "https://github.com/Mcompetitions/M6-methods"
+size = "226 teams, 100 assets (50 S&P 500 stocks, 50 international ETFs), 12 monthly evaluation periods"
+access = "check"
+paper = ["makridakis25m6"]
+metric = "Ranked probability score over the five quintiles (the competition's forecasting measure), and the information ratio for the investment track"
+systems = "Each team's five rank probabilities per asset and month are a ready-made probabilistic scoring system; the competition's own benchmark gives every quintile a probability of 0.2."
+about = "The organisers' readme documents submissions.csv, but the file is not in the repository (HTTP 404 on 2026-12-15); only the paper's analysis files are there. Needs the submissions from the organisers before it can run. Fewer than a quarter of the teams beat the equal-probability benchmark, so the fusion question is sharp."
+tier = 2
+
+[[p]]
+id = "ENV-12"
+name = "Next-day earthquake forecasts from 25 models (CSEP California)"
+sub = "Natural hazards"
+task = "binary per cell and day (counts of M >= 3.95 events)"
+y = "Whether an earthquake of magnitude 3.95 or more occurs in a 0.1 degree cell on the next day"
+data = "Benchmark database of ten years of prospective next-day forecasts, Collaboratory for the Study of Earthquake Predictability (Zenodo)"
+url = "https://zenodo.org/records/15076187"
+size = "25 models from 9 research groups, over 50,000 daily forecasts, August 2007 to August 2018; one 56 GB archive"
+access = "open"
+paper = ["serafini25"]
+metric = "The CSEP consistency and comparison tests (log likelihood per cell, information gain per earthquake); ours: the same information gain, and AUC over cells"
+systems = "Each of the 25 automated models (ETAS variants, smoothed seismicity, STEP, and others from nine groups) gives a forecast rate for every cell and day; the forecasts are already in the target's units, so cfa/units.py applies."
+about = "Prospective, not retrospective: every forecast was filed before the day it covers. The archive is a single 56 GB zip, so the project needs a decision on how much to download (one year is about 5 GB)."
+tier = 3
+
+[[p]]
+id = "AGR-11"
+name = "Crop yields from fourteen global crop models (GGCMI phase 1)"
+sub = "Crop mapping (remote sensing)"
+task = "regression"
+y = "Annual yield of maize, wheat, rice or soybean in a grid cell or country, 1981-2010"
+data = "AgMIP Global Gridded Crop Model Intercomparison phase 1 output (one Zenodo record per model and crop)"
+url = "https://doi.org/10.5281/zenodo.1403203"
+size = "14 crop models, up to 11 weather inputs, 0.5 degree global grid; 0.7 to 2 GB per model and crop"
+access = "open"
+paper = ["muller19ggcmi"]
+metric = "Correlation and RMSE of simulated against reported yields (FAOSTAT and the Iizumi gridded yields), as in the paper's evaluation"
+systems = "Each crop model (EPIC-IIASA, GEPIC, LPJ-GUESS, LPJmL, pDSSAT, PEGASUS, CLM-Crop, ORCHIDEE-crop and others) is a ready-made scoring system for the same cells and years; the paper's own ensemble mean is the benchmark."
+about = "Process-based models that differ in their physics rather than their training data, the clearest 'different information' case in agriculture. One crop across all models is about 20 GB, so a subset (one crop, one weather input) is the practical start."
+tier = 3
+
+[[p]]
+id = "BIO-19"
+name = "Protein-ligand binding affinity from 17 published scoring models (CASF-2016)"
+sub = "Drug discovery (ADMET, molecules)"
+task = "regression"
+y = "Measured binding constant (pK) of a protein-ligand complex"
+data = "Per-complex predictions of 17 published models on the CASF-2016 core set, released by a reproducibility audit (CC0)"
+url = "https://github.com/WoldringLabMSU/PLBAP_Reproducibility"
+size = "285 complexes x 17 models (4,842 predictions), with each model's published and re-run correlation"
+access = "open"
+paper = ["su19casf"]
+metric = "Pearson correlation of predicted and measured affinity (CASF's scoring power), as every one of these papers reports; ours: the same, and RMSE in pK units"
+systems = "The 17 structure-based models of the audit that could be re-run (AEScore, ConBAP, DEAttentionDTA, delta_LinF9_XGB, Dynaformer, egGNN, EGNA, EHIGN-PLA, ET-Score, GIGN, HAC-Net, IGModel, OnionNet-2, PIGNet2, SFCNN, saCNN, TopoFormer); their predicted pK per complex are the scoring systems."
+about = "Combinatorial fusion's home ground in chemistry: Yang, Chen, Shen, Kristal and Hsu (2005) fused docking scoring functions and set the lab's two conditions for when fusion helps. The PDBbind site that holds the classic 25 scoring functions answers scripts with HTTP 403, but a 2026 audit (Eaves, Needs and Woldring, Michigan State) re-ran 17 published pipelines on the same 285 complexes and released every per-complex prediction under CC0, together with each model's published correlation."
+tier = 1
+
+[[p]]
+id = "BIO-20"
+name = "Protein model quality from the CAMEO quality-estimation servers"
+sub = "Proteins and cells"
+task = "regression (per target)"
+y = "Observed accuracy (lDDT) of each predicted 3D model of a weekly CAMEO target"
+data = "CAMEO continuous evaluation: public per-target predictions and reference scores of the quality-estimation (QE) servers"
+url = "https://www.cameo3d.org/"
+size = "About 20 targets a week, several years of history; tens of QE servers (those whose authors made their results public)"
+access = "check"
+paper = ["haas18cameo"]
+metric = "Per-target correlation of predicted and observed accuracy, and the loss from choosing the top-scored model, as CAMEO reports them"
+systems = "Each public QE server is a ready-made scoring system for the same models of the same target; the measure and the scales are taken inside each target, as in BIO-17."
+about = "The continuous version of BIO-17 (CASP14), with years of weekly targets instead of one round. Whether a bulk download of the per-target scores exists was not confirmed; the site documents 'all scores per target' pages."
+tier = 2
+
+[[p]]
+id = "TXT-15"
+name = "Exam answers from many language models (HELM public results)"
+sub = "Question answering (language models)"
+task = "multiclass (the answer options)"
+y = "Which option answers an exam-style question (MMLU, OpenBookQA, MedQA and the other HELM scenarios)"
+data = "HELM public raw results: per-instance predictions of every evaluated model (Google Cloud Storage bucket crfm-helm-public)"
+url = "https://storage.googleapis.com/storage/v1/b/crfm-helm-public/o?prefix=lite/benchmark_output/runs/&delimiter=/"
+size = "Dozens of models across releases v1.0.0 to v1.13.0, each on the same instances of each scenario"
+access = "open"
+paper = ["liang23helm"]
+metric = "Accuracy per scenario, as on the HELM leaderboard"
+systems = "Each language model is a ready-made scoring system for the same questions. Open question: HELM's multiple-choice runs record the chosen option, not a score per option, so fusing them is weighted voting unless runs with per-option scores (the separate-calibrated method) are used."
+about = "Replaces the blocked route to TXT-14 (the Open LLM Leaderboard's per-question details need a Hugging Face login). The bucket answers anonymous requests."
+tier = 2
+
+[[p]]
+id = "TXT-16"
+name = "News stories told by three news sources, one model per source (3-Sources)"
+sub = "Topic classification"
+y = "Topic of a news story (business, entertainment, health, politics, sport, technology)"
+task = "multiclass (6)"
+data = "3-Sources: 948 news stories from the BBC, Reuters and the Guardian, 169 of them covered by all three"
+url = "http://mlg.ucd.ie/datasets/3sources.html"
+size = "169 stories in all three sources, each with its own bag of words (about 3,000 terms per source)"
+access = "open"
+paper = ["greene09views"]
+metric = "The paper measures clustering agreement (NMI); ours: accuracy over the stories covered by all three sources, one model per source against CFA over the three"
+systems = "One model per news source: the same story written by three different newsrooms, so the views differ in wording rather than in sensor or feature type."
+about = "A compact test of the design that has won most often here. Companion sets from the same group (BBC and BBCSport with four synthetic views each) download from the same place and can be added as further data sets."
+tier = 1

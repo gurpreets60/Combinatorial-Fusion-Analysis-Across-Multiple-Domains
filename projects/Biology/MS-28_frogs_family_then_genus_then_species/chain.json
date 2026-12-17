@@ -1,0 +1,615 @@
+{
+ "id": "MS-28",
+ "title": "Frogs: family, then genus, then species",
+ "steps": [
+  {
+   "step": 1,
+   "name": "1_family",
+   "title": "family",
+   "rows": 7195,
+   "train": 5737,
+   "test": 1458,
+   "metric": "accuracy",
+   "inputs": [],
+   "best_single": 0.9458161865569273,
+   "best_single_pick": "SVM (RBF kernel) (ASC)",
+   "cfa": 0.9417009602194787,
+   "cfa_pick": "WSCDS of lr+knn+svm+xgb",
+   "ci": [
+    -0.008230452674897193,
+    0.0
+   ],
+   "verdict": "no gain shown",
+   "splits": {
+    "n": 11,
+    "cfa_ahead": 2,
+    "p": 0.27239892332073334,
+    "verdict": "no gain shown"
+   }
+  },
+  {
+   "step": 2,
+   "name": "2_genus",
+   "title": "genus",
+   "rows": 7195,
+   "train": 5737,
+   "test": 1458,
+   "metric": "accuracy",
+   "inputs": [
+    "1_family score (CFA): Leptodactylidae",
+    "1_family score (CFA): Hylidae",
+    "1_family score (CFA): Dendrobatidae",
+    "1_family score (CFA): Bufonidae"
+   ],
+   "best_single": 0.9197530864197531,
+   "best_single_pick": "nearest neighbours (ASC)",
+   "cfa": 0.9327846364883402,
+   "cfa_pick": "WRCDS of knn+mlp",
+   "ci": [
+    0.007544581618655677,
+    0.019204389574760006
+   ],
+   "verdict": "beat the best single model",
+   "splits": {
+    "n": 11,
+    "cfa_ahead": 11,
+    "p": 0.0835909382450851,
+    "verdict": "no gain shown"
+   }
+  },
+  {
+   "step": 3,
+   "name": "3_species",
+   "title": "species",
+   "rows": 7195,
+   "train": 5737,
+   "test": 1458,
+   "metric": "accuracy",
+   "inputs": [
+    "1_family score (CFA): Leptodactylidae",
+    "1_family score (CFA): Hylidae",
+    "1_family score (CFA): Dendrobatidae",
+    "1_family score (CFA): Bufonidae",
+    "2_genus score (CFA): Adenomera",
+    "2_genus score (CFA): Hypsiboas",
+    "2_genus score (CFA): Ameerega",
+    "2_genus score (CFA): Dendropsophus",
+    "2_genus score (CFA): Leptodactylus",
+    "2_genus score (CFA): Scinax",
+    "2_genus score (CFA): Osteocephalus",
+    "2_genus score (CFA): Rhinella"
+   ],
+   "best_single": 0.8936899862825789,
+   "best_single_pick": "nearest neighbours (ASC)",
+   "cfa": 0.9163237311385459,
+   "cfa_pick": "WRCDS of knn+mlp",
+   "ci": [
+    0.013717421124828544,
+    0.032235939643347034
+   ],
+   "verdict": "beat the best single model",
+   "splits": {
+    "n": 11,
+    "cfa_ahead": 8,
+    "p": 0.8002602272413243,
+    "verdict": "no gain shown"
+   }
+  }
+ ],
+ "end_to_end": [
+  {
+   "n": 11,
+   "one": {
+    "seed": 0,
+    "cfa_chain": 0.9417009602194787,
+    "cfa_chain_pick": "WSCDS of lr+knn+svm+xgb",
+    "single_chain": 0.9458161865569273,
+    "single_chain_pick": "SVM (RBF kernel) (ASC)",
+    "diff": -0.004115226337448652,
+    "ci": [
+     -0.008230452674897193,
+     0.0
+    ],
+    "verdict": "no gain shown"
+   },
+   "cfa_ahead": 2,
+   "ties": 0,
+   "cfa_behind": 9,
+   "mean_diff": -0.018849835103436144,
+   "rows": [
+    {
+     "seed": 0,
+     "cfa_chain": 0.9417009602194787,
+     "cfa_chain_pick": "WSCDS of lr+knn+svm+xgb",
+     "single_chain": 0.9458161865569273,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": -0.004115226337448652,
+     "ci": [
+      -0.008230452674897193,
+      0.0
+     ],
+     "verdict": "no gain shown"
+    },
+    {
+     "seed": 1,
+     "cfa_chain": 0.897119341563786,
+     "cfa_chain_pick": "ARC of knn+svm",
+     "single_chain": 0.9458161865569273,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": -0.04869684499314131,
+     "ci": [
+      -0.06241426611796985,
+      -0.036334019204389556
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 2,
+     "cfa_chain": 0.9417009602194787,
+     "cfa_chain_pick": "WSCDS of lr+knn+svm+xgb",
+     "single_chain": 0.9458161865569273,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": -0.004115226337448652,
+     "ci": [
+      -0.00891632373113849,
+      0.000685871056241405
+     ],
+     "verdict": "no gain shown"
+    },
+    {
+     "seed": 3,
+     "cfa_chain": 0.8936170212765957,
+     "cfa_chain_pick": "ARC of knn+svm",
+     "single_chain": 0.9464653397391901,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": -0.05284831846259441,
+     "ci": [
+      -0.06657515442690454,
+      -0.03980782429649965
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 4,
+     "cfa_chain": 0.9416609471516816,
+     "cfa_chain_pick": "WSCDS of lr+knn+svm+xgb",
+     "single_chain": 0.9464653397391901,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": -0.0048043925875085325,
+     "ci": [
+      -0.009608785175017176,
+      -0.0006863417982154729
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 5,
+     "cfa_chain": 0.8922443376801648,
+     "cfa_chain_pick": "WRCDS of knn+svm+mlp",
+     "single_chain": 0.9464653397391901,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": -0.05422100205902536,
+     "ci": [
+      -0.06726149622512012,
+      -0.04118050789293071
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 6,
+     "cfa_chain": 0.8968579234972678,
+     "cfa_chain_pick": "ARC of knn+svm",
+     "single_chain": 0.8736338797814208,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": 0.023224043715846965,
+     "ci": [
+      0.015710382513661192,
+      0.031420765027322384
+     ],
+     "verdict": "beat the best single model"
+    },
+    {
+     "seed": 7,
+     "cfa_chain": 0.8743169398907104,
+     "cfa_chain_pick": "WRCDS of knn+svm",
+     "single_chain": 0.8736338797814208,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": 0.000683060109289535,
+     "ci": [
+      0.0,
+      0.002049180327868938
+     ],
+     "verdict": "no gain shown"
+    },
+    {
+     "seed": 8,
+     "cfa_chain": 0.8936170212765957,
+     "cfa_chain_pick": "ARC of knn+svm",
+     "single_chain": 0.9464653397391901,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": -0.05284831846259441,
+     "ci": [
+      -0.06657515442690465,
+      -0.039121482498284066
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 9,
+     "cfa_chain": 0.940974605353466,
+     "cfa_chain_pick": "WSCDS of lr+knn+svm+xgb",
+     "single_chain": 0.9464653397391901,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": -0.005490734385724116,
+     "ci": [
+      -0.010295126973232649,
+      -0.0013726835964309458
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 10,
+     "cfa_chain": 0.9417009602194787,
+     "cfa_chain_pick": "WSCDS of lr+knn+svm+xgb",
+     "single_chain": 0.9458161865569273,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": -0.004115226337448652,
+     "ci": [
+      -0.008916323731138598,
+      0.0
+     ],
+     "verdict": "no gain shown"
+    }
+   ],
+   "across": {
+    "t": -1.1615338839678995,
+    "p": 0.27239892332073334,
+    "verdict": "no gain shown"
+   }
+  },
+  {
+   "n": 11,
+   "one": {
+    "seed": 0,
+    "cfa_chain": 0.9327846364883402,
+    "cfa_chain_pick": "WRCDS of knn+mlp",
+    "single_chain": 0.906721536351166,
+    "single_chain_pick": "nearest neighbours (ASC)",
+    "diff": 0.026063100137174167,
+    "ci": [
+     0.015757887517146726,
+     0.036368312757201704
+    ],
+    "verdict": "beat the best single model"
+   },
+   "cfa_ahead": 6,
+   "ties": 0,
+   "cfa_behind": 5,
+   "mean_diff": -0.004502822896501794,
+   "rows": [
+    {
+     "seed": 0,
+     "cfa_chain": 0.9327846364883402,
+     "cfa_chain_pick": "WRCDS of knn+mlp",
+     "single_chain": 0.906721536351166,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": 0.026063100137174167,
+     "ci": [
+      0.015757887517146726,
+      0.036368312757201704
+     ],
+     "verdict": "beat the best single model"
+    },
+    {
+     "seed": 1,
+     "cfa_chain": 0.8662551440329218,
+     "cfa_chain_pick": "ASC of knn+svm",
+     "single_chain": 0.9060356652949245,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.03978052126200271,
+     "ci": [
+      -0.05214334705075448,
+      -0.028120713305898493
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 2,
+     "cfa_chain": 0.9094650205761317,
+     "cfa_chain_pick": "ARC of lr+knn+svm",
+     "single_chain": 0.9060356652949245,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": 0.003429355281207136,
+     "ci": [
+      -0.007544581618655677,
+      0.013717421124828544
+     ],
+     "verdict": "no gain shown"
+    },
+    {
+     "seed": 3,
+     "cfa_chain": 0.8709677419354839,
+     "cfa_chain_pick": "WRCDS of knn+svm",
+     "single_chain": 0.9327385037748799,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.061770761839396005,
+     "ci": [
+      -0.07549759780370624,
+      -0.04873026767330124
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 4,
+     "cfa_chain": 0.8977350720658888,
+     "cfa_chain_pick": "ARC of knn+svm+mlp",
+     "single_chain": 0.8613589567604667,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": 0.03637611530542206,
+     "ci": [
+      0.02539464653397394,
+      0.04668840082361019
+     ],
+     "verdict": "beat the best single model"
+    },
+    {
+     "seed": 5,
+     "cfa_chain": 0.8689087165408373,
+     "cfa_chain_pick": "WRCDS of knn+svm",
+     "single_chain": 0.9238160603980783,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.05490734385724094,
+     "ci": [
+      -0.06863417982155118,
+      -0.04184969114619081
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 6,
+     "cfa_chain": 0.9009562841530054,
+     "cfa_chain_pick": "WSCP of lr+knn+svm",
+     "single_chain": 0.8668032786885246,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": 0.03415300546448086,
+     "ci": [
+      0.021174863387978138,
+      0.04644808743169404
+     ],
+     "verdict": "beat the best single model"
+    },
+    {
+     "seed": 7,
+     "cfa_chain": 0.8442622950819673,
+     "cfa_chain_pick": "WRCDS of knn+mlp",
+     "single_chain": 0.85724043715847,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.012978142076502719,
+     "ci": [
+      -0.021857923497267784,
+      -0.002732240437158473
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 8,
+     "cfa_chain": 0.8702814001372684,
+     "cfa_chain_pick": "WRCDS of knn+svm",
+     "single_chain": 0.9320521619766644,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.061770761839396005,
+     "ci": [
+      -0.07549759780370624,
+      -0.04804392587508577
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 9,
+     "cfa_chain": 0.9080301990391215,
+     "cfa_chain_pick": "WRCDS of knn+svm+mlp",
+     "single_chain": 0.8551818805765271,
+     "single_chain_pick": "SVM (RBF kernel) (ASC)",
+     "diff": 0.05284831846259441,
+     "ci": [
+      0.03980782429649965,
+      0.06590597117364454
+     ],
+     "verdict": "beat the best single model"
+    },
+    {
+     "seed": 10,
+     "cfa_chain": 0.9279835390946503,
+     "cfa_chain_pick": "WRCDS of knn+svm+mlp",
+     "single_chain": 0.8991769547325102,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": 0.02880658436214001,
+     "ci": [
+      0.01577503429355276,
+      0.04252400548696855
+     ],
+     "verdict": "beat the best single model"
+    }
+   ],
+   "across": {
+    "t": -0.17596485721751687,
+    "p": 0.8638338855634999,
+    "verdict": "no gain shown"
+   }
+  },
+  {
+   "n": 11,
+   "one": {
+    "seed": 0,
+    "cfa_chain": 0.9163237311385459,
+    "cfa_chain_pick": "WRCDS of knn+mlp",
+    "single_chain": 0.8868312757201646,
+    "single_chain_pick": "nearest neighbours (ASC)",
+    "diff": 0.029492455418381303,
+    "ci": [
+     0.01851851851851849,
+     0.040466392318244226
+    ],
+    "verdict": "beat the best single model"
+   },
+   "cfa_ahead": 3,
+   "ties": 0,
+   "cfa_behind": 8,
+   "mean_diff": -0.007713710580844085,
+   "rows": [
+    {
+     "seed": 0,
+     "cfa_chain": 0.9163237311385459,
+     "cfa_chain_pick": "WRCDS of knn+mlp",
+     "single_chain": 0.8868312757201646,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": 0.029492455418381303,
+     "ci": [
+      0.01851851851851849,
+      0.040466392318244226
+     ],
+     "verdict": "beat the best single model"
+    },
+    {
+     "seed": 1,
+     "cfa_chain": 0.8655692729766804,
+     "cfa_chain_pick": "WSCP of knn+xgb+mlp",
+     "single_chain": 0.8799725651577504,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.014403292181069949,
+     "ci": [
+      -0.026748971193415683,
+      -0.004098079561042522
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 2,
+     "cfa_chain": 0.8662551440329218,
+     "cfa_chain_pick": "WRCDS of lr+knn",
+     "single_chain": 0.8978052126200274,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.03155006858710563,
+     "ci": [
+      -0.04595336076817558,
+      -0.01577503429355287
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 3,
+     "cfa_chain": 0.8661633493479753,
+     "cfa_chain_pick": "WRCDS of knn+mlp",
+     "single_chain": 0.9183253260123542,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.05216197666437883,
+     "ci": [
+      -0.06657515442690454,
+      -0.03774879890185312
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 4,
+     "cfa_chain": 0.8949897048730268,
+     "cfa_chain_pick": "WRCDS of knn+mlp",
+     "single_chain": 0.8819492107069321,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": 0.013040494166094652,
+     "ci": [
+      0.0006863417982154729,
+      0.026767330130404887
+     ],
+     "verdict": "beat the best single model"
+    },
+    {
+     "seed": 5,
+     "cfa_chain": 0.8627316403568978,
+     "cfa_chain_pick": "WRCDS of knn+xgb",
+     "single_chain": 0.9045984900480439,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.04186684969114618,
+     "ci": [
+      -0.05628002745367189,
+      -0.02745367192862047
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 6,
+     "cfa_chain": 0.9036885245901639,
+     "cfa_chain_pick": "WRCDS of lr+knn+mlp",
+     "single_chain": 0.8094262295081968,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": 0.09426229508196715,
+     "ci": [
+      0.07786885245901642,
+      0.11133879781420764
+     ],
+     "verdict": "beat the best single model"
+    },
+    {
+     "seed": 7,
+     "cfa_chain": 0.8258196721311475,
+     "cfa_chain_pick": "WRCDS of lr+knn+xgb",
+     "single_chain": 0.8271857923497268,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.001366120218579292,
+     "ci": [
+      -0.015027322404371657,
+      0.012295081967213184
+     ],
+     "verdict": "no gain shown"
+    },
+    {
+     "seed": 8,
+     "cfa_chain": 0.8634179821551132,
+     "cfa_chain_pick": "WRCDS of knn+mlp",
+     "single_chain": 0.9224433768016472,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.059025394646534,
+     "ci": [
+      -0.07275223061084424,
+      -0.04461221688400818
+     ],
+     "verdict": "worse than the best single model"
+    },
+    {
+     "seed": 9,
+     "cfa_chain": 0.8476321207961565,
+     "cfa_chain_pick": "WRCP of lr+knn",
+     "single_chain": 0.8627316403568978,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.015099519560741292,
+     "ci": [
+      -0.032258064516129004,
+      0.001389842141386428
+     ],
+     "verdict": "no gain shown"
+    },
+    {
+     "seed": 10,
+     "cfa_chain": 0.877914951989026,
+     "cfa_chain_pick": "WRCDS of knn+mlp",
+     "single_chain": 0.8840877914951989,
+     "single_chain_pick": "nearest neighbours (ASC)",
+     "diff": -0.006172839506172867,
+     "ci": [
+      -0.015089163237311354,
+      0.002057613168724326
+     ],
+     "verdict": "no gain shown"
+    }
+   ],
+   "across": {
+    "t": -0.3036762857313885,
+    "p": 0.7675988695458387,
+    "verdict": "no gain shown"
+   }
+  }
+ ],
+ "split": "The chain's split: one random split (seed 0), made once (stratified by species), whole groups on one side; the same items are test items in every step",
+ "extra_splits": 10,
+ "minutes": 29.79,
+ "more": null
+}

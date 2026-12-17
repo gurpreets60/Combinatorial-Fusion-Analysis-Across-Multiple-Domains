@@ -1,0 +1,162 @@
+# Biology: Life Sciences. Field meanings: see 01_finance.toml.
+
+[[p]]
+id = "BIO-01"
+name = "Mouse protein expression (learning in Down syndrome)"
+sub = "Proteins and cells"
+task = "multiclass (8)"
+y = "Mouse class (genotype x treatment x behaviour) from 77 protein levels"
+data = "uci:342"
+paper = ["higuera15"]
+metric = "Accuracy"
+about = "Protein expression in the cortex of control and trisomic mice, with and without memantine and learning stimulation."
+tier = 1
+
+[[p]]
+id = "BIO-02"
+name = "Splice-junction gene sequences"
+sub = "Genomics and gene expression"
+task = "multiclass (3)"
+y = "Exon-intron boundary, intron-exon boundary or neither, from a 60-base DNA window"
+data = "uci:69"
+paper = []
+ref = "Noordewier M.O., Towell G.G., Shavlik J.W. (1991). Training knowledge-based neural networks to recognize genes in DNA sequences. Advances in Neural Information Processing Systems 3, 530-536."
+metric = "Accuracy"
+about = "3,190 primate sequences; a classic test for knowledge-based neural networks."
+tier = 1
+
+[[p]]
+id = "BIO-03"
+name = "Yeast protein localization"
+sub = "Proteins and cells"
+task = "multiclass (10)"
+y = "Cellular compartment of a yeast protein from sequence-derived scores"
+data = "uci:110"
+paper = []
+ref = "Horton P., Nakai K. (1996). A probabilistic classification system for predicting the cellular localization sites of proteins. Proc. ISMB-96, 109-115."
+metric = "Accuracy"
+about = "1,484 proteins, eight signal scores, ten very unequal classes."
+tier = 1
+
+[[p]]
+id = "BIO-04"
+name = "Kingdom from codon usage"
+sub = "Genomics and gene expression"
+task = "multiclass (11)"
+y = "Taxonomic kingdom of an organism from its 64 codon frequencies"
+data = "uci:577"
+paper = ["khomtchouk20"]
+metric = "Accuracy, macro F1"
+about = "Codon usage of 13,028 genomes from the CUTG database."
+tier = 1
+
+[[p]]
+id = "BIO-05"
+name = "Tumour type from RNA-seq (TCGA pan-cancer)"
+sub = "Genomics and gene expression"
+task = "multiclass (5)"
+y = "Tumour type (BRCA, KIRC, COAD, LUAD, PRAD) from 20,531 gene expression values"
+data = "uci:401"
+paper = ["weinstein13"]
+metric = "Accuracy, macro F1"
+reported = """Weinstein et al. 2013 describes the Pan-Cancer project, not a classifier"""
+about = "A very wide data set (801 samples); the paper describes the TCGA pan-cancer data it comes from."
+tier = 2
+
+[[p]]
+id = "BIO-06"
+name = "Leukaemia type (ALL vs AML)"
+sub = "Genomics and gene expression"
+task = "binary"
+y = "Acute lymphoblastic vs acute myeloid leukaemia from 7,129 genes"
+data = "Golub leukaemia (golubEsets)"
+url = "https://bioconductor.org/packages/golubEsets/"
+size = "72 x 7,129 (38 train / 34 test)"
+paper = ["golub99"]
+metric = "Test-set errors on the official 34 samples"
+about = "The first gene-expression class-prediction study; tiny n, huge p."
+tier = 1
+
+[[p]]
+id = "BIO-07"
+name = "Liver cirrhosis from the gut microbiome"
+sub = "Microbiome"
+task = "binary"
+y = "Cirrhosis vs healthy from species abundances"
+data = "MetAML cirrhosis set"
+url = "https://github.com/SegataLab/metaml"
+size = "232 x about 500"
+paper = ["pasolli16"]
+metric = "AUC"
+about = "One of eight metagenome disease sets in the MetAML meta-analysis (random forest, SVM, lasso, elastic net compared)."
+tier = 2
+
+[[p]]
+id = "BIO-08"
+name = "Frog species from call recordings"
+sub = "Ecology and bioacoustics"
+task = "multiclass (10)"
+y = "Anuran species from 22 MFCC features of a call syllable"
+data = "uci:406"
+paper = ["anuran16"]
+metric = "Accuracy, F1"
+about = "7,195 syllables from 60 recordings in Brazil; recordings must not be split across train and test."
+tier = 1
+
+[[p]]
+id = "BIO-09"
+name = "Forest cover type"
+sub = "Ecology and bioacoustics"
+task = "multiclass (7)"
+y = "Dominant tree cover of a 30 m cell from cartographic variables"
+data = "uci:31"
+paper = ["blackard99"]
+metric = "Accuracy (official 15,120 training cells)"
+reported = """Blackard & Dean 1999: neural network 70.58% accuracy, linear discriminant analysis 58.38%, on the 565,892 official test cells"""
+about = "581,012 cells in Colorado wilderness; the paper compares neural networks with discriminant analysis."
+tier = 2
+
+[[p]]
+id = "BIO-10"
+name = "ADMET properties of drug candidates (TDC)"
+sub = "Drug discovery (ADMET, molecules)"
+task = "binary and regression (22 endpoints)"
+y = "Absorption, distribution, metabolism, excretion and toxicity endpoints from molecular structure"
+data = "TDC ADMET benchmark group"
+url = "https://tdcommons.ai/benchmark/admet_group/overview/"
+size = "22 data sets, 475 to 13,130 molecules"
+paper = ["lab_admet23"]
+metric = "Per endpoint as TDC sets it (AUROC, AUPRC, MAE, Spearman)"
+prior = ["lab_admet23"]
+about = "The lab applied CFA to these endpoints; molecules need fingerprints or descriptors (RDKit)."
+tier = 2
+
+[[p]]
+id = "BIO-11"
+name = "Blood-brain barrier penetration (BBBP)"
+sub = "Drug discovery (ADMET, molecules)"
+task = "binary"
+y = "Whether a compound crosses the blood-brain barrier"
+data = "BBBP (MoleculeNet)"
+url = "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv"
+size = "2,039 molecules"
+paper = ["martins12bbbp", "wu18molnet"]
+metric = "AUC (MoleculeNet scaffold split), accuracy"
+reported = "\"The best fitted model produced an overall accuracy of 95%\" (Martins et al.)"
+about = "Compounds with penetration labels; MoleculeNet adds a scaffold split that keeps similar molecules together."
+tier = 2
+
+[[p]]
+id = "BIO-12"
+name = "BACE-1 inhibitors"
+sub = "Drug discovery (ADMET, molecules)"
+task = "binary"
+y = "Whether a compound inhibits beta-secretase 1 (pIC50 >= 7)"
+data = "BACE (MoleculeNet)"
+url = "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/bace.csv"
+size = "1,513 molecules"
+paper = ["subramanian16"]
+metric = "AUC, accuracy"
+reported = "\"The machine-learning methods investigated herein performed well in both the qualitative classification (~70% accuracy) and quantitative IC50 predictions (RMSE ~ 1 log).\""
+about = "An Alzheimer's drug target; classification and regression versions exist."
+tier = 2

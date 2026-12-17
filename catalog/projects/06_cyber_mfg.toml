@@ -1,0 +1,341 @@
+# Cybersecurity and Manufacturing & Supply Chain. Field meanings: see 01_finance.toml.
+
+[[p]]
+id = "CYB-01"
+name = "Network intrusion (NSL-KDD)"
+sub = "Network intrusion detection"
+task = "binary (and 5-class)"
+y = "Normal vs attack connection (and attack category)"
+data = "NSL-KDD"
+url = "https://www.unb.ca/cic/datasets/nsl.html"
+size = "125,973 train + 22,544 test x 41"
+paper = ["tavallaee09"]
+metric = "Accuracy on KDDTest+ (official split)"
+about = "The cleaned KDD Cup 99 data; the test set contains attack types not in training."
+tier = 1
+
+[[p]]
+id = "CYB-02"
+name = "Network intrusion (UNSW-NB15)"
+sub = "Network intrusion detection"
+task = "binary (and 10-class)"
+y = "Normal vs attack flow (and attack family)"
+data = "UNSW-NB15"
+url = "https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+size = "175,341 train + 82,332 test x 42"
+paper = ["moustafa15"]
+metric = "Accuracy, false-alarm rate (official partitions)"
+prior = ["lab_ids25"]
+about = "Modern synthetic traffic with nine attack families; the lab's intrusion paper fused models with generative AI."
+tier = 2
+
+[[p]]
+id = "CYB-03"
+name = "DoS and DDoS attack type (CIC-IDS2017)"
+sub = "Network intrusion detection"
+task = "multiclass"
+y = "Benign or which DoS/DDoS attack, from flow features"
+data = "CIC-IDS2017"
+url = "https://www.unb.ca/cic/datasets/ids-2017.html"
+size = "about 2.8 million flows x 78"
+paper = ["sharafaldin18"]
+metric = "Macro F1, accuracy"
+prior = ["lab_dos23", "lab_dos25", "lab_ddos24"]
+about = "Five days of labelled traffic; the lab's DoS papers used CFA with cognitive diversity here (to confirm which days and classes)."
+tier = 2
+
+[[p]]
+id = "CYB-04"
+name = "IoT attacks (CICIoT2023)"
+sub = "IoT security"
+task = "multiclass (8 families)"
+y = "Benign or attack family from IoT network flows"
+data = "CICIoT2023"
+url = "https://www.unb.ca/cic/datasets/iotdataset-2023.html"
+size = "about 46 million flows x 46 (subsample)"
+paper = ["neto23"]
+metric = "Accuracy, macro F1"
+about = "105 real IoT devices and 33 attacks; the paper benchmarks 2-, 8- and 34-class versions."
+tier = 2
+
+[[p]]
+id = "CYB-05"
+name = "IoT botnet traffic (N-BaIoT)"
+sub = "IoT security"
+task = "multiclass (11)"
+y = "Benign, Mirai or BASHLITE attack type from 115 traffic statistics"
+data = "uci:442"
+paper = ["meidan18"]
+metric = "Accuracy, false-positive rate"
+about = "Nine infected commercial IoT devices; the paper detects attacks with deep autoencoders."
+tier = 2
+
+[[p]]
+id = "CYB-06"
+name = "IoT network anomalies (RT-IoT2022)"
+sub = "IoT security"
+task = "multiclass (12)"
+y = "Normal device traffic or attack type"
+data = "uci:942"
+paper = ["sharmila23"]
+metric = "Accuracy, macro F1"
+about = "123,117 flows from real IoT devices with simulated attacks."
+tier = 1
+
+[[p]]
+id = "CYB-07"
+name = "Phishing websites"
+sub = "Phishing"
+task = "binary"
+y = "Phishing vs legitimate website from 30 URL and page features"
+data = "uci:327"
+paper = ["mohammad12"]
+metric = "Accuracy"
+about = "11,055 websites with features coded -1, 0, 1."
+tier = 1
+
+[[p]]
+id = "CYB-08"
+name = "Phishing URLs (PhiUSIIL)"
+sub = "Phishing"
+task = "binary"
+y = "Phishing vs legitimate URL from URL and page features"
+data = "uci:967"
+paper = ["prasad24"]
+metric = "Accuracy, F1"
+about = "235,795 URLs; near the ceiling, so it checks that CFA does no harm."
+tier = 1
+
+[[p]]
+id = "CYB-09"
+name = "Android malware from permissions (NATICUSdroid)"
+sub = "Malware"
+task = "binary"
+y = "Malicious vs benign app from 86 native and custom permissions"
+data = "uci:722"
+paper = ["mathur21"]
+metric = "Accuracy, F1"
+about = "29,333 apps; all inputs are binary."
+tier = 1
+
+[[p]]
+id = "CYB-10"
+name = "Windows malware (EMBER 2018)"
+sub = "Malware"
+task = "binary"
+y = "Malicious vs benign Windows executable from 2,381 static features"
+data = "EMBER"
+url = "https://github.com/elastic/ember"
+size = "800,000 labelled train/test files"
+paper = ["anderson18"]
+metric = "AUC, detection rate at 0.1% false positives"
+about = "A large open malware benchmark with a LightGBM baseline."
+tier = 3
+
+[[p]]
+id = "CYB-11"
+name = "Spam e-mail (Spambase)"
+sub = "Spam"
+task = "binary"
+y = "Spam vs not from 57 word and character frequencies"
+data = "uci:94"
+paper = ["lab_xu26"]
+metric = "Accuracy (as in Xu et al.)"
+prior = ["lab_xu26"]
+about = "4,601 e-mails from Hewlett-Packard; one of the four benchmarks of the selection paper this project copies."
+tier = 1
+
+[[p]]
+id = "CYB-12"
+name = "SMS spam"
+sub = "Spam"
+task = "binary"
+y = "Spam vs ham text message"
+data = "uci:228"
+paper = ["almeida11"]
+metric = "Accuracy, MCC"
+about = "5,574 English SMS; text features (bag of words, embeddings) feed the models."
+tier = 1
+
+[[p]]
+id = "CYB-13"
+name = "Keystroke-dynamics user verification"
+sub = "Authentication"
+task = "anomaly detection (per user)"
+y = "Whether a typed password comes from the genuine user"
+data = "CMU keystroke benchmark"
+url = "https://www.cs.cmu.edu/~keystroke/"
+size = "51 users x 400 repetitions x 31 timings"
+paper = ["killourhy09"]
+metric = "Equal-error rate (each detector trained on the genuine user only)"
+reported = "\"The three top-performing detectors achieve equal-error rates between 9.6% and 10.2%.\""
+about = "The paper compares 14 anomaly detectors on the same data: the scoring systems are already defined."
+tier = 1
+
+[[p]]
+id = "MFG-01"
+name = "Machine failure (AI4I 2020)"
+sub = "Predictive maintenance"
+task = "binary"
+y = "Whether a milling machine fails, from temperatures, speed, torque and tool wear"
+data = "uci:601"
+paper = ["matzka20"]
+metric = "Accuracy, F1, AUC"
+about = "10,000 synthetic but realistic records with five failure modes (see MS-27 for the modes)."
+tier = 1
+
+[[p]]
+id = "MFG-02"
+name = "Turbofan remaining useful life (C-MAPSS FD001)"
+sub = "Remaining useful life"
+task = "regression"
+y = "Remaining cycles before failure of a jet engine"
+data = "NASA C-MAPSS turbofan degradation"
+url = "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
+size = "100 train + 100 test engines (FD001)"
+paper = ["saxena08"]
+metric = "RMSE and the PHM08 asymmetric score (official test engines)"
+about = "Simulated run-to-failure sensor series; windows of sensor readings become features."
+tier = 2
+
+[[p]]
+id = "MFG-03"
+name = "Hydraulic valve condition"
+sub = "Predictive maintenance"
+task = "multiclass (4)"
+y = "Valve switching condition (100%, 90%, 80%, 73%)"
+data = "uci:447"
+paper = ["helwig15"]
+metric = "Accuracy"
+reported = """Helwig et al. 2015: the data's own documentation records 'perfect classification achieved' for the cooler and valve conditions; the accumulator was the hard target (9.6% error, reduced to 0.35% by Schneider et al. 2017)"""
+about = "2,205 one-minute cycles of 17 sensors; the other components are in MS-05."
+tier = 2
+
+[[p]]
+id = "MFG-04"
+name = "Semiconductor pass/fail (SECOM)"
+sub = "Quality control and defects"
+task = "binary"
+y = "Whether a wafer lot fails in-house testing"
+data = "uci:179"
+paper = ["secom16"]
+metric = "Balanced accuracy, AUC"
+about = "1,567 runs with 590 process signals, many missing, 7% failures."
+tier = 1
+
+[[p]]
+id = "MFG-05"
+name = "Steel-plate fault type"
+sub = "Quality control and defects"
+task = "multiclass (7)"
+y = "Fault type of a steel plate from 27 geometric and luminosity features"
+data = "uci:198"
+paper = ["tian15steel"]
+metric = "Accuracy"
+about = "1,941 plates (Semeion research centre)."
+tier = 1
+
+[[p]]
+id = "MFG-06"
+name = "Gas-turbine NOx emissions"
+sub = "Industrial energy and emissions"
+task = "regression"
+y = "Hourly NOx emission of a gas turbine from ambient and process variables"
+data = "uci:551"
+paper = ["kaya19"]
+metric = "MAE, R2 (train 2011-2013, test 2014-2015 as in the paper)"
+about = "36,733 hours from a Turkish power plant; CO is a second target."
+tier = 1
+
+[[p]]
+id = "MFG-07"
+name = "Steel-plant energy consumption"
+sub = "Industrial energy and emissions"
+task = "regression"
+y = "Electricity use (kWh) of a steel plant every 15 minutes"
+data = "uci:851"
+paper = ["sathish21steel"]
+metric = "RMSE, MAE, CV"
+about = "A year of DAEWOO Steel data with reactive power, CO2 and load type."
+tier = 1
+
+[[p]]
+id = "MFG-08"
+name = "Garment team productivity"
+sub = "Workforce productivity"
+task = "regression"
+y = "Actual productivity of a sewing team"
+data = "uci:597"
+paper = ["alimran19"]
+metric = "MAE"
+reported = "\"the proposed model yields a promising prediction performance with a minimal Mean Absolute Error (=0.086) which is less than the baseline performance error (=0.15)\""
+about = "1,197 team-days in a Bangladeshi factory."
+tier = 1
+
+[[p]]
+id = "MFG-09"
+name = "Naval propulsion decay"
+sub = "Predictive maintenance"
+task = "regression"
+y = "Gas-turbine compressor decay coefficient"
+data = "uci:316"
+paper = ["coraddu16"]
+metric = "MAE, R2"
+about = "11,934 simulated states of a frigate's propulsion plant; near the ceiling for trees."
+tier = 1
+
+[[p]]
+id = "MFG-10"
+name = "Bearing faults (CWRU)"
+sub = "Predictive maintenance"
+task = "multiclass (10)"
+y = "Fault location and size from vibration signals"
+data = "Case Western Reserve University bearing data"
+url = "https://engineering.case.edu/bearingdatacenter"
+size = "about 160 recordings, windowed"
+paper = ["smith15cwru"]
+metric = "Accuracy (split by recording to avoid leakage)"
+about = "Smith and Randall's benchmark explains which recordings are clean; features come from signal windows."
+tier = 2
+
+[[p]]
+id = "MFG-11"
+name = "Chemical-process faults (Tennessee Eastman)"
+sub = "Process monitoring"
+task = "multiclass (21)"
+y = "Which process fault is active, from 52 process variables"
+data = "Additional Tennessee Eastman simulation data (Rieth et al.)"
+url = "https://doi.org/10.7910/DVN/6C3JR1"
+size = "millions of rows (500 runs per fault)"
+paper = ["downs93", "rieth17"]
+metric = "Accuracy, detection rate"
+about = "The standard benchmark plant; time windows become features."
+tier = 2
+
+[[p]]
+id = "MFG-12"
+name = "Wafer-map defect patterns (WM-811K)"
+sub = "Quality control and defects"
+task = "multiclass (9)"
+y = "Defect pattern of a wafer map (center, donut, edge-ring, scratch, ...)"
+data = "WM-811K"
+url = "http://mirlab.org/dataSet/public/"
+size = "811,457 maps (172,950 labelled)"
+paper = ["wu15wafer"]
+metric = "Accuracy, macro F1"
+about = "Real fab data; the paper uses radon and geometry features with an SVM."
+tier = 3
+
+[[p]]
+id = "MFG-13"
+name = "Late-delivery risk (DataCo supply chain)"
+sub = "Logistics and delivery"
+task = "binary"
+y = "Whether an order is delivered late"
+data = "DataCo Smart Supply Chain (Mendeley Data)"
+url = "https://doi.org/10.17632/8gx2fvg2k6.5"
+size = "180,519 orders x 53"
+paper = ["constante19", "dwivedi25"]
+metric = "Accuracy, F1"
+about = "Orders, shipping modes and customers of a global retailer; columns that reveal the answer must be removed."
+tier = 1

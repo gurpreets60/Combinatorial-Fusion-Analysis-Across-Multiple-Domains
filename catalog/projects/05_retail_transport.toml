@@ -1,0 +1,175 @@
+# Retail and Transportation. Field meanings: see 01_finance.toml.
+
+[[p]]
+id = "RET-01"
+name = "Online shoppers' purchase intention"
+sub = "Purchase prediction"
+task = "binary"
+y = "Whether a browsing session ends in a purchase"
+data = "uci:468"
+paper = ["sakar19"]
+metric = "Accuracy, F1"
+about = "12,330 sessions of an online store with page counts, durations and Google Analytics measures."
+tier = 1
+
+[[p]]
+id = "RET-02"
+name = "In-vehicle coupon acceptance"
+sub = "Purchase prediction"
+task = "binary"
+y = "Whether a driver accepts a coupon offered in a driving scenario"
+data = "uci:603"
+paper = []
+ref = "Wang T., Rudin C., Doshi-Velez F., Liu Y., Klampfl E., MacNeille P. (2017). A Bayesian framework for learning rule sets for interpretable classification. Journal of Machine Learning Research 18(70), 1-37."
+metric = "Accuracy, AUC"
+about = "12,684 Mechanical Turk answers about restaurants, bars and coffee houses; all inputs are categorical."
+tier = 1
+
+[[p]]
+id = "RET-03"
+name = "Hotel booking cancellation"
+sub = "Hospitality and bookings"
+task = "binary"
+y = "Whether a booking is cancelled"
+data = "Hotel booking demand (Data in Brief)"
+url = "https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-02-11"
+size = "119,390 x 32"
+paper = ["antonio19", "antonio17"]
+metric = "Accuracy, AUC"
+about = "A city hotel and a resort hotel in Portugal, 2015-2017; leaking columns (reservation status) must be removed."
+tier = 1
+
+[[p]]
+id = "RET-04"
+name = "Music-subscription churn (KKBox, WSDM Cup 2018)"
+sub = "Customer churn"
+task = "binary"
+y = "Whether a subscriber renews within 30 days after expiry"
+data = "KKBox churn prediction (Kaggle)"
+url = "https://www.kaggle.com/c/kkbox-churn-prediction-challenge"
+size = "about 1 million users, transaction and listening logs"
+access = "login"
+paper = ["wsdm18"]
+metric = "Log loss"
+about = "Users' transactions and daily listening are aggregated into features first."
+tier = 2
+
+[[p]]
+id = "RET-05"
+name = "Movie ratings (MovieLens 1M)"
+sub = "Recommendation and advertising"
+task = "regression"
+y = "Star rating a user gives a movie"
+data = "MovieLens 1M"
+url = "https://grouplens.org/datasets/movielens/1m/"
+size = "1,000,209 ratings, 6,040 users, 3,706 movies"
+paper = ["harper15"]
+metric = "RMSE"
+about = "Recommenders (matrix factorisation, neighbourhood, baseline, factorisation machine) as scoring systems: the classic setting for rank fusion."
+tier = 2
+
+[[p]]
+id = "RET-06"
+name = "Display-ad click-through (Criteo)"
+sub = "Recommendation and advertising"
+task = "binary"
+y = "Whether an ad impression is clicked"
+data = "Criteo Display Advertising Challenge"
+url = "https://ailab.criteo.com/ressources/"
+size = "45 million impressions x 39"
+access = "check"
+paper = ["juan16"]
+metric = "Log loss, AUC"
+about = "Field-aware factorisation machines won this challenge; logistic regression, GBDT and neural nets are natural partners."
+tier = 3
+
+[[p]]
+id = "TRN-01"
+name = "Bike-sharing demand (Seoul)"
+sub = "Shared mobility demand"
+task = "regression"
+y = "Hourly number of rented bikes"
+data = "uci:560"
+paper = ["sathish20bike"]
+metric = "RMSE, R2"
+about = "8,760 hours of 2018 with weather and holiday information."
+tier = 1
+
+[[p]]
+id = "TRN-02"
+name = "Car-park occupancy (Birmingham)"
+sub = "Parking"
+task = "regression"
+y = "Occupancy rate of a car park in the next half hour"
+data = "uci:482"
+paper = ["stolfi17"]
+metric = "MSE, MAE"
+about = "30 car parks every half hour for 11 weeks; a time-ordered split."
+tier = 1
+
+[[p]]
+id = "TRN-03"
+name = "Fuel economy (Auto MPG)"
+sub = "Vehicle efficiency and failures"
+task = "regression"
+y = "Miles per gallon from engine and body features"
+data = "uci:9"
+paper = ["quinlan93"]
+metric = "MAE, RMSE"
+about = "398 cars from 1970-1982; Quinlan combines instance-based and model-based learning."
+tier = 1
+
+[[p]]
+id = "TRN-04"
+name = "Air-pressure system failures (Scania trucks)"
+sub = "Vehicle efficiency and failures"
+task = "binary (cost-sensitive)"
+y = "Whether a failure is in the air-pressure system"
+data = "uci:421"
+paper = ["gondek16"]
+metric = "Total cost = 10 x false alarms + 500 x missed failures (official test set)"
+about = "60,000 trucks with 171 anonymised operational counters; IDA 2016 challenge."
+tier = 1
+
+[[p]]
+id = "TRN-05"
+name = "Flight departure delays (US)"
+sub = "Air traffic"
+task = "binary"
+y = "Whether a departure is delayed by more than 60 minutes, 2 hours ahead"
+data = "BTS Airline On-Time Performance"
+url = "https://www.transtats.bts.gov/"
+size = "millions of flights per year"
+paper = ["rebollo14"]
+metric = "Classification error"
+about = "Network-wide delay states are built as features from the flight records first."
+tier = 2
+
+[[p]]
+id = "TRN-06"
+name = "Traffic accident risk (US Accidents)"
+sub = "Road safety"
+task = "binary"
+y = "Whether an accident happens in a region and time window"
+data = "US Accidents"
+url = "https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents"
+size = "about 7.7 million accident records"
+access = "login"
+paper = ["moosavi19"]
+metric = "F1"
+about = "Accidents joined with weather, points of interest and time; the samples are built per region and 15-minute window."
+tier = 3
+
+[[p]]
+id = "TRN-07"
+name = "German traffic signs (GTSRB)"
+sub = "Traffic signs and traffic flow"
+task = "multiclass (43)"
+y = "Traffic-sign class of a cropped image"
+data = "GTSRB"
+url = "https://benchmark.ini.rub.de/gtsrb_dataset.html"
+size = "39,209 train + 12,630 test images"
+paper = ["stallkamp12"]
+metric = "Accuracy (official test set)"
+about = "The paper compares people with machine-learning methods; small images train fast on the GPU."
+tier = 2
